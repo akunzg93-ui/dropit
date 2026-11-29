@@ -22,12 +22,17 @@ type Movimiento = {
   id: number;
   pedido_id: number;
   establecimiento_id: string;
-  neto_establecimiento: number;
+  neto_establecimiento: number | null;
   monto_bruto: number;
   comision_monto: number;
   iva_monto: number;
   status: string;
   created_at: string;
+
+  // Elegibilidad fiscal V2
+  modelo_financiero_version: number | null;
+  estado_determinacion_fiscal: string | null;
+
   pedidos?: {
     folio?: string;
   } | null;
@@ -59,27 +64,30 @@ function formatDate(value: string) {
   }).format(new Date(value));
 }
 
-function getMexicoYearMonth(value: string | Date) {
+function inicioSemanaMexico(value: string | Date) {
   const parts = new Intl.DateTimeFormat("en-US", {
     timeZone: "America/Mexico_City",
     year: "numeric",
     month: "numeric",
+    day: "numeric",
   }).formatToParts(new Date(value));
 
-  return {
-    year: Number(parts.find((p) => p.type === "year")?.value),
-    month: Number(parts.find((p) => p.type === "month")?.value),
-  };
+  const year = Number(parts.find((p) => p.type === "year")?.value);
+  const month = Number(parts.find((p) => p.type === "month")?.value);
+  const day = Number(parts.find((p) => p.type === "day")?.value);
+
+  const fecha = Date.UTC(year, month - 1, day);
+  const diaSemana = new Date(fecha).getUTCDay();
+
+  return fecha - ((diaSemana + 6) % 7) * 86400000;
 }
 
-function esMesActualMexico(value: string) {
-  const actual = getMexicoYearMonth(new Date());
-  const movimiento = getMexicoYearMonth(value);
+function esSemanaActualMexico(value: string) {
+  return inicioSemanaMexico(value) === inicioSemanaMexico(new Date());
+}
 
-  return (
-    actual.year === movimiento.year &&
-    actual.month === movimiento.month
-  );
+function pasoCorteSemanalMexico(value: string) {
+  return inicioSemanaMexico(value) < inicioSemanaMexico(new Date());
 }
 
 export default function BalanceEstablecimiento() {
@@ -192,8 +200,10 @@ setTieneDatosBancarios(
           monto_bruto,
           comision_monto,
           iva_monto,
-          status,
-          created_at,
+        status,
+        created_at,
+        modelo_financiero_version,
+        estado_determinacion_fiscal,
           pedidos (
             folio
           )
@@ -276,27 +286,48 @@ setTieneDatosBancarios(
   }
 
   const elegibles = useMemo(() => {
-    return movimientos.filter((mov) => {
-      if (esMesActualMexico(mov.created_at)) return false;
+  return movimientos.filter((mov) => {
+    // Debe pertenecer a una semana ya cerrada.
+    if (!pasoCorteSemanalMexico(mov.created_at)) return false;
 
-      if (mov.status === "paid" || mov.status === "reversed") {
+    // Solo movimientos disponibles.
+    if (mov.status !== "available") return false;
+
+    // No puede estar comprometido ni pagado.
+    if (tieneRetiroActivo(mov.id)) return false;
+    if (tieneRetiroPagado(mov.id)) return false;
+
+    // Modelo financiero V2:
+    // debe tener determinación fiscal resuelta
+    // y un importe neto válido.
+    if (mov.modelo_financiero_version === 2) {
+      if (
+        !["determinado", "no_sujeto"].includes(
+          mov.estado_determinacion_fiscal ?? ""
+        )
+      ) {
         return false;
       }
 
-      if (tieneRetiroActivo(mov.id)) return false;
-      if (tieneRetiroPagado(mov.id)) return false;
+      if (
+        mov.neto_establecimiento === null ||
+        Number(mov.neto_establecimiento) <= 0
+      ) {
+        return false;
+      }
+    }
 
-      return true;
-    });
-  }, [movimientos, aplicaciones]);
+    return true;
+  });
+}, [movimientos, aplicaciones]);
 
-  const mesActual = useMemo(() => {
-    return movimientos.filter(
-      (mov) =>
-        esMesActualMexico(mov.created_at) &&
-        mov.status !== "reversed"
-    );
-  }, [movimientos]);
+  const semanaActual = useMemo(() => {
+  return movimientos.filter(
+    (mov) =>
+      esSemanaActualMexico(mov.created_at) &&
+      mov.status !== "reversed"
+  );
+}, [movimientos]);
 
   const enProceso = useMemo(() => {
     return movimientos.filter((mov) =>
@@ -338,7 +369,7 @@ setTieneDatosBancarios(
     0
   );
 
-  const generadoMesActual = mesActual.reduce(
+  const generadoSemanaActual = semanaActual.reduce(
     (acc, mov) => acc + Number(mov.neto_establecimiento),
     0
   );
@@ -589,26 +620,26 @@ setModalExitoOpen(true);
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-5">
             <div>
               <p className="text-xs uppercase tracking-[0.2em] text-blue-500 font-semibold">
-                Próximo cierre
+                Próximo cierre semanal
               </p>
 
               <h2 className="text-2xl font-bold text-[#1e3a8a] mt-2">
-                {mesActual.length} servicios generados este mes
+                {semanaActual.length} servicios generados esta semana
               </h2>
 
               <p className="text-slate-600 mt-2">
-                Estos servicios estarán disponibles para retiro cuando
-                termine el mes.
+                Estos servicios podrán solicitarse para retiro a partir del
+                próximo lunes, siempre que estén financieramente liberados.
               </p>
             </div>
 
             <div className="md:text-right">
               <p className="text-sm text-slate-500">
-                Generado este mes
+                Generado esta semana
               </p>
 
               <p className="text-3xl font-bold text-[#1e3a8a] mt-1">
-                {formatMoney(generadoMesActual)}
+                {formatMoney(generadoSemanaActual)}
               </p>
             </div>
           </div>

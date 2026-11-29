@@ -148,3 +148,9 @@ Ninguna modificación a los Términos y Condiciones deberá realizarse sin que p
 - Las retenciones se calculan por operación, con porcentajes vigentes confirmados operativamente con el contador; su declaración/entero se concilia mensualmente. Cambios 2027 se gestionarán por vigencias sin alterar snapshots anteriores.
 
 **Estado:** decisión funcional aceptada, **no implementada** en el flujo de retiros. La aplicación exacta de reglas fiscales, CFDI consolidados y cláusulas legales requiere validación/documentación formal con contador y asesor legal. V1 permanece mensual.
+
+## Estado de liquidación del retiro
+
+El PDF llamado estado de liquidación es un documento informativo con desglose de importes persistidos en los movimientos y aplicaciones del retiro. No es CFDI, no sustituye comprobantes fiscales de servicio/comisión y no constituye por sí mismo una declaración o determinación de retenciones.
+
+Las tasas y bases de retenciones almacenadas en los snapshots V2 incluyen reglas cuyo estado se documentó como provisional y cuya aplicabilidad al servicio Dropit requiere validación profesional. No modificar movimientos históricos pagados para reflejar cambios posteriores; cualquier corrección debe seguir un proceso contable/fiscal definido.

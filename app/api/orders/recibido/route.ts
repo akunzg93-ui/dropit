@@ -236,6 +236,47 @@ export async function POST(req: Request) {
     );
 
     // =====================================================
+// DETERMINACIÓN Y LIBERACIÓN FISCAL V2
+// No debe bloquear la recepción logística.
+// =====================================================
+
+if (
+  Number(recepcion?.modelo_financiero_version) === 2 &&
+  recepcion?.movimiento_id &&
+  recepcion?.establecimiento_uuid
+) {
+  try {
+    const { data: resultadoFiscal, error: errorFiscal } =
+      await supabase.rpc("procesar_movimientos_fiscales_v2", {
+        p_establecimiento_id: recepcion.establecimiento_uuid,
+        p_movimiento_id: recepcion.movimiento_id,
+      });
+
+    if (errorFiscal) {
+      console.error(
+        "⚠️ Error procesando movimiento fiscal V2:",
+        errorFiscal
+      );
+    } else if (resultadoFiscal?.errores > 0) {
+      console.error(
+        "⚠️ Movimiento V2 pendiente por error fiscal:",
+        resultadoFiscal
+      );
+    } else {
+      console.log(
+        "✅ Procesamiento fiscal V2:",
+        resultadoFiscal
+      );
+    }
+  } catch (errorFiscal) {
+    console.error(
+      "⚠️ Excepción procesando movimiento fiscal V2:",
+      errorFiscal
+    );
+  }
+}
+
+    // =====================================================
     // QR
     // =====================================================
 

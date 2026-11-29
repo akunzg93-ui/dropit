@@ -235,7 +235,7 @@ La elegibilidad temporal se determina por mes cerrado usando `America/Mexico_Cit
 
 ### `crear_retiro_desde_movimientos(uuid, bigint[])`
 
-Operación atómica para crear una solicitud. Bloquea con `FOR UPDATE` los `balance_movimientos` seleccionados, valida propiedad, mes cerrado en `America/Mexico_City`, estado, ausencia de otro retiro activo y existencia de datos bancarios del titular; después crea `retiros` con snapshot de la cuenta destino, `retiro_aplicaciones` y `retiro_detalles` dentro de la misma transacción. Si faltan datos bancarios devuelve `DATOS_BANCARIOS_REQUIRED`.
+Operación atómica para crear una solicitud. Bloquea con `FOR UPDATE` los `balance_movimientos` seleccionados, valida propiedad, semana cerrada (lunes 00:00 en `America/Mexico_City`), estado, ausencia de otro retiro activo y existencia de datos bancarios del titular; después crea `retiros` con snapshot de la cuenta destino, `retiro_aplicaciones` y `retiro_detalles` dentro de la misma transacción. Si faltan datos bancarios devuelve `DATOS_BANCARIOS_REQUIRED`. En QA desde el 15/11/2026 el error de corte es `SEMANA_NO_CERRADA`; la RPC compartida aplica esta periodicidad tanto a V1 como a V2. Producción pendiente. El control de CFDI requerido todavía no forma parte de esta RPC.
 
 ### `actualizar_retiro_admin(uuid, uuid, text, text)`
 

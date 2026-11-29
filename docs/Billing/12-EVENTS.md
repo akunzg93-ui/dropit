@@ -1,6 +1,6 @@
 # Billing - Events
 
-> Última actualización: 27/08/2026
+> Última actualización: 29/11/2026
 
 ## OrderReceivedByEstablishment
 
@@ -22,14 +22,16 @@ El CFDI supera validaciones locales y PAC/SAT. La factura pasa a `emitida`. Este
 
 La validación falla. La factura pasa a `error` con motivo trazable.
 
-## MonthlyReconciliationClosed
-
-Evento futuro: cierre y conciliación mensual de líneas financieras antes del pago.
-
 ## EstablishmentPaid
 
-Evento futuro: pago confirmado después de conciliación.
+El administrador confirma el pago del retiro. La transición se realiza antes de los procesos documentales posteriores; un error PAC/PDF no revierte `paid`.
 
-## DropitMonthlyCommissionInvoiceIssued
+## DropitRetirementCommissionInvoiceIssued (QA/local)
 
-Evento futuro: CFDI consolidado mensual de comisión de Dropit al establecimiento, sujeto a validación fiscal definitiva.
+Después del pago, Dropit emite un CFDI consolidado por retiro para la comisión e IVA de comisión. No representa la factura del servicio del establecimiento.
+
+## EstablishmentSettlementStatementGenerated (QA/local)
+
+Se crea un PDF informativo con el desglose de importes financieros almacenados en movimientos V2 del retiro. El PDF no es CFDI y no determina legalmente retenciones.
+
+La conciliación mensual continúa siendo una función distinta; no debe describirse como disparador del flujo documental probado por retiro.

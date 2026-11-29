@@ -80,15 +80,15 @@ export async function POST(req: Request) {
         );
       }
 
-      if (message.includes("MES_NO_CERRADO")) {
-        return NextResponse.json(
-          {
-            error:
-              "Uno o más servicios todavía pertenecen al mes actual",
-          },
-          { status: 400 }
-        );
-      }
+      if (message.includes("SEMANA_NO_CERRADA")) {
+  return NextResponse.json(
+    {
+      error:
+        "Uno o más servicios todavía pertenecen a la semana actual. Podrás solicitar su retiro a partir del próximo lunes.",
+    },
+    { status: 400 }
+  );
+}
 
       if (message.includes("MOVIMIENTO_NO_ELEGIBLE")) {
         return NextResponse.json(

@@ -274,35 +274,19 @@ El tratamiento de descuentos financiados por Dropit
 en el CFDI del establecimiento requiere validación fiscal
 antes de activar la facturación V2.
 
-## 7. Factura de comisión Dropit
+## 7. Documentos de Dropit al establecimiento
 
-Dropit factura al establecimiento por su
-servicio de intermediación.
+Al pasar un retiro a `paid`, Dropit emite en QA/local un CFDI consolidado por ese retiro, únicamente por la comisión de intermediación y su IVA. El subtotal es la suma de `comision_monto`; el impuesto es la suma de `iva_monto`. No incluye el valor del servicio ni las retenciones del establecimiento.
 
-El modelo acordado contempla una factura
-consolidada mensual por establecimiento.
+Además, se genera un **estado de liquidación informativo**, separado del CFDI, que explica el servicio, IVA del servicio, retenciones guardadas en cada movimiento, comisión, IVA de comisión y neto pagado. Este PDF no es un comprobante fiscal.
 
-Actualmente no se emite automáticamente
-un CFDI de comisión por cada pedido.
+La emisión documental ocurre después de que la RPC confirma el pago. Si falla el PAC o el servicio PDF, el retiro no se revierte. La lista y descargas están disponibles en el panel `Facturas de Dropit`, con APIs autenticadas y archivos en storage privado.
 
-### Base económica V2
+La liquidación V2 requiere movimientos pagados V2 en MXN y aplicaciones consistentes. Retiros mixtos o históricos V1 no son compatibles con este generador.
 
-La comisión se calcula sobre el subtotal
-del servicio, sin IVA.
+El flujo fue probado en QA/local. Vercel y Producción aún requieren despliegue y verificación. Para detalle de endpoints, storage, elegibilidad y limitaciones fiscales, consultar [Documentos de retiros](./15-dropit-retirement-documents.md).
 
-La factura de Dropit distingue:
-
-- Subtotal de comisión.
-- IVA de comisión.
-- Total de comisión.
-
-El importe correspondiente se relaciona con:
-
-`comision_monto + iva_monto`
-
-El momento de emisión, tratamiento fiscal y
-consolidación definitiva requieren validación
-con el especialista fiscal.
+Las retenciones del snapshot pueden ser provisionales. No deben interpretarse como determinación legal definitiva hasta su validación profesional.
 
 ## 8. Conciliación y liquidación
 

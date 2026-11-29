@@ -176,7 +176,7 @@ Requiere Bearer token. Registra o actualiza la cuenta bancaria única del titula
 
 ## `POST /api/orders/retiros/solicitar`
 
-Requiere Bearer token. Recibe `{ balance_movimiento_ids: number[] }`, autentica al usuario y delega la operación a `crear_retiro_desde_movimientos`. La RPC valida propiedad, cierre mensual en `America/Mexico_City`, elegibilidad, ausencia de otro retiro activo y existencia de datos bancarios; bloquea los movimientos y crea cabecera, aplicaciones y subtotales atómicamente. La cabecera conserva un snapshot de titular, banco y CLABE. Si falta cuenta bancaria la API responde `DATOS_BANCARIOS_REQUIRED`.
+Requiere Bearer token. Recibe `{ balance_movimiento_ids: number[] }`, autentica al usuario y delega la operación a `crear_retiro_desde_movimientos`. La RPC valida propiedad, cierre semanal (lunes 00:00, `America/Mexico_City`) en QA, elegibilidad, ausencia de otro retiro activo y existencia de datos bancarios; bloquea los movimientos y crea cabecera, aplicaciones y subtotales atómicamente. La cabecera conserva un snapshot de titular, banco y CLABE. Si falta cuenta bancaria la API responde `DATOS_BANCARIOS_REQUIRED`. Para movimientos de la semana actual, la RPC devuelve `SEMANA_NO_CERRADA` y la API responde 400. El filtro documental de CFDI pendiente aún no se aplica en esta RPC; Producción pendiente.
 
 ## `POST /api/orders/retiros/update`
 

@@ -10,6 +10,8 @@ import StarsPromedio from "@/app/components/StarsPromedio";
 import { loadStripe } from "@stripe/stripe-js";
 import { Elements } from "@stripe/react-stripe-js";
 import ProteccionCheckoutForm from "./proteccion-checkout-form";
+import { useRouter } from "next/navigation";
+import FlowGuideModal from "@/components/ui/FlowGuideModal";
 
 import {
   Select,
@@ -40,7 +42,80 @@ function toNumber(value) {
   return Number(String(value || "0").replace(",", "."));
 }
 
+const DIAS_SEMANA = [
+  "",
+  "Lun",
+  "Mar",
+  "Mié",
+  "Jue",
+  "Vie",
+  "Sáb",
+  "Dom",
+];
+
+function formatearHorarios(horarios = []) {
+  if (!horarios.length) return [];
+
+  const porDia = {};
+
+  horarios.forEach((h) => {
+    const dia = Number(h.dia_semana);
+
+    if (dia < 1 || dia > 7) return;
+
+    if (!porDia[dia]) porDia[dia] = [];
+
+    porDia[dia].push(
+      `${String(h.hora_apertura).slice(0, 5)}–${String(
+        h.hora_cierre
+      ).slice(0, 5)}`
+    );
+  });
+
+  const resultado = [];
+
+  for (let dia = 1; dia <= 7; dia++) {
+    const intervalos = (porDia[dia] || []).sort();
+
+    resultado.push({
+      dia: DIAS_SEMANA[dia],
+      horario: intervalos.length
+        ? intervalos.join(" / ")
+        : "Cerrado",
+    });
+  }
+
+  // Agrupar días consecutivos con el mismo horario
+  const grupos = [];
+
+  resultado.forEach((actual) => {
+    const ultimo = grupos[grupos.length - 1];
+
+    if (ultimo && ultimo.horario === actual.horario) {
+      ultimo.fin = actual.dia;
+    } else {
+      grupos.push({
+        inicio: actual.dia,
+        fin: actual.dia,
+        horario: actual.horario,
+      });
+    }
+  });
+
+  return grupos.map((g) => ({
+    dias:
+      g.inicio === g.fin
+        ? g.inicio
+        : `${g.inicio}–${g.fin}`,
+    horario: g.horario,
+  }));
+}
+
 export default function CrearPedido() {
+  const router = useRouter();
+
+  const [mostrarCompraExitosa, setMostrarCompraExitosa] = useState(false);
+
   const [producto, setProducto] = useState("");
   const [tamano, setTamano] = useState("");
   const [correoComprador, setCorreoComprador] = useState("");
@@ -132,6 +207,28 @@ export default function CrearPedido() {
   }, []);
 
   useEffect(() => {
+  const params = new URLSearchParams(window.location.search);
+
+  if (params.get("coins") === "ok") {
+    setMostrarCompraExitosa(true);
+  }
+}, []);
+
+function cerrarPopupCompra() {
+  setMostrarCompraExitosa(false);
+
+  const params = new URLSearchParams(window.location.search);
+  params.delete("coins");
+
+  const query = params.toString();
+
+  router.replace(
+    `${window.location.pathname}${query ? `?${query}` : ""}`,
+    { scroll: false }
+  );
+}
+
+  useEffect(() => {
     if (tamano) cargarEstablecimientos();
   }, [tamano]);
 
@@ -147,12 +244,37 @@ export default function CrearPedido() {
   .select("*")
   .eq("activo", true);
 
+if (error) {
+  setMensaje("Error cargando establecimientos");
+  return;
+}
+
+// Consultar horarios semanales
+const { data: horarios, error: horariosError } = await supabase
+  .from("establecimiento_horarios")
+  .select(
+    "establecimiento_uuid, dia_semana, hora_apertura, hora_cierre"
+  );
+
+if (horariosError) {
+  console.error("Error cargando horarios:", horariosError);
+}
+
+const establecimientosConHorarios = (data || []).map((est) => ({
+  ...est,
+  horarios_semanales: (horarios || []).filter(
+    (h) => h.establecimiento_uuid === est.uuid
+  ),
+}));
+
     if (error) {
       setMensaje("Error cargando establecimientos");
       return;
     }
 
-    const disponibles = data.filter((e) => Number(e[columnaCap]) > 0);
+    const disponibles = establecimientosConHorarios.filter(
+  (e) => Number(e[columnaCap]) > 0
+);
 
     setEstablecimientos(disponibles);
     setSeleccionados([]);
@@ -477,8 +599,42 @@ await guardarEstablecimientosDefault(vendedorId);
   }
 
   return (
-    <div ref={topRef} className="min-h-screen bg-slate-50 px-5 py-12">
-      <div className="max-w-6xl mx-auto space-y-8">
+  <div ref={topRef} className="min-h-screen bg-slate-50 px-5 py-12">
+
+    {mostrarCompraExitosa && (
+      <FlowGuideModal
+        title="¡Felicidades! Compra exitosa"
+        subtitle="Tus Coins están listas para utilizarse. 🎉"
+        steps={[
+          {
+            emoji: "📦",
+            title: "Crea tu pedido",
+            text: "Ingresa la información del paquete y el correo de tu cliente.",
+          },
+          {
+            emoji: "🏪",
+            title: "Elige establecimientos",
+            text: "Selecciona las ubicaciones donde podrás entregar tu paquete.",
+          },
+          {
+            emoji: "🚀",
+            title: "¡Listo!",
+            text: "Comparte el folio para que tu cliente continúe el proceso.",
+          },
+        ]}
+        tip="Puedes consultar tus Coins disponibles en la parte superior de esta pantalla."
+        actions={[
+          {
+            label: "Crear mi pedido",
+            onClick: cerrarPopupCompra,
+            variant: "primary",
+          },
+        ]}
+        onClose={cerrarPopupCompra}
+      />
+    )}
+
+    <div className="max-w-6xl mx-auto space-y-8">
         <section className="bg-white border border-slate-200 rounded-3xl p-7 md:p-10 shadow-sm">
           <div className="grid md:grid-cols-[1.4fr_.8fr] gap-8 items-start">
             <div>
@@ -807,13 +963,40 @@ await guardarEstablecimientosDefault(vendedorId);
               </div>
 
               <p className="text-sm mt-2 text-slate-600 line-clamp-2">
-                {est.direccion}
-              </p>
+  {est.direccion}
+</p>
 
-              <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500">
-                <span>📦 Pequeño: {est.capacidad_small}</span>
-                <span>📦 Mediano: {est.capacidad_medium}</span>
-              </div>
+{est.horarios_semanales?.length > 0 ? (
+  <div className="mt-2 text-sm text-slate-600">
+    <p className="font-semibold mb-1">
+      🕒 Horarios de atención
+    </p>
+
+    {formatearHorarios(est.horarios_semanales).map((grupo) => (
+      <p key={grupo.dias} className="text-xs leading-5">
+        <span className="font-medium">{grupo.dias}:</span>{" "}
+        {grupo.horario}
+      </p>
+    ))}
+  </div>
+) : est.horario ? (
+  <p className="text-sm mt-2 text-slate-600">
+    🕒 <span className="font-semibold">Horario:</span>{" "}
+    {est.horario}
+  </p>
+) : null}
+
+
+              <div className="mt-3 text-xs text-slate-600">
+  <p className="font-semibold mb-1">
+    📦 Capacidad disponible
+  </p>
+
+  <div className="flex flex-wrap gap-x-4 gap-y-1 text-slate-500">
+    <span>Pequeño: {est.capacidad_small}</span>
+    <span>Mediano: {est.capacidad_medium}</span>
+  </div>
+</div>
 
               {defaultsAplicados && activo && (
                 <span className="mt-3 inline-flex rounded-full bg-blue-100 px-3 py-1 text-[11px] font-semibold text-[#2563eb]">

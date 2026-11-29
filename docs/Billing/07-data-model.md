@@ -1,6 +1,6 @@
 # Billing - Data Model
 
-> Última actualización: 15/10/2026
+> Última actualización: 29/11/2026
 
 ## Entidades vigentes
 
@@ -371,3 +371,13 @@ fiscales validadas.
 - Validación fiscal definitiva de retenciones.
 - Adaptación de los procesos de facturación a V2.
 - Pruebas integrales y despliegue a producción.
+
+## CFDI y liquidación asociados a retiros
+
+La tabla `invoices` puede asociar un CFDI Dropit con `retiro_id` y `tipo_emisor = dropit`. Para los retiros V2, el CFDI refleja la comisión consolidada (`SUM(comision_monto)`) y el IVA de comisión (`SUM(iva_monto)`). Sus XML/PDF viven en el bucket privado `billing-documents`, en `retiros/{retiroId}/dropit/{invoiceId}/`.
+
+El estado informativo se almacena como archivo PDF privado en `retiros/{retiroId}/liquidacion/estado-liquidacion.pdf`. Se reconstruye a partir de `retiro_aplicaciones` más `balance_movimientos`, usando los campos financieros persistidos y el snapshot fiscal, sin recalcular tasas.
+
+El CFDI Dropit y el estado informativo no reemplazan `invoice_requests` ni el CFDI que el establecimiento emite al vendedor. V1 y retiros mixtos se conservan históricamente y no califican para este generador V2.
+
+Estado QA/local; confirmar el esquema desplegado y la configuración de storage en Vercel antes de declarar Producción.

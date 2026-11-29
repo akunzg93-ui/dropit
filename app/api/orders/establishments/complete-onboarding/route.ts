@@ -54,6 +54,7 @@ export async function POST(req: Request) {
       .from("establecimientos")
       .select(`
         id,
+        uuid,
         usuario_id,
         nombre,
         direccion,
@@ -190,9 +191,8 @@ export async function POST(req: Request) {
 } = await supabase
   .from("establecimientos")
   .update({
-    fiscal_profile_id: fiscalProfile.id,
-    activo: true,
-  })
+  fiscal_profile_id: fiscalProfile.id,
+})
   .eq(
     "id",
     establecimiento.id
@@ -227,11 +227,47 @@ export async function POST(req: Request) {
       );
     }
 
-    return NextResponse.json({
-      ok: true,
+    // =====================================================
+// 7. Procesar movimientos fiscales V2 pendientes
+//
+// La vinculación fiscal ya fue guardada correctamente.
+// Si falla el procesamiento, no revertimos la vinculación.
+// =====================================================
 
-      establishment: actualizado,
-    });
+let procesamientoFiscal = {
+  ejecutado: false,
+  error: null as string | null,
+};
+
+try {
+  const { error: rpcError } = await supabase.rpc(
+    "procesar_movimientos_fiscales_v2",
+    {
+      p_establecimiento_id: establecimiento.uuid,
+    }
+  );
+
+  if (rpcError) {
+    throw rpcError;
+  }
+
+  procesamientoFiscal.ejecutado = true;
+} catch (rpcError) {
+  console.error(
+    "Error procesando movimientos fiscales V2:",
+    rpcError
+  );
+
+  procesamientoFiscal.error =
+    "El perfil fiscal se vinculó, pero quedaron movimientos pendientes de procesamiento.";
+}
+
+return NextResponse.json({
+  ok: true,
+  establishment: actualizado,
+  procesamiento_fiscal: procesamientoFiscal,
+});
+
   } catch (error) {
     if (
       error instanceof Error &&

@@ -34,8 +34,19 @@ function OnboardingFiscalContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  const establecimientoId =
-    searchParams.get("establecimiento_id");
+  const establecimientoIdUrl =
+  searchParams.get("establecimiento_id");
+
+const [establecimientos, setEstablecimientos] = useState([]);
+const [establecimientoId, setEstablecimientoId] = useState(
+  establecimientoIdUrl || ""
+);
+const [cargandoEstablecimientos, setCargandoEstablecimientos] =
+  useState(true);
+
+const establecimientoActual = establecimientos.find(
+  (est) => String(est.id) === String(establecimientoId)
+);
 
   const [perfiles, setPerfiles] = useState([]);
   const [perfilSeleccionado, setPerfilSeleccionado] =
@@ -74,6 +85,92 @@ function OnboardingFiscalContent() {
       Authorization: `Bearer ${session.access_token}`,
     };
   }
+
+  async function cargarEstablecimientos() {
+  try {
+    setCargandoEstablecimientos(true);
+    setError("");
+
+    const {
+      data: { user },
+      error: authError,
+    } = await supabase.auth.getUser();
+
+    if (authError || !user) {
+      throw new Error("UNAUTHORIZED");
+    }
+
+    const { data: profile, error: profileError } = await supabase
+      .from("profiles")
+      .select("role")
+      .eq("id", user.id)
+      .maybeSingle();
+
+    if (profileError || profile?.role !== "establishment") {
+      throw new Error("INVALID_ROLE");
+    }
+
+    const { data, error: establecimientosError } = await supabase
+      .from("establecimientos")
+      .select("id, nombre, fiscal_profile_id")
+      .eq("usuario_id", user.id)
+      .order("id", { ascending: true });
+
+    if (establecimientosError) {
+      throw establecimientosError;
+    }
+
+    const lista = data || [];
+    setEstablecimientos(lista);
+
+    if (lista.length === 0) {
+      setEstablecimientoId("");
+      setError("No tienes establecimientos registrados.");
+      setModo("error");
+      return;
+    }
+
+    if (establecimientoIdUrl) {
+      const solicitado = lista.find(
+        (est) => String(est.id) === String(establecimientoIdUrl)
+      );
+
+      if (!solicitado) {
+        setEstablecimientoId("");
+        setError("No tienes acceso a este establecimiento.");
+        setModo("error");
+        return;
+      }
+
+      setEstablecimientoId(String(solicitado.id));
+      return;
+    }
+
+    if (lista.length === 1) {
+      setEstablecimientoId(String(lista[0].id));
+      return;
+    }
+
+    setEstablecimientoId("");
+    setModo("seleccionar");
+  } catch (err) {
+    console.error("Error cargando establecimientos:", err);
+
+    if (err instanceof Error && err.message === "UNAUTHORIZED") {
+      router.replace("/establecimiento/login");
+      return;
+    }
+
+    setError(
+      err instanceof Error
+        ? err.message
+        : "No se pudieron cargar los establecimientos."
+    );
+    setModo("error");
+  } finally {
+    setCargandoEstablecimientos(false);
+  }
+}
 
 // =====================================================
 // Validar establecimiento
@@ -187,17 +284,29 @@ if (profile?.role !== "establishment") {
         return;
       }
 
-      const predeterminado =
-        profiles.find(
-          (perfil) =>
-            perfil.es_predeterminado
-        ) || profiles[0];
+      // Identificar el establecimiento seleccionado
+const establecimiento = establecimientos.find(
+  (est) => String(est.id) === String(establecimientoId)
+);
 
-      setPerfilSeleccionado(
-        predeterminado.id
-      );
+// Buscar primero el perfil fiscal vinculado
+const perfilVinculado = profiles.find(
+  (perfil) =>
+    perfil.id === establecimiento?.fiscal_profile_id
+);
 
-      setModo("lista");
+// Si no tiene perfil vinculado, sugerir el predeterminado
+const perfilPredeterminado =
+  profiles.find((perfil) => perfil.es_predeterminado) ||
+  profiles[0];
+
+// Priorizar siempre el perfil realmente vinculado
+const perfilInicial =
+  perfilVinculado || perfilPredeterminado;
+
+setPerfilSeleccionado(perfilInicial.id);
+
+setModo("lista");
     } catch (err) {
       console.error(
         "Error cargando perfiles fiscales:",
@@ -236,10 +345,16 @@ if (profile?.role !== "establishment") {
     }
   }
 
-  useEffect(() => {
-    cargarPerfiles();
-  }, [establecimientoId]);
+ useEffect(() => {
+  cargarEstablecimientos();
+}, [establecimientoIdUrl]);
 
+useEffect(() => {
+  if (cargandoEstablecimientos || !establecimientoId) return;
+
+  setModo("cargando");
+  cargarPerfiles();
+}, [establecimientoId, cargandoEstablecimientos]);
   // =====================================================
   // Crear perfil fiscal
   // =====================================================
@@ -454,6 +569,45 @@ if (profile?.role !== "establishment") {
 </p>
         </div>
 
+{establecimientos.length > 0 && (
+  <div className="mb-5 rounded-2xl border border-blue-100 bg-blue-50 p-4">
+    <label className="mb-2 block text-sm font-semibold text-[#1e3a8a]">
+      Establecimiento
+    </label>
+
+    {establecimientos.length === 1 ? (
+      <p className="font-semibold text-slate-800">
+        {establecimientos[0].nombre}
+      </p>
+    ) : (
+      <select
+        value={establecimientoId}
+        onChange={(e) => {
+          setError("");
+          setEstablecimientoId(e.target.value);
+        }}
+        className="w-full rounded-xl border border-blue-200 bg-white px-4 py-3 text-sm"
+      >
+        <option value="">Selecciona un establecimiento</option>
+
+        {establecimientos.map((est) => (
+          <option key={est.id} value={String(est.id)}>
+            {est.nombre}
+          </option>
+        ))}
+      </select>
+    )}
+
+    {establecimientoActual && (
+      <p className="mt-2 text-xs text-slate-600">
+        {establecimientoActual.fiscal_profile_id
+          ? "Este establecimiento tiene un perfil fiscal vinculado."
+          : "Este establecimiento todavía no tiene un perfil fiscal vinculado."}
+      </p>
+    )}
+  </div>
+)}
+
         <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
 
           <div className="mb-6 flex items-start gap-3 rounded-2xl border border-blue-100 bg-blue-50 p-4">
@@ -480,7 +634,7 @@ if (profile?.role !== "establishment") {
             </div>
           )}
 
-          {modo === "crear" ? (
+          {modo === "error" || modo === "seleccionar" ? null : modo === "crear" ? (
   <>
     <FiscalProfileForm
       nuevoPerfilFiscal={

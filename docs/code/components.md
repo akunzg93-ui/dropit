@@ -58,3 +58,7 @@ Modal reutilizable para hitos y siguientes pasos. Se utiliza cuando una acción 
 ## OnboardingModal
 
 Modal reutilizable para experiencias educativas por pasos. Admite paso actual y total, contenido específico por paso, regresar, avanzar, omitir y finalizar. Su presentación funciona como bottom sheet en móvil y modal centrado en escritorio. La persistencia del onboarding no pertenece al componente; la pantalla que lo utiliza decide cómo consultar y guardar el estado.
+
+### Extensión para compra de Coins (noviembre 2026)
+
+`FlowGuideModal` permite omitir `heroValue` para hitos sin folio o dato principal; en ese caso no se renderiza la tarjeta del dato y el encabezado ocupa una sola columna. `SharePedidoCard` continúa proporcionando el folio y conserva su presentación. El modal de compra de Coins reutiliza el mismo componente con tres pasos y una acción.

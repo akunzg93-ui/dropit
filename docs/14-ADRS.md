@@ -708,3 +708,81 @@ ADR-011 y ADR-012 definieron facturación desacoplada y retiros posteriores al c
 ## Alcance y consecuencias
 
 Esta ADR **reemplaza para V2 como objetivo** la periodicidad mensual de ADR-011/ADR-012, sin invalidar su implementación V1 existente ni su trazabilidad por movimientos. La decisión semanal **no está aún desplegada**. Se requiere adaptar backend, SQL de retiro, controles de aprobación/pago, conciliación, UI, pruebas end-to-end y documentación legal. No se asume que el CFDI semanal de comisiones sea el CFDI del pago al establecimiento.
+
+
+---
+
+# ADR-020
+
+## Nombre
+
+Corte semanal de retiros y control manual de pagos en lanzamiento.
+
+## Estado
+
+Aceptada e implementada parcialmente en QA el 15/11/2026. Sin despliegue a Producción ni E2E de retiro/pago completado.
+
+## Contexto
+
+ADR-012 estableció retiro manual posterior al cierre mensual; ADR-019 propuso cortes semanales para V2 y mantener V1 mensual. Se decidió reducir la espera de cobro y conservar revisión y dispersión manual por Dropit durante el arranque.
+
+## Decisión
+
+1. Corte lunes 00:00 `America/Mexico_City`; los movimientos de semanas anteriores pueden solicitarse si cumplen condiciones financieras y fiscales.
+2. El establecimiento solicita expresamente el retiro; Dropit aprueba y realiza la transferencia manualmente; el administrador registra la referencia y confirma `paid`. No hay pago automático ni retiro generado por el corte.
+3. Se modificó en QA la RPC **compartida** `crear_retiro_desde_movimientos` de mes a semana, por lo que **V1 y V2 quedan bajo corte semanal en QA**. Esto sustituye en QA la periodicidad descrita en ADR-012 y el objetivo de preservar V1 mensual de ADR-019; revisar compatibilidad histórica antes de migrar a Producción.
+4. La RPC exige `available`, propiedad, cuenta bancaria, no duplicidad activa y, en V2, determinación fiscal resuelta y neto positivo. La UI Balance filtra por semana cerrada y `available`.
+5. El bloqueo por CFDI requerido, previsto en ADR-019, **no está implementado en la RPC actual**; sigue pendiente. Las retenciones por otros regímenes y el E2E de aprobación, pago y factura consolidada tampoco están validados.
+6. La automatización de pagos se pospone explícitamente a una fase futura.
+
+## Validación y alcance
+
+QA: función verificada con `SEMANA_NO_CERRADA`; Balance carga tras ajustes; movimiento 70 del pedido 94, $62.64, `available`/`determinado`, todavía no elegible el 15/11/2026. Pendiente comprobar solicitud desde el lunes 16/11/2026, aprobación, pago y facturación; pendiente migración a Producción.
+
+---
+
+# ADR-021
+
+## Perfil fiscal único compartido por establecimientos de una cuenta
+
+**Estado:** Aceptada. Datos QA alineados; garantía completa de DB/API pendiente de revisión.  
+**Fecha:** 29/11/2026
+
+### Contexto
+
+Los establecimientos pertenecen a una cuenta de usuario. Permitir que cada ubicación tenga identidad fiscal diferente crea duplicidad de identidad y puede producir CFDI al receptor incorrecto. La revisión QA encontró asignaciones divergentes que se corrigieron para usar el perfil fiscal del titular.
+
+### Decisión
+
+Cada usuario propietario tendrá un perfil fiscal común para todos sus establecimientos. `establecimientos.fiscal_profile_id` debe referir al perfil común del usuario. La interfaz no ofrecerá perfiles diferentes por establecimiento. No alterar los snapshots ni movimientos históricos ya determinados o pagados.
+
+### Consecuencias
+
+- Al crear/editar establecimiento, validar titularidad del perfil y que coincida con el perfil común de la cuenta.
+- Revisar si la unicidad y consistencia están protegidas en base de datos y todas las APIs; una restricción solo visual no satisface la regla.
+- Cambiar el perfil común debe tener una política para snapshots nuevos y preservar evidencia histórica.
+
+---
+
+# ADR-022
+
+## Separación del CFDI de comisión y el estado informativo de liquidación
+
+**Estado:** Aceptada; probada en QA/local. Despliegue a Vercel pendiente.  
+**Fecha:** 29/11/2026
+
+### Contexto
+
+El CFDI de Dropit acredita los ingresos por comisión e IVA de comisión. El establecimiento necesita además entender cuánto recibió por los servicios y cómo se compone el neto del retiro. Mezclar conceptos en un único comprobante puede atribuir carácter fiscal a un desglose informativo.
+
+### Decisión
+
+Después de confirmar un retiro como `paid`, emitir un CFDI Dropit consolidado por retiro solo por la comisión e IVA de comisión y producir, por separado, un estado de liquidación PDF informativo. Este PDF lista importes ya persistidos, incluye retenciones guardadas en cada snapshot y no es CFDI ni recalcula determinaciones fiscales. El fallo documental nunca revierte el pago confirmado.
+
+La generación de estado acepta movimientos V2 en MXN con importes consistentes. Retiros V1 o mixtos se excluyen sin modificar su historial.
+
+### Consecuencias
+
+- Mantener APIs autenticadas, archivos privados y `tipo_emisor = dropit` asociado a `retiro_id`.
+- La tasa/base de retenciones conserva la advertencia de validación profesional; el PDF no prueba su aplicabilidad.
+- Verificar filtros del panel, signos negativos, entorno PDF/PAC y descarga en Vercel antes de cerrar despliegue.

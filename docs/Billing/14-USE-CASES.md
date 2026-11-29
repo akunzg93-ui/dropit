@@ -1,6 +1,6 @@
 # Billing - Use Cases
 
-> Última actualización: 27/08/2026
+> Última actualización: 29/11/2026
 
 ## UC-001 Solicitar factura
 
@@ -32,7 +32,12 @@ Valida emisor, receptor, importe y vigencia fiscal PAC/SAT. Resultado válido: `
 **Actor:** Admin/Billing.  
 **Estado:** pendiente de implementación. Revisa operaciones, requisitos fiscales y líneas bloqueadas antes del pago.
 
-## UC-007 Emitir CFDI mensual de comisión Dropit
+## UC-007 Emitir CFDI de comisión Dropit por retiro pagado
 
-**Actor:** Billing.  
-**Estado:** pendiente de implementación y validación fiscal final. Se plantea consolidado por establecimiento, no por pedido.
+**Actor:** Billing/admin.  
+**Estado:** probado en QA/local; Vercel pendiente. Al confirmar un retiro como `paid`, Dropit emite un CFDI por comisión de intermediación e IVA de comisión, consolidado con los movimientos del retiro. No incluye el servicio ni retenciones.
+
+## UC-008 Consultar y descargar estado de liquidación
+
+**Actor:** Establecimiento.  
+**Estado:** probado en QA/local; Vercel pendiente. Desde Facturas de Dropit descarga el PDF informativo de un retiro pagado V2. El documento explica los importes guardados en cada movimiento y no es CFDI ni una determinación fiscal.

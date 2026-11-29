@@ -271,3 +271,17 @@ Representa el punto de entrada del sistema de pagos de Dropit. :contentReference
 4. Procesar pago.
 5. Acreditar Coins.
 6. Redirigir al flujo de creación del pedido.
+## Ajustes en crear pedido — noviembre 2026
+
+**Horarios y capacidad de establecimientos**
+
+- `app/vendedor/crear-pedido/page.js` consulta establecimientos activos y `establecimiento_horarios` (`establecimiento_uuid`, `dia_semana`, `hora_apertura`, `hora_cierre`).
+- Asocia horarios a cada establecimiento mediante `establecimientos.uuid`, formatea intervalos por día y agrupa días consecutivos con horario idéntico. Si no hay registros semanales, utiliza el campo legado `establecimientos.horario` cuando existe.
+- Las tarjetas indican «Capacidad disponible» con `capacidad_small` y `capacidad_medium`. El filtrado de candidatos por capacidad positiva para el tamaño elegido se mantiene; no se reserva capacidad por mostrarlos o seleccionarlos como candidatos.
+
+**Confirmación visual posterior a compra de Coins**
+
+- `app/vendedor/coins/page.js` redirige después de `onSuccess` a `/vendedor/crear-pedido?coins=ok`.
+- `app/vendedor/crear-pedido/page.js` detecta el parámetro y muestra `FlowGuideModal` con pasos para crear pedido, elegir establecimientos y compartir folio.
+- El cierre oculta el modal y elimina el parámetro mediante navegación sin scroll; no modifica el consumo de Coins ni la creación del pedido.
+- `coins=ok` no es prueba de acreditación; la acreditación real sigue el webhook/RPC de Stripe. La verificación de saldo permanece separada.

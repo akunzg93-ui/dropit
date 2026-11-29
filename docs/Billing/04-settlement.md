@@ -1,6 +1,6 @@
 # Billing - Conciliación y retiros
 
-> Última actualización: 20/10/2026
+> Última actualización: 29/11/2026
 
 ## 1. Modelo financiero vigente
 
@@ -33,7 +33,7 @@ La validación fiscal y la disponibilidad económica permanecen desacopladas.
 
 El modelo V1 conserva sus reglas actuales para evitar modificaciones retroactivas en pedidos y Coins históricos.
 
-### Modelo V2 — En desarrollo
+### Modelo V2 — Implementado en QA; Producción pendiente
 
 El modelo financiero V2 separa:
 
@@ -52,6 +52,8 @@ El establecimiento conserva el mismo valor nominal del servicio independientemen
 Dropit financia íntegramente los descuentos.
 
 ## 2. Cálculo financiero V2
+
+El procesamiento V2 y la selección de movimientos con determinación fiscal se ejercitan en QA. La emisión de CFDI de comisión y la liquidación informativa asociadas a retiro pagado se describen en [Documentos de retiros](./15-dropit-retirement-documents.md). No se considera desplegado a Producción hasta su verificación en Vercel.
 
 ### Precios iniciales
 
@@ -86,7 +88,7 @@ El cálculo previsto es:
 
 `neto_establecimiento = servicio_total - comision_monto - iva_monto - retencion_isr - retencion_iva`
 
-Las retenciones se aplicarán únicamente conforme a reglas fiscales previamente validadas.
+Las retenciones se registran en el snapshot financiero. Algunas reglas QA tienen carácter provisional y requieren validación profesional antes de considerarse definitivas. Los movimientos pagados conservan su determinación histórica.
 
 Los movimientos pendientes de determinación fiscal no tendrán un neto definitivo liquidable.
 
@@ -165,47 +167,21 @@ La posibilidad de liquidar a estos establecimientos dependerá de la validación
 
 No se aplicarán tasas de retención automáticas sin validación fiscal.
 
-## 4. Elegibilidad de retiro: V1 vigente y V2 semanal objetivo
+## 4. Corte semanal y elegibilidad de retiro — QA (15/11/2026)
 
-**V1 (vigente):** el cierre del mes habilita el derecho a solicitar retiro de los movimientos elegibles. Esta regla no se modifica.
+**Decisión operativa:** corte semanal lunes 00:00, hora `America/Mexico_City`. El periodo comprende lunes a domingo. El corte habilita solicitar retiros de movimientos anteriores al inicio de la semana actual; no genera retiros ni pagos automáticamente.
 
-**V2 (decisión funcional; todavía no implementada en retiros):** corte de lunes a domingo y habilitación de solicitudes el lunes siguiente, usando `America/Mexico_City`. Una factura requerida y pendiente o no validada bloquea solamente los movimientos relacionados, no el resto del saldo. Si el CFDI se valida después del corte, el movimiento espera al siguiente lunes. Los movimientos elegibles no expiran. No confundir fecha de corte con fecha efectiva de transferencia.
+**Implementación real en QA:** la RPC `crear_retiro_desde_movimientos` compara `balance_movimientos.created_at` contra `date_trunc('week', now() AT TIME ZONE 'America/Mexico_City')`, en hora de México, y devuelve `SEMANA_NO_CERRADA` para movimientos de la semana actual. Esta regla **se aplica a V1 y V2 en la RPC compartida**; reemplaza la restricción mensual anterior en QA. No se ha migrado a Producción.
 
-La zona horaria oficial es:
+Para solicitar retiro se exige: propiedad del titular, semana cerrada, `status = available`, ausencia de retiro activo `pending`/`approved`, cuenta bancaria registrada y monto positivo. Para V2 se exige adicionalmente `estado_determinacion_fiscal IN ('determinado','no_sujeto')` y `neto_establecimiento > 0`. La RPC calcula el monto a partir de los movimientos seleccionados, no de una cantidad escrita por el usuario.
 
-`America/Mexico_City`
+**Diferenciar:** `available` representa liberación financiera, no necesariamente elegibilidad temporal de retiro. La tarjeta «Disponible» del frontend de Balance representa actualmente **elegible para solicitar**, mientras que `establecimiento_saldos.saldo_disponible` puede incluir movimientos de la semana actual. No son métricas equivalentes.
 
-El establecimiento no está obligado a retirar el mes completo.
+El establecimiento selecciona movimientos individuales o de varios establecimientos de su cuenta; no hay retiro forzoso ni caducidad de saldo. Dropit aprueba y paga manualmente tras la solicitud; la automatización de pagos se pospone para una fase posterior.
 
-Puede:
+**Control documental CFDI:** ADR-019 contempla bloquear los movimientos cuyo CFDI requerido no esté validado, y posponer al siguiente corte los validados tarde. **La RPC semanal inspeccionada NO implementa todavía esa condición**. No considerar este control desplegado ni probado; requiere revisión de diseño y desarrollo independiente antes de producción.
 
-- Elegir servicios individuales.
-- Combinar meses cerrados.
-- Combinar varios establecimientos de su cuenta en una sola solicitud.
-
-El saldo ganado no expira.
-
-Los movimientos del mes corriente se muestran como generación del próximo cierre, pero no son elegibles todavía.
-
-### Elegibilidad V1
-
-Conserva las reglas vigentes.
-
-### Elegibilidad V2 (objetivo, aún no integrada al retiro)
-
-Para solicitar un retiro, el movimiento debe cumplir simultáneamente:
-
-1. Pertenecer al titular.
-2. Haber alcanzado un corte semanal habilitado (lunes posterior al periodo lunes-domingo, hora de México).
-3. Tener `status = available`.
-4. Tener determinación fiscal resuelta.
-5. Contener el neto definitivo calculado.
-6. No formar parte de otro retiro activo.
-7. Si el vendedor solicitó factura del servicio, contar con CFDI del establecimiento validado; de lo contrario, el movimiento sigue bloqueado para retiro. La ausencia de solicitud no elimina por sí sola las obligaciones fiscales de emisión.
-
-**Estado real de QA:** `crear_retiro_desde_movimientos` sigue verificando mes cerrado y todavía no implementa la elegibilidad semanal ni el bloqueo documental. No afirmar que el flujo semanal está operativo.
-
-Un movimiento V2 con determinación pendiente no puede retirarse, aunque corresponda a un mes cerrado.
+**Validación QA:** pedido 94 / movimiento 70 (13/11/2026 UTC), modelo V2, `determinado`, `available`, neto $62.64; se comprobó el saldo y que al 15/11/2026 corresponde a semana no cerrada. La pantalla de Balance cargó tras ajustar filtro semanal, estado `available` y textos; **no se ha probado aún una solicitud exitosa después del corte**, aprobación, pago ni CFDI consolidado.
 
 ## 5. Construcción de la solicitud
 

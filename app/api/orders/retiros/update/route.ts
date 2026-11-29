@@ -1,5 +1,8 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
+import { generateEstablishmentSettlementStatement } from "@/lib/billing/generateEstablishmentSettlementStatement";
+import { getPacProvider } from "@/lib/billing/pac/factory";
+import { issueEstablishmentSettlementInvoice } from "@/lib/billing/issueEstablishmentSettlementInvoice";
 
 export async function POST(req: Request) {
   try {
@@ -131,17 +134,98 @@ export async function POST(req: Request) {
         );
       }
 
-if (message.includes("REFERENCIA_PAGO_REQUIRED")) {
-  return NextResponse.json(
-    { error: "La referencia de pago es obligatoria" },
-    { status: 400 }
-  );
-}
+      if (message.includes("REFERENCIA_PAGO_REQUIRED")) {
+        return NextResponse.json(
+          {
+            error: "La referencia de pago es obligatoria",
+          },
+          { status: 400 }
+        );
+      }
 
       return NextResponse.json(
         { error: "No fue posible actualizar el retiro" },
         { status: 500 }
       );
+    }
+
+    // =====================================================
+        // =====================================================
+    // FACTURA CFDI Y ESTADO DE LIQUIDACIÓN
+    //
+    // La RPC ya confirmó el pago.
+    // Un error de facturación o del PDF no revierte el retiro.
+    // =====================================================
+
+    if (status === "paid") {
+      let facturacion: Record<string, unknown>;
+
+      try {
+        const pac = getPacProvider();
+
+        const factura =
+          await issueEstablishmentSettlementInvoice({
+            retiroId,
+            pac,
+          });
+
+        facturacion = {
+          estado: "emitida",
+          invoice_id: factura.invoiceId,
+          uuid: factura.uuid,
+          subtotal: factura.subtotal,
+          impuestos: factura.impuestos,
+          total: factura.total,
+        };
+      } catch (billingError) {
+        console.error(
+          "Retiro pagado, error de facturación:",
+          billingError
+        );
+
+        facturacion = {
+          estado: "error",
+          mensaje:
+            billingError instanceof Error
+              ? billingError.message
+              : "ERROR_FACTURACION_DESCONOCIDO",
+        };
+      }
+
+      let liquidacion: Record<string, unknown>;
+
+      try {
+        const documento =
+          await generateEstablishmentSettlementStatement({
+            retiroId,
+          });
+
+        liquidacion = {
+          estado: "generado",
+          total: documento.total,
+          movimientos: documento.movimientos,
+        };
+      } catch (statementError) {
+        console.error(
+          "Retiro pagado, error generando estado de liquidación:",
+          statementError
+        );
+
+        liquidacion = {
+          estado: "error",
+          mensaje:
+            statementError instanceof Error
+              ? statementError.message
+              : "ERROR_LIQUIDACION_DESCONOCIDO",
+        };
+      }
+
+      return NextResponse.json({
+        ok: true,
+        retiro: data,
+        facturacion,
+        liquidacion,
+      });
     }
 
     return NextResponse.json({

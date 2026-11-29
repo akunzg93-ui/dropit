@@ -1,6 +1,6 @@
 # Billing - Invoice Processing
 
-> Última actualización: 27/08/2026
+> Última actualización: 29/11/2026
 
 ## Solicitud
 

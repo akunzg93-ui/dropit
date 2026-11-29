@@ -33,7 +33,7 @@ export default function FlowGuideModal({
   title: string;
   subtitle: string;
   heroLabel?: string;
-  heroValue: string;
+  heroValue?: string;
   steps: Step[];
   tip: string;
   feedback?: string;
@@ -58,7 +58,11 @@ export default function FlowGuideModal({
         </button>
 
         <div className="bg-gradient-to-r from-blue-700 via-blue-600 to-blue-500 p-8 md:p-10 text-white">
-          <div className="grid md:grid-cols-[1fr_1.1fr] gap-6 items-center pr-10">
+          <div
+  className={`grid gap-6 items-center pr-10 ${
+    heroValue ? "md:grid-cols-[1fr_1.1fr]" : "grid-cols-1"
+  }`}
+>
             <div className="flex items-center gap-5">
               <div className="w-24 h-24 rounded-full bg-white/15 border-4 border-white/40 flex items-center justify-center shadow-lg animate-pulse">
                 <CheckCircle2 size={56} className="text-white" />
@@ -73,6 +77,7 @@ export default function FlowGuideModal({
               </div>
             </div>
 
+            {heroValue && (
             <div className="rounded-3xl bg-white/95 border border-white/40 p-6 text-center text-blue-700 shadow-xl">
               <p className="text-sm uppercase tracking-wide font-bold">
                 {heroLabel}
@@ -94,6 +99,7 @@ export default function FlowGuideModal({
                 )}
               </div>
             </div>
+            )}
           </div>
         </div>
 

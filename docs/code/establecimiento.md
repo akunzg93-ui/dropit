@@ -3,7 +3,7 @@
 > Documento Oficial  
 > Versión: 1.3  
 > Estado: En construcción  
-> Última actualización: 05/10/2026
+> Última actualización: 29/11/2026
 
 # Objetivo
 
@@ -122,11 +122,13 @@ La factura emitida no libera automáticamente `balance_movimientos`; el pago se 
 
 # Balance y retiros
 
-> Actualización: 19/09/2026
+> Actualización: 15/11/2026
 
 `/establecimiento/balance` opera a nivel de cuenta y carga todos los establecimientos asociados al usuario autenticado. El filtro por establecimiento es sólo una ayuda visual.
 
-La pantalla muestra generado histórico, disponible para retiro, en proceso, pagado y generación del mes corriente. Los movimientos elegibles de meses cerrados se agrupan por establecimiento y pueden seleccionarse individualmente o en conjunto.
+La pantalla muestra generado histórico, disponible para retiro, en proceso, pagado y generación de la semana corriente. Los movimientos elegibles de semanas cerradas se agrupan por establecimiento y pueden seleccionarse individualmente o en conjunto.
+
+La elegibilidad visual requiere `status = available` y fecha anterior al lunes 00:00 de la semana actual en `America/Mexico_City`. El importe «Disponible» en esta pantalla corresponde al monto elegible para solicitar retiro, no necesariamente al saldo `available` total de la vista `establecimiento_saldos`. La RPC es la autoridad final.
 
 La solicitud envía únicamente `balance_movimiento_ids` a `POST /api/orders/retiros/solicitar`; el frontend no decide el monto. El servidor vuelve a validar propiedad, elegibilidad, total y existencia de cuenta bancaria. Una solicitud puede contener movimientos de varios establecimientos.
 
@@ -141,3 +143,11 @@ En navegación desktop, Balance y Datos bancarios se agrupan bajo `Finanzas` par
 En `/establecimiento/facturacion` se muestran contadores **Pendientes**, **Entregadas** y **Total solicitudes**. Las facturas cuyo `invoices.estado = emitida` ya no desaparecen del listado: se agrupan en **Facturas entregadas**, una sección desplegable inicialmente cerrada. La tarjeta indica «Factura entregada y validada», conserva los datos fiscales relevantes y ofrece **Ver factura**, que navega a `/establecimiento/facturacion/[id]`.
 
 Se reutiliza la respuesta existente de `GET /api/orders/billing/establishment-invoices`, sin nuevos estados ni cambios de API/BD. El historial y los contadores se verificaron manualmente en QA después de validar el CFDI del pedido 85.
+
+# Facturas de Dropit y liquidaciones
+
+El panel del establecimiento dispone de la sección `Facturas de Dropit` para consultar el CFDI que Dropit emite por comisión de retiros pagados y descargarlo. Por separado, permite descargar el estado informativo de liquidación con desglose de servicios, IVA, retenciones persistidas, comisión e importe neto transferido. Este último PDF no es CFDI.
+
+El acceso se sirve con autenticación mediante las APIs `GET /api/orders/billing/dropit-invoices` y `GET /api/orders/billing/dropit-settlements/{retiroId}`. Los archivos permanecen en el bucket privado `billing-documents`. El flujo se probó en QA/local; Producción en Vercel está pendiente de verificación.
+
+El usuario propietario comparte un solo perfil fiscal entre todos sus establecimientos. La pantalla no debe permitir asignar un perfil distinto por ubicación. La garantía global de esta regla debe verificarse en APIs/base de datos.

@@ -1,6 +1,6 @@
 # Billing - PAC Integration
 
-> Última actualización: 27/08/2026
+> Última actualización: 29/11/2026
 
 ## Proveedor actual
 
@@ -8,7 +8,9 @@ QA utiliza SW Sapien mediante una capa de abstracción (`PacProvider`). El domin
 
 ## Emisión
 
-La capacidad de timbrado JSON con SW fue probada en sandbox. Se conserva para CFDI que Dropit deba emitir en el futuro. No se usa actualmente para emitir automáticamente el CFDI del establecimiento.
+El proveedor configurado por `getPacProvider()` emite en QA/local el CFDI de comisión Dropit después de que el retiro se confirma como `paid`. La emisión se realiza por retiro consolidando comisión e IVA de los movimientos elegibles. El flujo se mantiene separado de la factura del servicio que el establecimiento emite al vendedor.
+
+La configuración fiscal del emisor es de servidor y utiliza `SW_RFC_EMISOR`, `SW_NOMBRE_EMISOR`, `SW_REGIMEN_EMISOR` y `SW_CP_EMISOR`. No incluir credenciales ni CSD en documentación o cliente. La configuración de estas variables en Vercel y la prueba del proveedor desde Producción están pendientes de verificación.
 
 ## Validación de CFDI externo
 
@@ -20,7 +22,7 @@ Con SW se utiliza `/validate/cfdi`. El adapter no debe considerar válido un CFD
 
 PAC/SW:
 - validación fiscal y consulta SAT;
-- timbrado cuando Dropit sea emisor;
+- timbrado de CFDI cuando Dropit es emisor;
 - UUID/XML de emisiones propias.
 
 Dropit:
@@ -30,6 +32,8 @@ Dropit:
 - trazabilidad y conciliación.
 
 ## PDF
+
+El estado de liquidación es generado por el servicio PDF propio (`POST /generar-liquidacion` en local). No es un PDF fiscal emitido por PAC ni una representación del CFDI.
 
 Para la prueba QA se comprobó la generación de representación PDF a partir del XML mediante SW. La arquitectura objetivo mantiene al XML timbrado como documento fiscal fuente y permite que Dropit genere su propia representación PDF para documentos propios, evitando dependencia visual del PAC.
 

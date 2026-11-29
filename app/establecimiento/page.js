@@ -535,7 +535,7 @@ if (horariosError) {
     .from("establecimientos")
     .insert({
       ...payload,
-      activo: false,
+      activo: true,
     })
     .select()
     .single(),

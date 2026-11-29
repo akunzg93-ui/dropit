@@ -208,3 +208,23 @@ No se considera completada la implementación integral
 del modelo financiero V2.
 
 No se autoriza todavía la activación de V2 en producción.
+
+## Facturas y liquidaciones Dropit al establecimiento (QA/local)
+
+### `GET /api/orders/billing/dropit-invoices`
+
+Autenticación Bearer de usuario de Billing. Lista CFDI Dropit asociados a retiros `paid` del usuario, con importes, UUID/folio, fecha y disponibilidad de PDF. El listado no sustituye la validación de elegibilidad V2 del documento de liquidación.
+
+### `GET /api/orders/billing/dropit-settlements/{retiroId}`
+
+Autenticación Bearer. Verifica que el retiro pertenezca al usuario autenticado y que esté pagado. Descarga el PDF del bucket privado o lo genera bajo demanda desde los movimientos aplicados. Los retiros con movimientos V1/mix no son compatibles con el generador V2.
+
+### Confirmación de pago del retiro
+
+`POST /api/orders/retiros/update` con `status = paid` confirma primero el pago mediante `actualizar_retiro_admin`; después intenta emitir el CFDI Dropit y generar la liquidación informativa. Los fallos de facturación se devuelven en el bloque `facturacion` y no revierten el retiro pagado.
+
+### Servicio local de PDF
+
+`POST /generar-liquidacion` es un endpoint interno del proceso `pdf-service`, no una API pública de la aplicación. Requiere que el servicio PDF esté activo (en desarrollo, `npm run dev:all` incluye `dev:pdf`).
+
+**Estado:** probado en QA/local. Falta verificar autenticación/descargas en el despliegue de Vercel, variables de entorno y disponibilidad del servicio PDF en el entorno desplegado.

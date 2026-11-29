@@ -124,6 +124,26 @@ Para SW, el flujo implementado de validación usa autenticación Bearer y `/vali
 
 ---
 
-# 7. Flujo no implementado todavía
+# 7. CFDI Dropit y estado de liquidación por retiro
 
-La conciliación mensual, liberación de balances y CFDI consolidado de comisión Dropit forman parte de la siguiente etapa de Billing. No deben interpretarse como funcionalidad disponible actualmente.
+```text
+Admin confirma retiro paid
+  ↓
+POST /api/orders/retiros/update
+  ↓
+RPC actualiza retiro y movimientos
+  ├─ Emisión PAC del CFDI de comisión Dropit
+  └─ Generación PDF informativo de liquidación
+  ↓
+Storage privado billing-documents
+  ↓
+Panel Facturas de Dropit
+  ├─ GET /api/orders/billing/dropit-invoices
+  └─ GET /api/orders/billing/dropit-settlements/{retiroId}
+```
+
+El CFDI cubre únicamente comisión Dropit e IVA de la comisión. La liquidación es un PDF informativo distinto, con desglose de servicio, IVA, retenciones persistidas, comisión, IVA de comisión y neto. El pago no se revierte si falla cualquiera de los pasos documentales.
+
+El PDF requiere movimientos V2 consistentes. La prueba local confirmó el retiro de $118.98 MXN y que los retiros mixtos V1/V2 se rechazan. El servicio local expone `POST /generar-liquidacion`. Despliegue, variables y descargas en Vercel quedan pendientes de verificación.
+
+Para la regla del perfil fiscal común de establecimientos y los límites del tratamiento de retenciones, consultar [Documentos de retiros](./15-dropit-retirement-documents.md).

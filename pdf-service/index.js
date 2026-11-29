@@ -318,7 +318,7 @@ app.post(
           "logo-dropit.png"
         );
 
-      // ==================================================
+            // ==================================================
       // HEADER
       // ==================================================
 
@@ -331,60 +331,68 @@ app.post(
         }
       );
 
+      const headerRightX = 300;
+      const headerRightWidth = 270;
+
       doc
+        .font("Helvetica")
         .fontSize(9)
         .fillColor("#64748b")
         .text(
           "COMPROBANTE FISCAL DIGITAL",
-          330,
+          headerRightX,
           42,
           {
+            width: headerRightWidth,
             align: "right",
           }
         );
 
       doc
-        .fontSize(18)
+        .font("Helvetica-Bold")
+        .fontSize(13)
         .fillColor("#1e3a8a")
         .text(
-          `${text(
-            serie
-          )}-${text(
-            folio
-          )}`,
-          330,
+          `Serie: ${text(serie) || "CFDI"}`,
+          headerRightX,
           58,
           {
+            width: headerRightWidth,
             align: "right",
           }
         );
 
       doc
-        .fontSize(9)
+        .font("Helvetica")
+        .fontSize(8.5)
+        .fillColor("#475569")
+        .text(
+          `Folio: ${text(folio)}`,
+          headerRightX,
+          78,
+          {
+            width: headerRightWidth,
+            align: "right",
+          }
+        );
+
+      doc
+        .fontSize(8.5)
         .fillColor("#64748b")
         .text(
-          `Fecha: ${text(
-            fecha
-          )}`,
-          330,
-          84,
+          `Fecha: ${text(fecha)}`,
+          headerRightX,
+          95,
           {
+            width: headerRightWidth,
             align: "right",
           }
         );
 
       doc
-        .moveTo(
-          42,
-          118
-        )
-        .lineTo(
-          570,
-          118
-        )
-        .strokeColor(
-          "#e2e8f0"
-        )
+        .moveTo(42, 120)
+        .lineTo(570, 120)
+        .strokeColor("#e2e8f0")
         .stroke();
 
       // ==================================================
@@ -895,6 +903,328 @@ doc
             error:
               "Error generando factura PDF",
           });
+      }
+    }
+  }
+);
+
+// ======================================================
+// ESTADO INFORMATIVO DE LIQUIDACIÓN
+// ======================================================
+
+app.post(
+  "/generar-liquidacion",
+  (req, res) => {
+    try {
+      const { retiro, movimientos } =
+        req.body || {};
+
+      if (
+        !retiro?.id ||
+        !Array.isArray(movimientos) ||
+        movimientos.length === 0
+      ) {
+        return res.status(400).json({
+          error: "Datos de liquidación incompletos",
+        });
+      }
+
+      const camposImporte = [
+        "servicio_subtotal",
+        "servicio_iva",
+        "servicio_total",
+        "retencion_isr",
+        "retencion_iva",
+        "comision_monto",
+        "iva_monto",
+        "neto_establecimiento",
+        "monto_aplicado",
+      ];
+
+      const lineas = movimientos.map((movimiento) => {
+        if (
+          Number(movimiento.modelo_financiero_version) !== 2 ||
+          !movimiento.folio ||
+          !movimiento.establecimiento
+        ) {
+          throw new Error("MOVIMIENTO_V2_INVALIDO");
+        }
+
+        const importes = {};
+
+        for (const campo of camposImporte) {
+          const importe = Number(movimiento[campo]);
+
+          if (!Number.isFinite(importe) || importe < 0) {
+            throw new Error("IMPORTE_INVALIDO");
+          }
+
+          importes[campo] = importe;
+        }
+
+        if (
+          Math.abs(
+            importes.neto_establecimiento -
+              importes.monto_aplicado
+          ) > 0.01
+        ) {
+          throw new Error("NETO_NO_COINCIDE");
+        }
+
+        return {
+          folio: text(movimiento.folio),
+          establecimiento: text(movimiento.establecimiento),
+          ...importes,
+        };
+      });
+
+      const totalRetiro = Number(retiro.monto);
+
+      if (!Number.isFinite(totalRetiro) || totalRetiro <= 0) {
+        return res.status(400).json({
+          error: "Monto del retiro inválido",
+        });
+      }
+
+      const sumar = (campo) =>
+        lineas.reduce(
+          (total, linea) => total + linea[campo],
+          0
+        );
+
+      const totalAplicado = sumar("monto_aplicado");
+
+      if (Math.abs(totalAplicado - totalRetiro) > 0.01) {
+        return res.status(409).json({
+          error: "El detalle no coincide con el total del retiro",
+        });
+      }
+
+      const logoPath = path.join(
+        __dirname,
+        "..",
+        "public",
+        "brand",
+        "logo-dropit.png"
+      );
+
+      const doc = new PDFDocument({
+        size: "LETTER",
+        margin: 42,
+        info: {
+          Title: `Estado de liquidación ${retiro.id}`,
+          Author: "Dropit",
+        },
+      });
+
+      buildPdfResponse(doc, res);
+
+      doc.image(logoPath, 42, 34, { width: 72 });
+
+      doc
+        .font("Helvetica-Bold")
+        .fontSize(17)
+        .fillColor("#1e3a8a")
+        .text("Estado de liquidación", 130, 42);
+
+      doc
+        .font("Helvetica")
+        .fontSize(8)
+        .fillColor("#64748b")
+        .text("DOCUMENTO INFORMATIVO · NO ES CFDI", 130, 66);
+
+      doc
+        .moveTo(42, 96)
+        .lineTo(570, 96)
+        .strokeColor("#e2e8f0")
+        .stroke();
+
+      doc
+        .fontSize(9)
+        .fillColor("#475569")
+        .text(`Retiro: ${text(retiro.id)}`, 42, 110);
+
+      const fechaPago = retiro.fecha_pago
+        ? new Date(retiro.fecha_pago).toLocaleString(
+            "es-MX",
+            { timeZone: "America/Mexico_City" }
+          )
+        : "No disponible";
+
+      doc.text(`Fecha de pago: ${fechaPago}`, 42, 126);
+      doc.text(
+        `Referencia de pago: ${text(retiro.referencia_pago) || "No disponible"}`,
+        42,
+        142
+      );
+
+      doc
+        .font("Helvetica-Bold")
+        .fontSize(11)
+        .fillColor("#059669")
+        .text(
+          `Total transferido: $${money(totalRetiro)} MXN`,
+          42,
+          164
+        );
+
+      let y = 198;
+
+      const iniciarPaginaContinua = () => {
+        doc.addPage();
+        doc
+          .font("Helvetica-Bold")
+          .fontSize(12)
+          .fillColor("#1e3a8a")
+          .text("Estado de liquidación · continuación", 42, 42);
+        doc
+          .moveTo(42, 66)
+          .lineTo(570, 66)
+          .strokeColor("#e2e8f0")
+          .stroke();
+        y = 86;
+      };
+
+      for (const linea of lineas) {
+        if (y + 166 > 700) {
+          iniciarPaginaContinua();
+        }
+
+        doc
+          .font("Helvetica-Bold")
+          .fontSize(10)
+          .fillColor("#0f172a")
+          .text(linea.establecimiento, 42, y, {
+            width: 340,
+          });
+
+        doc
+          .font("Helvetica")
+          .fontSize(8)
+          .fillColor("#64748b")
+          .text(`Pedido ${linea.folio}`, 42, y + 15);
+
+        y += 34;
+
+        const renglones = [
+          ["Servicio antes de IVA", linea.servicio_subtotal],
+          ["IVA del servicio", linea.servicio_iva],
+          ["Retención ISR", -linea.retencion_isr],
+          ["Retención IVA", -linea.retencion_iva],
+          ["Comisión Dropit", -linea.comision_monto],
+          ["IVA de la comisión", -linea.iva_monto],
+        ];
+
+        for (const [etiqueta, importe] of renglones) {
+          doc
+            .font("Helvetica")
+            .fontSize(8.5)
+            .fillColor("#475569")
+            .text(etiqueta, 52, y, { width: 350 });
+
+          const signo = importe < 0 ? "-" : "";
+          doc
+            .text(
+              `${signo}$${money(Math.abs(importe))}`,
+              470,
+              y,
+              { width: 90, align: "right" }
+            );
+
+          y += 15;
+        }
+
+        doc
+          .moveTo(42, y + 1)
+          .lineTo(570, y + 1)
+          .strokeColor("#e2e8f0")
+          .stroke();
+
+        y += 8;
+
+        doc
+          .font("Helvetica-Bold")
+          .fontSize(9)
+          .fillColor("#0f172a")
+          .text("Neto aplicado al retiro", 52, y, {
+            width: 350,
+          });
+
+        doc.text(
+          `$${money(linea.monto_aplicado)} MXN`,
+          450,
+          y,
+          { width: 110, align: "right" }
+        );
+
+        y += 28;
+      }
+
+      if (y + 150 > 700) {
+        iniciarPaginaContinua();
+      }
+
+      doc
+        .roundedRect(42, y, 528, 126, 8)
+        .fill("#f8fafc");
+
+      doc
+        .font("Helvetica-Bold")
+        .fontSize(10)
+        .fillColor("#1e3a8a")
+        .text("Resumen del retiro", 56, y + 12);
+
+      const resumen = [
+        ["Servicios antes de IVA", sumar("servicio_subtotal")],
+        ["IVA de los servicios", sumar("servicio_iva")],
+        [
+          "Retenciones ISR e IVA",
+          sumar("retencion_isr") + sumar("retencion_iva"),
+        ],
+        ["Comisión Dropit", sumar("comision_monto")],
+        ["IVA de la comisión", sumar("iva_monto")],
+      ];
+
+      let resumenY = y + 32;
+
+      for (const [etiqueta, importe] of resumen) {
+        doc
+          .font("Helvetica")
+          .fontSize(8)
+          .fillColor("#475569")
+          .text(etiqueta, 56, resumenY, { width: 350 });
+
+        doc
+          .text(`$${money(importe)}`, 470, resumenY, {
+            width: 85,
+            align: "right",
+          });
+
+        resumenY += 14;
+      }
+
+      doc
+        .font("Helvetica")
+        .fontSize(7.5)
+        .fillColor("#64748b")
+        .text(
+          "Las retenciones reflejan los importes registrados en cada movimiento financiero. Este documento es informativo y no sustituye un CFDI.",
+          42,
+          y + 138,
+          { width: 528 }
+        );
+
+      doc.end();
+    } catch (err) {
+      console.error("Error generando estado de liquidación:", err);
+
+      if (!res.headersSent) {
+        res.status(400).json({
+          error:
+            err instanceof Error
+              ? err.message
+              : "Error generando estado de liquidación",
+        });
       }
     }
   }

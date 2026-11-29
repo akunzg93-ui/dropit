@@ -18,6 +18,7 @@ import {
   Wallet,
   Users,
   Landmark,
+  ReceiptText,
 } from "lucide-react";
 
 import { supabase } from "../../lib/supabaseClient";
@@ -228,7 +229,8 @@ useEffect(() => {
     onClick={() => setFinanceMenu(!financeMenu)}
     className={`flex items-center gap-2 rounded-xl px-3 py-2 transition ${
       pathname.startsWith("/establecimiento/balance") ||
-      pathname.startsWith("/establecimiento/datos-bancarios")
+      pathname.startsWith("/establecimiento/datos-bancarios") ||
+      pathname.startsWith("/establecimiento/onboarding-fiscal")
         ? "bg-blue-50 text-[#2563eb] font-semibold"
         : "text-slate-700 hover:bg-blue-50 hover:text-[#2563eb]"
     }`}
@@ -246,7 +248,7 @@ useEffect(() => {
         className="flex items-center gap-3 rounded-xl px-3 py-3 text-slate-700 hover:bg-blue-50 hover:text-[#2563eb]"
       >
         <Wallet size={16} />
-        Balance
+        Balance y retiros
       </Link>
 
       <Link
@@ -256,6 +258,15 @@ useEffect(() => {
       >
         <Landmark size={16} />
         Datos bancarios
+      </Link>
+
+      <Link
+        href="/establecimiento/onboarding-fiscal"
+        onClick={() => setFinanceMenu(false)}
+        className="flex items-center gap-3 rounded-xl px-3 py-3 text-slate-700 hover:bg-blue-50 hover:text-[#2563eb]"
+      >
+        <ReceiptText size={16} />
+        Datos fiscales
       </Link>
     </div>
   )}

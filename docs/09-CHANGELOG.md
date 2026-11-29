@@ -8,6 +8,39 @@ El formato utilizado sigue el estándar **Keep a Changelog** adaptado a Dropit.
 
 # [1.0.0] - En desarrollo
 
+## 2026-11-29
+
+### Facturación de retiros de establecimientos — QA/local
+
+- Se documenta el CFDI de Dropit por retiro pagado, por comisión e IVA de comisión, separado de la factura del servicio del establecimiento.
+- Se documenta el estado de liquidación informativo en PDF, sus campos, fuente de datos, storage privado y descarga desde Facturas de Dropit. No es CFDI.
+- Se define elegibilidad del generador de liquidación para retiros V2 en MXN con aplicaciones consistentes; retiros V1/mixtos se conservan y no se fuerzan a V2.
+- Se establece un perfil fiscal común por usuario para todos sus establecimientos; no se admiten perfiles distintos por ubicación. La regla ya fue alineada en datos QA, pero la garantía global en DB/API sigue pendiente de verificación.
+- QA local confirmó retiro pagado por $118.98 MXN, CFDI Dropit por $12.00 + $1.92 IVA y PDF informativo con desglose.
+- Pendiente antes de cierre: comprobar el filtro V2-only del listado, la corrección de signos PDF, variables PAC en Vercel y descarga/emisión en Producción. No se declara desplegado.
+
+
+## 2026-11-21
+
+### Vendedor — establecimientos y confirmación de Coins
+
+- En crear pedido se muestran horarios semanales estructurados de establecimientos, agrupados por días e intervalos, con fallback al horario legado.
+- Se identifican explícitamente las capacidades disponibles para paquetes pequeños y medianos, sin cambiar reglas de reserva.
+- La compra de Coins redirige a crear pedido con `coins=ok` y presenta un `FlowGuideModal` reutilizado con siguientes pasos; al cerrar se limpia el parámetro.
+- `FlowGuideModal` admite ausencia de dato principal (`heroValue`) sin afectar el popup de pedido creado.
+- El parámetro de éxito no sustituye la acreditación server-side vía webhook.
+
+## 2026-11-15
+
+### Retiros — corte semanal en QA
+
+- Se cambió `crear_retiro_desde_movimientos` de corte mensual a semanal (lunes 00:00, `America/Mexico_City`); error `SEMANA_NO_CERRADA`. La RPC compartida aplica a V1 y V2 en QA.
+- `/api/orders/retiros/solicitar` traduce el nuevo error a respuesta 400.
+- Balance filtra movimientos por semana cerrada y `status = available`, y muestra generación de la semana actual.
+- Se mantiene solicitud voluntaria, aprobación y pago manual. Automatización aplazada.
+- Prueba QA: movimiento 70, pedido 94, persona moral 601, neto $62.64, fiscal `determinado`, saldo disponible en BD, no elegible antes del lunes 16/11. No se ha probado todavía solicitud/pago/factura completa ni retenciones de otros regímenes.
+- Pendiente: verificar control CFDI requerido (no presente en RPC), tratamiento fiscal de persona moral bajo reglas 2026, regresión V1, E2E y migración a PROD. ADR-020.
+
 ## 2026-10-20
 
 ### Billing V2 — liberación financiera y política semanal
@@ -137,6 +170,18 @@ El formato utilizado sigue el estándar **Keep a Changelog** adaptado a Dropit.
 ## 2026-09-06
 
 # [1.0.0] - En desarrollo
+
+## 2026-11-29
+
+### Facturación de retiros de establecimientos — QA/local
+
+- Se documenta el CFDI de Dropit por retiro pagado, por comisión e IVA de comisión, separado de la factura del servicio del establecimiento.
+- Se documenta el estado de liquidación informativo en PDF, sus campos, fuente de datos, storage privado y descarga desde Facturas de Dropit. No es CFDI.
+- Se define elegibilidad del generador de liquidación para retiros V2 en MXN con aplicaciones consistentes; retiros V1/mixtos se conservan y no se fuerzan a V2.
+- Se establece un perfil fiscal común por usuario para todos sus establecimientos; no se admiten perfiles distintos por ubicación. La regla ya fue alineada en datos QA, pero la garantía global en DB/API sigue pendiente de verificación.
+- QA local confirmó retiro pagado por $118.98 MXN, CFDI Dropit por $12.00 + $1.92 IVA y PDF informativo con desglose.
+- Pendiente antes de cierre: comprobar el filtro V2-only del listado, la corrección de signos PDF, variables PAC en Vercel y descarga/emisión en Producción. No se declara desplegado.
+
 
 ## 2026-09-06
 
