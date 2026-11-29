@@ -153,8 +153,8 @@ useEffect(() => {
 
   return (
     <>
-      <nav className="fixed top-0 left-0 w-full z-50 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl shadow-sm safe-top">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <nav className="fixed top-0 left-0 w-full z-50 border-b border-slate-200/80 bg-white md:bg-white/90 md:backdrop-blur-xl shadow-sm safe-top">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 md:h-20 flex items-center justify-between">
           {/* LOGO */}
           <button onClick={goHome} className="flex items-center shrink-0">
             <img

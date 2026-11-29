@@ -1,6 +1,6 @@
 # Componentes
 
-> Última actualización: 05/10/2026
+> Última actualización: 29/11/2026
 
 # Componentes de negocio
 
@@ -62,3 +62,11 @@ Modal reutilizable para experiencias educativas por pasos. Admite paso actual y 
 ### Extensión para compra de Coins (noviembre 2026)
 
 `FlowGuideModal` permite omitir `heroValue` para hitos sin folio o dato principal; en ese caso no se renderiza la tarjeta del dato y el encabezado ocupa una sola columna. `SharePedidoCard` continúa proporcionando el folio y conserva su presentación. El modal de compra de Coins reutiliza el mismo componente con tres pasos y una acción.
+
+## Navegación compartida — Mobile V1 (noviembre 2026)
+
+- `app/components/Navbar.jsx`: encabezado móvil compacto.
+- `app/components/ClientLayout.jsx`: ajuste de distribución y márgenes móviles.
+- `app/components/mobile/MobileBottomNav.tsx`: barra inferior integrada, fondo blanco, borde superior, ancho completo y padding `env(safe-area-inset-bottom)`; altura mínima de elemento 52 px y texto 11 px.
+- Los cambios son compartidos por vendedor y establecimiento; falta validar la adaptación completa del segundo y el espacio inferior en PWA instalada.
+- `MapaEstablecimientos` admite agrupación opcional; ver [maps.md](maps.md). `StarsPromedio` se conserva; revisar su patrón de consultas en la fase de escalabilidad.

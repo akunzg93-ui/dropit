@@ -71,16 +71,16 @@ export default function DashboardVendedor() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-slate-50 px-5 py-12">
-      <div className="max-w-6xl mx-auto space-y-8">
-        <section className="bg-white border border-slate-200 rounded-3xl p-7 md:p-10 shadow-sm">
-          <div className="grid md:grid-cols-[1.4fr_.8fr] gap-8 items-start">
+    <div className="min-h-screen bg-slate-50 px-3 py-4 md:px-5 md:py-12">
+      <div className="max-w-6xl mx-auto space-y-4 md:space-y-8">
+        <section className="bg-white border border-slate-200 rounded-2xl md:rounded-3xl p-4 md:p-10 shadow-sm">
+          <div className="grid md:grid-cols-[1.4fr_.8fr] gap-4 md:gap-8 items-start">
             <div>
-              <h1 className="text-4xl md:text-5xl font-bold text-[#1e3a8a] leading-tight">
+              <h1 className="text-2xl md:text-5xl font-bold text-[#1e3a8a] leading-tight">
                 Panel del vendedor <span className="inline-block">📦</span>
               </h1>
 
-              <p className="text-slate-600 mt-4 max-w-xl text-lg">
+              <p className="text-slate-600 mt-2 md:mt-4 max-w-xl text-sm md:text-lg">
                 Gestiona tus envíos, revisa tus coins y mantén tu operación en
                 movimiento desde un solo lugar.
               </p>
@@ -100,7 +100,7 @@ export default function DashboardVendedor() {
           </div>
         </section>
 
-        <section className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <section className="grid grid-cols-3 gap-2 md:gap-5">
           <MetricCard
             icon={<Clock size={20} />}
             label="Pendientes"
@@ -123,15 +123,15 @@ export default function DashboardVendedor() {
           />
         </section>
 
-        <section className="bg-gradient-to-r from-[#2563eb] to-[#1e40af] rounded-3xl p-6 md:p-8 shadow-sm text-white">
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <section className="bg-gradient-to-r from-[#2563eb] to-[#1e40af] rounded-2xl md:rounded-3xl p-4 md:p-8 shadow-sm text-white">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 md:gap-6">
             <div>
               <div className="flex items-center gap-3">
                 <Coins size={24} />
-                <h2 className="text-2xl font-bold">¿Necesitas más coins?</h2>
+                <h2 className="text-lg md:text-2xl font-bold">¿Necesitas más coins?</h2>
               </div>
 
-              <p className="text-blue-100 mt-2">
+              <p className="text-blue-100 mt-2 text-sm md:text-base">
                 Compra más coins para seguir creando pedidos sin interrupciones.
               </p>
             </div>
@@ -145,7 +145,7 @@ export default function DashboardVendedor() {
           </div>
         </section>
 
-        <section className="grid md:grid-cols-2 gap-6">
+        <section className="grid md:grid-cols-2 gap-3 md:gap-6">
           <ActionCard
             icon={<PlusCircle size={24} />}
             title="Crear pedido"
@@ -170,11 +170,13 @@ export default function DashboardVendedor() {
 
 function CoinBalanceCard({ label, value }) {
   return (
-    <div className="border border-blue-100 rounded-2xl p-5 bg-blue-50 text-[#1e3a8a]">
-      <p className="text-xs font-semibold uppercase tracking-wide opacity-70">
+    <div className="border border-blue-100 rounded-xl md:rounded-2xl p-3 md:p-5 bg-blue-50 text-[#1e3a8a]">
+      <p className="text-[11px] md:text-xs font-semibold uppercase tracking-wide opacity-70">
         {label}
       </p>
-      <p className="text-3xl font-bold mt-2">{value}</p>
+      <p className="text-2xl md:text-3xl font-bold mt-1 md:mt-2">
+        {value}
+      </p>
     </div>
   );
 }
@@ -188,20 +190,24 @@ function MetricCard({ icon, label, value, tone }) {
       : "bg-blue-50 text-[#2563eb] border-blue-100";
 
   return (
-    <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
-      <div className="flex items-center gap-3 mb-3">
-        <div
-          className={`h-10 w-10 rounded-xl flex items-center justify-center border ${toneClass}`}
-        >
-          {icon}
-        </div>
-
-        <span className="text-sm font-medium text-slate-500">{label}</span>
+  <div className="min-w-0 bg-white border border-slate-200 rounded-xl md:rounded-2xl p-3 md:p-6 shadow-sm">
+    <div className="flex flex-col md:flex-row items-center md:items-center gap-2 md:gap-3 mb-2 md:mb-3">
+      <div
+        className={`h-9 w-9 md:h-10 md:w-10 rounded-xl flex items-center justify-center border ${toneClass}`}
+      >
+        {icon}
       </div>
 
-      <p className="text-3xl font-bold text-[#1e3a8a]">{value}</p>
+      <span className="text-[11px] md:text-sm font-medium text-slate-500 text-center md:text-left">
+        {label}
+      </span>
     </div>
-  );
+
+    <p className="text-2xl md:text-3xl font-bold text-[#1e3a8a] text-center md:text-left">
+      {value}
+    </p>
+  </div>
+);
 }
 
 function ActionCard({ icon, title, description, buttonLabel, onClick, primary }) {

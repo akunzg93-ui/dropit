@@ -112,22 +112,19 @@ else {
         left-0
         w-full
         z-50
-        px-3
-        pb-[max(env(safe-area-inset-bottom),12px)]
+        bg-white
+        border-t
+        border-slate-200
+        pb-[env(safe-area-inset-bottom)]
       "
     >
       <div
         className="
           mx-auto
-          max-w-sm
-          rounded-[24px]
-          border
-          border-white/50
-          bg-white/92
-          backdrop-blur-2xl
-          shadow-2xl
-          px-1
-          py-1.5
+          w-full
+          bg-white
+          px-2
+          py-1
         "
       >
         <div
@@ -156,7 +153,7 @@ else {
                   gap-1
                   rounded-2xl
                   py-2
-                  min-h-[64px]
+                  min-h-[52px]
                   transition-all
                   duration-200
                   ${activeClass(item.href)}
@@ -174,7 +171,7 @@ else {
 
                 <span
                   className="
-                    text-[10px]
+                    text-[11px]
                     leading-none
                     font-medium
                   "

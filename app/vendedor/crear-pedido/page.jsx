@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import { supabase } from "@/lib/supabaseClient";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -123,9 +123,15 @@ export default function CrearPedido() {
   const topRef = useRef(null);
 
   const [establecimientos, setEstablecimientos] = useState([]);
-  const [seleccionados, setSeleccionados] = useState([]);
-  const [defaultsAplicados, setDefaultsAplicados] = useState(false);
-  const [zonaFiltro, setZonaFiltro] = useState("todas");
+const [seleccionados, setSeleccionados] = useState([]);
+const [defaultsAplicados, setDefaultsAplicados] = useState(false);
+const [zonaFiltro, setZonaFiltro] = useState("todas");
+
+const [pestanaEstablecimientos, setPestanaEstablecimientos] = useState("explorar");
+const [establecimientosPredeterminados, setEstablecimientosPredeterminados] = useState([]);
+const [establecimientoExpandido, setEstablecimientoExpandido] = useState(null);
+const [busquedaEstablecimiento, setBusquedaEstablecimiento] = useState("");
+const [limiteEstablecimientos, setLimiteEstablecimientos] = useState(10);
 
   const [coinsDisponibles, setCoinsDisponibles] = useState({
     small: 0,
@@ -228,9 +234,14 @@ function cerrarPopupCompra() {
   );
 }
 
-  useEffect(() => {
-    if (tamano) cargarEstablecimientos();
-  }, [tamano]);
+ useEffect(() => {
+  if (tamano) cargarEstablecimientos();
+}, [tamano]);
+
+useEffect(() => {
+  setLimiteEstablecimientos(10);
+  setEstablecimientoExpandido(null);
+}, [busquedaEstablecimiento, zonaFiltro, pestanaEstablecimientos, tamano]);
 
   async function cargarEstablecimientos() {
     const columnaCap =
@@ -277,10 +288,12 @@ const establecimientosConHorarios = (data || []).map((est) => ({
 );
 
     setEstablecimientos(disponibles);
-    setSeleccionados([]);
-    setDefaultsAplicados(false);
+setSeleccionados([]);
+setDefaultsAplicados(false);
+setEstablecimientosPredeterminados([]);
+setPestanaEstablecimientos("explorar");
 
-    if (!vendedorId) return;
+if (!vendedorId) return;
 
     const { data: defaults, error: defaultsError } = await supabase
       .from("vendedor_establecimientos_default")
@@ -295,15 +308,17 @@ const establecimientosConHorarios = (data || []).map((est) => ({
     const defaultIds = defaults?.map((d) => d.establecimiento_id) || [];
 
     if (defaultIds.length > 0) {
-      const preseleccionados = disponibles.filter((e) =>
-        defaultIds.includes(e.id)
-      );
+  const preseleccionados = disponibles.filter((e) =>
+    defaultIds.includes(e.id)
+  );
 
-      if (preseleccionados.length > 0) {
-        setSeleccionados(preseleccionados);
-        setDefaultsAplicados(true);
-      }
-    }
+  if (preseleccionados.length > 0) {
+    setEstablecimientosPredeterminados(preseleccionados);
+    setSeleccionados(preseleccionados);
+    setDefaultsAplicados(true);
+    setPestanaEstablecimientos("predeterminados");
+  }
+}
   }
 
   async function guardarEstablecimientosDefault(vendedorId) {
@@ -333,12 +348,52 @@ const establecimientosConHorarios = (data || []).map((est) => ({
     }
   }
 
-  const establecimientosFiltrados =
-    zonaFiltro === "todas"
-      ? establecimientos
-      : establecimientos.filter((e) => e.zona === zonaFiltro);
+  function normalizarBusqueda(texto) {
+  return String(texto ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+}
 
-  function toggleEstablecimiento(est) {
+const establecimientosFiltrados = useMemo(() => {
+  const palabrasBusqueda = normalizarBusqueda(
+    busquedaEstablecimiento
+  )
+    .split(/\s+/)
+    .filter(Boolean);
+
+  return establecimientos.filter((est) => {
+    const coincideZona =
+      zonaFiltro === "todas" || est.zona === zonaFiltro;
+
+    if (!coincideZona) return false;
+
+    if (palabrasBusqueda.length === 0) return true;
+
+    const informacion = normalizarBusqueda(
+      `${est.nombre ?? ""} ${est.direccion ?? ""} ${est.cp ?? ""}`
+    );
+
+    return palabrasBusqueda.every((palabra) =>
+      informacion.includes(palabra)
+    );
+  });
+}, [establecimientos, zonaFiltro, busquedaEstablecimiento]);
+
+const establecimientosVisibles =
+  pestanaEstablecimientos === "predeterminados"
+    ? establecimientosPredeterminados
+    : pestanaEstablecimientos === "seleccionados"
+      ? seleccionados
+      : establecimientosFiltrados;
+
+const establecimientosPaginados =
+  pestanaEstablecimientos === "explorar"
+    ? establecimientosVisibles.slice(0, limiteEstablecimientos)
+    : establecimientosVisibles;
+
+function toggleEstablecimiento(est) {
     setSeleccionados((prev) =>
       prev.some((e) => e.id === est.id)
         ? prev.filter((e) => e.id !== est.id)
@@ -599,7 +654,7 @@ await guardarEstablecimientosDefault(vendedorId);
   }
 
   return (
-  <div ref={topRef} className="min-h-screen bg-slate-50 px-5 py-12">
+  <div ref={topRef} className="min-h-screen bg-slate-50 px-3 py-4 md:px-5 md:py-12">
 
     {mostrarCompraExitosa && (
       <FlowGuideModal
@@ -634,23 +689,23 @@ await guardarEstablecimientosDefault(vendedorId);
       />
     )}
 
-    <div className="max-w-6xl mx-auto space-y-8">
-        <section className="bg-white border border-slate-200 rounded-3xl p-7 md:p-10 shadow-sm">
-          <div className="grid md:grid-cols-[1.4fr_.8fr] gap-8 items-start">
-            <div>
-              <p className="text-xs uppercase tracking-[0.22em] text-slate-400 font-semibold">
-                Logística Fácil y sin dramas
-              </p>
+    <div className="max-w-6xl mx-auto space-y-4 md:space-y-8">
+    <section className="bg-white border border-slate-200 rounded-2xl md:rounded-3xl p-4 md:p-10 shadow-sm">
+      <div className="grid md:grid-cols-[1.4fr_.8fr] gap-4 md:gap-8 items-start">
+        <div>
+          <p className="text-[10px] md:text-xs uppercase tracking-[0.22em] text-slate-400 font-semibold">
+            Logística Fácil y sin dramas
+          </p>
 
-              <h1 className="text-4xl md:text-5xl font-bold text-[#1e3a8a] mt-3 leading-tight">
-                Crea un nuevo envío <span className="inline-block">📦</span>
-              </h1>
+          <h1 className="text-2xl md:text-5xl font-bold text-[#1e3a8a] mt-2 md:mt-3 leading-tight">
+            Crea un nuevo envío <span className="inline-block">📦</span>
+          </h1>
 
-              <p className="text-slate-600 mt-4 max-w-xl text-lg">
-                Usa tus coins para elegir los establecimientos donde podrán
-                recoger tu paquete.
-              </p>
-            </div>
+          <p className="text-slate-600 mt-2 md:mt-4 max-w-xl text-sm md:text-lg">
+            Usa tus coins para elegir los establecimientos donde podrán
+            recoger tu paquete.
+          </p>
+        </div>
 
             <div className="grid grid-cols-2 gap-3">
               <CoinBalanceCard
@@ -666,20 +721,20 @@ await guardarEstablecimientosDefault(vendedorId);
           </div>
         </section>
 
-        <section className="bg-white border border-slate-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-8">
-          <div>
-            <p className="text-xs uppercase tracking-[0.2em] text-slate-400 font-semibold">
-              Paso 1
-            </p>
-            <h2 className="text-2xl md:text-3xl font-bold text-[#1e3a8a] mt-2">
-              Información del paquete
-            </h2>
-            <p className="text-slate-500 mt-2">
-              Agrega la siguiente información.
-            </p>
-          </div>
+        <section className="min-w-0 bg-white border border-slate-200 rounded-2xl md:rounded-3xl p-4 md:p-8 shadow-sm space-y-4 md:space-y-8">
+  <div>
+    <p className="text-xs uppercase tracking-[0.2em] text-slate-400 font-semibold">
+      Paso 1
+    </p>
+    <h2 className="text-xl md:text-3xl font-bold text-[#1e3a8a] mt-2">
+      Información del paquete
+    </h2>
+    <p className="text-slate-500 mt-2 text-sm md:text-base">
+      Agrega la siguiente información.
+    </p>
+  </div>
 
-          <div className="grid gap-5">
+  <div className="grid grid-cols-[minmax(0,1fr)] gap-3 md:gap-5">
             <Input
               placeholder="Nombre del producto"
               value={producto}
@@ -695,20 +750,20 @@ await guardarEstablecimientosDefault(vendedorId);
             />
 
             <Select onValueChange={setTamano} value={tamano}>
-              <SelectTrigger className="h-12 rounded-xl border-slate-300 bg-white focus:ring-2 focus:ring-blue-100">
-                <SelectValue placeholder="Selecciona tamaño" />
-              </SelectTrigger>
+  <SelectTrigger className="min-h-[48px] h-auto w-full min-w-0 rounded-xl border-slate-300 bg-white py-3 text-left focus:ring-2 focus:ring-blue-100 [&>span]:whitespace-normal [&>span]:line-clamp-none [&>svg]:shrink-0">
+    <SelectValue placeholder="Selecciona tamaño" />
+  </SelectTrigger>
 
-              <SelectContent className="z-[9999]">
-                <SelectItem value="small">
-                  Paquete pequeño · hasta 3 kg · máx 40 cm por lado
-                </SelectItem>
+  <SelectContent className="z-[9999] w-[var(--radix-select-trigger-width)] max-w-[calc(100vw-2rem)] md:w-auto md:max-w-none">
+    <SelectItem value="small" className="whitespace-normal">
+      Paquete pequeño · hasta 3 kg · máx 40 cm por lado
+    </SelectItem>
 
-                <SelectItem value="medium">
-                  Paquete mediano · hasta 10 kg · máx 70 cm por lado
-                </SelectItem>
-              </SelectContent>
-            </Select>
+    <SelectItem value="medium" className="whitespace-normal">
+      Paquete mediano · hasta 10 kg · máx 70 cm por lado
+    </SelectItem>
+  </SelectContent>
+</Select>
 
             <p className="text-xs text-amber-600">
               ⚠️ El paquete no debe exceder el peso o tamaño indicado. El
@@ -886,52 +941,146 @@ await guardarEstablecimientosDefault(vendedorId);
                 </p>
               </div>
 
-              <div className="w-full md:w-64">
-                <Select value={zonaFiltro} onValueChange={setZonaFiltro}>
-                  <SelectTrigger className="h-11 rounded-xl bg-white border-slate-300">
-                    <SelectValue placeholder="Selecciona zona" />
-                  </SelectTrigger>
+              {pestanaEstablecimientos === "explorar" && (
+  <div className="w-full md:w-64">
+    <Select value={zonaFiltro} onValueChange={setZonaFiltro}>
+      <SelectTrigger className="h-11 rounded-xl bg-white border-slate-300">
+        <SelectValue placeholder="Selecciona zona" />
+      </SelectTrigger>
 
-                  <SelectContent className="z-[9999]">
-                    <SelectItem value="todas">Todas las zonas</SelectItem>
-                    <SelectItem value="Norte">Zona Norte</SelectItem>
-                    <SelectItem value="Sur">Zona Sur</SelectItem>
-                    <SelectItem value="Oriente">Zona Oriente</SelectItem>
-                    <SelectItem value="Poniente">Zona Poniente</SelectItem>
-                    <SelectItem value="Centro">Zona Centro</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
+      <SelectContent className="z-[9999]">
+        <SelectItem value="todas">Todas las zonas</SelectItem>
+        <SelectItem value="Norte">Zona Norte</SelectItem>
+        <SelectItem value="Sur">Zona Sur</SelectItem>
+        <SelectItem value="Oriente">Zona Oriente</SelectItem>
+        <SelectItem value="Poniente">Zona Poniente</SelectItem>
+        <SelectItem value="Centro">Zona Centro</SelectItem>
+      </SelectContent>
+    </Select>
+  </div>
+)}
+                        </div>
+
+            <div className="grid grid-cols-3 gap-1 rounded-2xl bg-slate-100 p-1">
+              {[
+                {
+                  id: "predeterminados",
+                  label: "Predeterminados",
+                },
+                {
+                  id: "explorar",
+                  label: "Explorar",
+                },
+                {
+                  id: "seleccionados",
+                  label: `Seleccionados (${seleccionados.length})`,
+                },
+              ].map((pestana) => (
+                <button
+                  key={pestana.id}
+                  type="button"
+                  aria-pressed={pestanaEstablecimientos === pestana.id}
+                  onClick={() => setPestanaEstablecimientos(pestana.id)}
+                  className={`min-w-0 rounded-xl px-1 py-3 text-[11px] md:text-sm font-semibold transition-all ${
+                    pestanaEstablecimientos === pestana.id
+                      ? "bg-white text-[#2563eb] shadow-sm"
+                      : "text-slate-500 hover:text-[#2563eb]"
+                  }`}
+                >
+                  {pestana.label}
+                </button>
+              ))}
             </div>
 
-            <div className="relative z-0 h-[420px] w-full rounded-3xl overflow-hidden border border-blue-100 shadow-sm ring-1 ring-blue-50">
-              <MapaEstablecimientos
-                establecimientos={establecimientosFiltrados}
-                seleccionados={seleccionados}
-                onMarkerClick={toggleEstablecimiento}
-              />
-            </div>
+            {pestanaEstablecimientos === "explorar" && (
+  <div className="space-y-3">
 
-            <div className="space-y-4">
-  <h3 className="text-xl font-bold text-[#1e3a8a]">
-    Establecimientos disponibles
-  </h3>
+    <div className="relative">
+      <Input
+        placeholder="Buscar nombre, colonia o CP..."
+        value={busquedaEstablecimiento}
+        onChange={(e) => setBusquedaEstablecimiento(e.target.value)}
+        className="h-11 w-full rounded-xl border-slate-300 bg-white pr-10 text-base"
+      />
 
-  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-    {establecimientosFiltrados.map((est) => {
-      const activo = seleccionados.some((e) => e.id === est.id);
-
-      return (
-        <div
-          key={est.id}
-          onClick={() => toggleEstablecimiento(est)}
-          className={`relative border rounded-2xl p-4 cursor-pointer transition-all duration-200 ${
-            activo
-              ? "border-[#2563eb] bg-blue-50 shadow-sm"
-              : "bg-white hover:bg-slate-50 hover:border-blue-200 border-slate-200"
-          }`}
+      {busquedaEstablecimiento && (
+        <button
+          type="button"
+          aria-label="Limpiar búsqueda"
+          onClick={() => setBusquedaEstablecimiento("")}
+          className="absolute right-3 top-1/2 -translate-y-1/2 text-lg text-slate-400 hover:text-slate-700"
         >
-          <div className="flex items-start gap-3">
+          ✕
+        </button>
+      )}
+    </div>
+
+    <div className="relative z-0 h-[300px] md:h-[420px] w-full rounded-2xl md:rounded-3xl overflow-hidden border border-blue-100 shadow-sm ring-1 ring-blue-50">
+      <MapaEstablecimientos
+  establecimientos={establecimientosFiltrados}
+  seleccionados={seleccionados}
+  onMarkerClick={toggleEstablecimiento}
+  agruparMarcadores={true}
+/>
+    </div>
+
+  </div>
+)}
+            <div className="space-y-3 md:space-y-4">
+  <div className="flex items-center justify-between gap-2">
+    <h3 className="text-base md:text-xl font-bold text-[#1e3a8a]">
+      {pestanaEstablecimientos === "predeterminados"
+        ? "Tus establecimientos habituales"
+        : pestanaEstablecimientos === "seleccionados"
+          ? "Establecimientos seleccionados"
+          : "Establecimientos disponibles"}
+    </h3>
+
+    <span className="shrink-0 text-xs font-semibold text-slate-500">
+      {establecimientosVisibles.length} resultados
+    </span>
+  </div>
+
+    {establecimientosVisibles.length === 0 && (
+    <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 p-5 text-center">
+      <p className="text-2xl mb-2">📍</p>
+
+      <p className="text-sm font-semibold text-[#1e3a8a]">
+  {pestanaEstablecimientos === "predeterminados"
+    ? "No tienes establecimientos habituales disponibles"
+    : pestanaEstablecimientos === "seleccionados"
+      ? "Aún no has seleccionado establecimientos"
+      : "No encontramos establecimientos con estos filtros"}
+</p>
+
+      {pestanaEstablecimientos !== "explorar" && (
+        <button
+          type="button"
+          onClick={() => setPestanaEstablecimientos("explorar")}
+          className="mt-3 text-sm font-semibold text-[#2563eb]"
+        >
+          Explorar establecimientos →
+        </button>
+      )}
+    </div>
+  )}
+
+  <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
+  {establecimientosPaginados.map((est) => {
+    const activo = seleccionados.some((e) => e.id === est.id);
+    const expandido = establecimientoExpandido === est.id;
+
+  return (
+    <div
+      key={est.id}
+      onClick={() => toggleEstablecimiento(est)}
+      className={`relative border rounded-xl md:rounded-2xl p-3 md:p-4 cursor-pointer transition-all duration-200 ${
+        activo
+          ? "border-[#2563eb] bg-blue-50 shadow-sm"
+          : "bg-white hover:bg-slate-50 hover:border-blue-200 border-slate-200"
+      }`}
+    >
+      <div className="flex items-start gap-2 md:gap-3">
             <div
               className={`mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border text-xs font-bold ${
                 activo
@@ -962,41 +1111,61 @@ await guardarEstablecimientosDefault(vendedorId);
                 />
               </div>
 
-              <p className="text-sm mt-2 text-slate-600 line-clamp-2">
+              <p className={`text-xs md:text-sm mt-1.5 text-slate-600 ${
+  expandido ? "" : "line-clamp-2"
+}`}>
   {est.direccion}
 </p>
 
-{est.horarios_semanales?.length > 0 ? (
-  <div className="mt-2 text-sm text-slate-600">
-    <p className="font-semibold mb-1">
-      🕒 Horarios de atención
-    </p>
+<button
+  type="button"
+  aria-expanded={expandido}
+  onClick={(e) => {
+    e.stopPropagation();
+    setEstablecimientoExpandido(expandido ? null : est.id);
+  }}
+  className="mt-2 min-h-[36px] text-xs md:text-sm font-semibold text-[#2563eb]"
+>
+  {expandido ? "Ocultar detalles ↑" : "Ver detalles ↓"}
+</button>
 
-    {formatearHorarios(est.horarios_semanales).map((grupo) => (
-      <p key={grupo.dias} className="text-xs leading-5">
-        <span className="font-medium">{grupo.dias}:</span>{" "}
-        {grupo.horario}
+{expandido && (
+  <div
+    className="mt-2 border-t border-slate-200 pt-3 space-y-3"
+    onClick={(e) => e.stopPropagation()}
+  >
+    {est.horarios_semanales?.length > 0 ? (
+      <div className="text-sm text-slate-600">
+        <p className="font-semibold mb-1">
+          🕒 Horarios de atención
+        </p>
+
+        {formatearHorarios(est.horarios_semanales).map((grupo) => (
+          <p key={grupo.dias} className="text-xs leading-5">
+            <span className="font-medium">{grupo.dias}:</span>{" "}
+            {grupo.horario}
+          </p>
+        ))}
+      </div>
+    ) : est.horario ? (
+      <p className="text-sm text-slate-600">
+        🕒 <span className="font-semibold">Horario:</span>{" "}
+        {est.horario}
       </p>
-    ))}
+    ) : null}
+
+    <div className="text-xs text-slate-600">
+      <p className="font-semibold mb-1">
+        📦 Capacidad disponible
+      </p>
+
+      <div className="flex flex-wrap gap-x-4 gap-y-1 text-slate-500">
+        <span>Pequeño: {est.capacidad_small}</span>
+        <span>Mediano: {est.capacidad_medium}</span>
+      </div>
+    </div>
   </div>
-) : est.horario ? (
-  <p className="text-sm mt-2 text-slate-600">
-    🕒 <span className="font-semibold">Horario:</span>{" "}
-    {est.horario}
-  </p>
-) : null}
-
-
-              <div className="mt-3 text-xs text-slate-600">
-  <p className="font-semibold mb-1">
-    📦 Capacidad disponible
-  </p>
-
-  <div className="flex flex-wrap gap-x-4 gap-y-1 text-slate-500">
-    <span>Pequeño: {est.capacidad_small}</span>
-    <span>Mediano: {est.capacidad_medium}</span>
-  </div>
-</div>
+)}
 
               {defaultsAplicados && activo && (
                 <span className="mt-3 inline-flex rounded-full bg-blue-100 px-3 py-1 text-[11px] font-semibold text-[#2563eb]">
@@ -1007,8 +1176,32 @@ await guardarEstablecimientosDefault(vendedorId);
           </div>
         </div>
       );
-    })}
+        })}
   </div>
+
+  {pestanaEstablecimientos === "explorar" &&
+    establecimientosVisibles.length > 0 && (
+      <div className="space-y-2 text-center pt-2">
+        <p className="text-xs text-slate-500">
+          Mostrando {establecimientosPaginados.length} de{" "}
+          {establecimientosVisibles.length} establecimientos
+        </p>
+
+        {establecimientosPaginados.length <
+          establecimientosVisibles.length && (
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() =>
+              setLimiteEstablecimientos((prev) => prev + 10)
+            }
+            className="h-11 w-full md:w-auto rounded-xl border-blue-200 text-[#2563eb] hover:bg-blue-50"
+          >
+            Ver más establecimientos ↓
+          </Button>
+        )}
+      </div>
+    )}
 
   {seleccionados.length > 0 && (
     <div className="rounded-2xl border border-blue-100 bg-blue-50 px-4 py-3 text-sm text-[#1e3a8a]">
@@ -1090,11 +1283,13 @@ await guardarEstablecimientosDefault(vendedorId);
 
 function CoinBalanceCard({ label, value }) {
   return (
-    <div className="border border-blue-100 rounded-2xl p-5 bg-blue-50 text-[#1e3a8a]">
-      <p className="text-xs font-semibold uppercase tracking-wide opacity-70">
+    <div className="border border-blue-100 rounded-xl md:rounded-2xl p-3 md:p-5 bg-blue-50 text-[#1e3a8a]">
+      <p className="text-[11px] md:text-xs font-semibold uppercase tracking-wide opacity-70">
         {label}
       </p>
-      <p className="text-3xl font-bold mt-2">{value}</p>
+      <p className="text-2xl md:text-3xl font-bold mt-1 md:mt-2">
+        {value}
+      </p>
     </div>
   );
 }

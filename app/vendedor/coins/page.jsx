@@ -116,30 +116,30 @@ export default function ComprarCoinsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 px-5 py-12">
-      <div className="max-w-6xl mx-auto space-y-8">
+    <div className="min-h-screen bg-slate-50 px-3 py-4 md:px-5 md:py-12">
+      <div className="max-w-6xl mx-auto space-y-4 md:space-y-8">
         {mensajeExito && (
           <div className="bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-2xl p-4 font-semibold shadow-sm">
             ✅ Coins compradas correctamente. Te llevaremos a crear tu pedido.
           </div>
         )}
 
-        <section className="bg-white border border-slate-200 rounded-3xl p-7 md:p-10 shadow-sm">
-          <div className="grid md:grid-cols-[1.4fr_.8fr] gap-8 items-start">
-            <div>
-              <p className="text-xs uppercase tracking-[0.22em] text-slate-400 font-semibold">
-                Dropit Coins
-              </p>
+        <section className="bg-white border border-slate-200 rounded-2xl md:rounded-3xl p-4 md:p-10 shadow-sm">
+  <div className="grid md:grid-cols-[1.4fr_.8fr] gap-4 md:gap-8 items-start">
+    <div>
+      <p className="text-[10px] md:text-xs uppercase tracking-[0.22em] text-slate-400 font-semibold">
+        Dropit Coins
+      </p>
 
-              <h1 className="text-4xl md:text-5xl font-bold text-[#1e3a8a] mt-3 leading-tight">
-                Compra coins <span className="inline-block">🪙</span>
-              </h1>
+      <h1 className="text-2xl md:text-5xl font-bold text-[#1e3a8a] mt-2 md:mt-3 leading-tight">
+        Compra coins <span className="inline-block">🪙</span>
+      </h1>
 
-              <p className="text-slate-600 mt-4 max-w-xl text-lg">
-                Elige coins individuales o paquetes de 10 para seguir enviando
-                con Dropit.
-              </p>
-            </div>
+      <p className="text-slate-600 mt-2 md:mt-4 max-w-xl text-sm md:text-lg">
+        Elige coins individuales o paquetes de 10 para seguir enviando
+        con Dropit.
+      </p>
+    </div>
 
             <div className="grid grid-cols-2 gap-3">
               <SaldoCard
@@ -154,19 +154,21 @@ export default function ComprarCoinsPage() {
           </div>
         </section>
 
-        <section className="grid lg:grid-cols-2 gap-6">
-          <div className="bg-white border border-slate-200 rounded-3xl p-6 md:p-8 shadow-sm">
-            <div className="mb-7">
-              <p className="text-xs uppercase tracking-[0.2em] text-slate-400 font-semibold">
-                Compra individual
-              </p>
-              <h2 className="text-2xl md:text-3xl font-bold text-[#1e3a8a] mt-2">
-                Para compras puntuales
-              </h2>
-              <p className="text-slate-500 mt-2">
-                Ideal si solo necesitas algunos envíos específicos.
-              </p>
-            </div>
+        <section className="grid lg:grid-cols-2 gap-4 md:gap-6">
+  <div className="bg-white border border-slate-200 rounded-2xl md:rounded-3xl p-4 md:p-8 shadow-sm">
+    <div className="mb-4 md:mb-7">
+      <p className="text-[10px] md:text-xs uppercase tracking-[0.2em] text-slate-400 font-semibold">
+        Compra individual
+      </p>
+
+      <h2 className="text-xl md:text-3xl font-bold text-[#1e3a8a] mt-2">
+        Para compras puntuales
+      </h2>
+
+      <p className="text-sm md:text-base text-slate-500 mt-1 md:mt-2">
+        Ideal si solo necesitas algunos envíos específicos.
+      </p>
+    </div>
 
             <div className="space-y-4">
               <CoinSelector
@@ -187,18 +189,20 @@ export default function ComprarCoinsPage() {
             </div>
           </div>
 
-          <div className="bg-gradient-to-r from-[#2563eb] to-[#1e40af] text-white rounded-3xl p-6 md:p-8 shadow-sm">
-            <div className="mb-7">
-              <p className="text-xs uppercase tracking-[0.2em] text-blue-100 font-semibold">
-                Compra en paquete
-              </p>
-              <h2 className="text-2xl md:text-3xl font-bold mt-2">
-                Más coins, mejor precio
-              </h2>
-              <p className="text-blue-100 mt-2">
-                Agrega 10 coins de golpe y recibe 10% de descuento.
-              </p>
-            </div>
+          <div className="bg-gradient-to-r from-[#2563eb] to-[#1e40af] text-white rounded-2xl md:rounded-3xl p-4 md:p-8 shadow-sm">
+  <div className="mb-4 md:mb-7">
+    <p className="text-[10px] md:text-xs uppercase tracking-[0.2em] text-blue-100 font-semibold">
+      Compra en paquete
+    </p>
+
+    <h2 className="text-xl md:text-3xl font-bold mt-2">
+      Más coins, mejor precio
+    </h2>
+
+    <p className="text-sm md:text-base text-blue-100 mt-1 md:mt-2">
+      Agrega 10 coins de golpe y recibe 10% de descuento.
+    </p>
+  </div>
 
             <div className="space-y-4">
               <PaqueteCard
@@ -220,56 +224,59 @@ export default function ComprarCoinsPage() {
           </div>
         </section>
 
-        <section className="bg-white border border-slate-200 rounded-2xl p-4 md:p-5 shadow-sm">
-          <div className="flex flex-col md:flex-row md:items-center gap-3">
-            <div className="md:w-56">
-              <p className="text-sm font-semibold text-[#1e3a8a]">
-                ¿Tienes cupón?
-              </p>
-              <p className="text-xs text-slate-500">
-                Aplícalo antes de pagar.
-              </p>
-            </div>
+        <section className="bg-white border border-slate-200 rounded-xl md:rounded-2xl p-3 md:p-5 shadow-sm">
+  <div className="flex flex-col md:flex-row md:items-center gap-3">
+    <div className="md:w-56">
+      <p className="text-sm font-semibold text-[#1e3a8a]">
+        ¿Tienes cupón?
+      </p>
 
-            <input
-              value={cupon}
-              onChange={(e) => setCupon(e.target.value)}
-              placeholder="Ej. DROPIT10"
-              className="flex-1 border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-900 outline-none focus:ring-2 focus:ring-blue-100"
-            />
+      <p className="text-xs text-slate-500">
+        Aplícalo antes de pagar.
+      </p>
+    </div>
 
-            <button
-              type="button"
-              onClick={aplicarCupon}
-              className="bg-[#2563eb] hover:bg-[#1e40af] text-white text-sm font-semibold rounded-xl px-5 py-2.5"
-            >
-              Aplicar
-            </button>
+    <div className="flex flex-1 min-w-0 items-center gap-2">
+      <input
+        value={cupon}
+        onChange={(e) => setCupon(e.target.value)}
+        placeholder="Ej. DROPIT10"
+        className="flex-1 min-w-0 w-full h-11 border border-slate-300 rounded-xl px-3 text-base md:text-sm text-slate-900 outline-none focus:ring-2 focus:ring-blue-100"
+      />
 
-            {cuponAplicado && (
-              <button
-                type="button"
-                onClick={quitarCupon}
-                className="bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold rounded-xl px-5 py-2.5"
-              >
-                Quitar
-              </button>
-            )}
-          </div>
+      <button
+        type="button"
+        onClick={aplicarCupon}
+        className="shrink-0 h-11 bg-[#2563eb] hover:bg-[#1e40af] text-white text-sm font-semibold rounded-xl px-3 md:px-5"
+      >
+        Aplicar
+      </button>
+    </div>
 
-          {mensajeCupon && (
-            <p
-              className={`text-xs font-medium mt-3 ${
-                cuponAplicado ? "text-emerald-600" : "text-red-500"
-              }`}
-            >
-              {mensajeCupon}
-            </p>
-          )}
-        </section>
+    {cuponAplicado && (
+      <button
+        type="button"
+        onClick={quitarCupon}
+        className="bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold rounded-xl px-5 py-2.5"
+      >
+        Quitar
+      </button>
+    )}
+  </div>
 
-        <section className="bg-white border border-slate-200 rounded-3xl p-6 md:p-8 shadow-sm">
-          <div className="grid lg:grid-cols-[1fr_.8fr] gap-8 items-start">
+  {mensajeCupon && (
+    <p
+      className={`text-xs font-medium mt-3 ${
+        cuponAplicado ? "text-emerald-600" : "text-red-500"
+      }`}
+    >
+      {mensajeCupon}
+    </p>
+  )}
+</section>
+
+        <section className="bg-white border border-slate-200 rounded-2xl md:rounded-3xl p-4 md:p-8 shadow-sm">
+          <div className="grid lg:grid-cols-[1fr_.8fr] gap-4 md:gap-8 items-start">
             <div>
               <p className="text-xs uppercase tracking-[0.2em] text-slate-400 font-semibold">
                 Resumen
@@ -332,50 +339,69 @@ export default function ComprarCoinsPage() {
 
 function SaldoCard({ label, value }) {
   return (
-    <div className="border border-blue-100 rounded-2xl p-5 bg-blue-50 text-[#1e3a8a]">
-      <p className="text-xs font-semibold uppercase tracking-wide opacity-70">
+    <div className="border border-blue-100 rounded-xl md:rounded-2xl p-3 md:p-5 bg-blue-50 text-[#1e3a8a]">
+      <p className="text-[11px] md:text-xs font-semibold uppercase tracking-wide opacity-70">
         {label}
       </p>
-      <p className="text-3xl font-bold mt-2">{value}</p>
+      <p className="text-2xl md:text-3xl font-bold mt-1 md:mt-2">
+        {value}
+      </p>
     </div>
   );
 }
 
 function CoinSelector({ title, description, price, qty, setQty }) {
   return (
-    <div className="border border-slate-200 rounded-2xl p-5 bg-slate-50">
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-5">
-        <div>
-          <p className="font-bold text-xl text-[#1e3a8a]">{title}</p>
-          <p className="text-sm text-slate-500 mt-1 max-w-sm">
+    <div className="border border-slate-200 rounded-xl md:rounded-2xl p-3 md:p-5 bg-slate-50">
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 md:gap-5">
+        <div className="min-w-0">
+          <p className="font-bold text-base md:text-xl text-[#1e3a8a]">
+            {title}
+          </p>
+
+          <p className="text-xs md:text-sm text-slate-500 mt-1 max-w-sm">
             {description}
           </p>
-          <p className="text-slate-900 font-bold mt-3">
+
+          <p className="hidden md:block text-slate-900 font-bold mt-3">
             ${price} MXN{" "}
-            <span className="text-xs font-semibold text-slate-500">c/u</span>
+            <span className="text-xs font-semibold text-slate-500">
+              c/u
+            </span>
           </p>
         </div>
 
-        <div className="flex items-center border border-slate-300 rounded-xl overflow-hidden bg-white w-fit">
-          <button
-            type="button"
-            onClick={() => setQty(Math.max(0, qty - 1))}
-            className="w-12 h-11 text-xl text-[#1e3a8a] hover:bg-blue-50"
-          >
-            –
-          </button>
+        <div className="flex items-center justify-between gap-2">
+          <p className="md:hidden text-sm text-slate-900 font-bold">
+            ${price} MXN{" "}
+            <span className="text-[10px] text-slate-500">
+              c/u
+            </span>
+          </p>
 
-          <span className="w-12 text-center font-bold text-slate-900">
-            {qty}
-          </span>
+          <div className="flex shrink-0 items-center border border-slate-300 rounded-xl overflow-hidden bg-white w-fit">
+            <button
+              type="button"
+              aria-label={`Quitar una coin de ${title}`}
+              onClick={() => setQty(Math.max(0, qty - 1))}
+              className="w-11 md:w-12 h-11 text-xl text-[#1e3a8a] hover:bg-blue-50"
+            >
+              –
+            </button>
 
-          <button
-            type="button"
-            onClick={() => setQty(qty + 1)}
-            className="w-12 h-11 text-xl text-[#1e3a8a] hover:bg-blue-50"
-          >
-            +
-          </button>
+            <span className="min-w-9 md:min-w-12 px-1 text-center font-bold text-slate-900">
+              {qty}
+            </span>
+
+            <button
+              type="button"
+              aria-label={`Agregar una coin de ${title}`}
+              onClick={() => setQty(qty + 1)}
+              className="w-11 md:w-12 h-11 text-xl text-[#1e3a8a] hover:bg-blue-50"
+            >
+              +
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -387,32 +413,57 @@ function PaqueteCard({ title, description, specs, price, setQty }) {
   const total = Math.round(subtotal * 0.9);
 
   return (
-    <div className="bg-white/10 border border-white/20 rounded-2xl p-5">
-      <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-5">
-        <div>
-          <div className="flex items-center gap-3">
-            <p className="font-bold text-xl">{title}</p>
-            <span className="text-xs border border-blue-200 text-blue-50 rounded-full px-2 py-1">
+    <div className="bg-white/10 border border-white/20 rounded-xl md:rounded-2xl p-3 md:p-5">
+      <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3 md:gap-5">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2 md:gap-3">
+            <p className="font-bold text-base md:text-xl">
+              {title}
+            </p>
+
+            <span className="text-[10px] md:text-xs border border-blue-200 text-blue-50 rounded-full px-2 py-1">
               10% off
             </span>
           </div>
 
-          <p className="text-sm text-blue-50 mt-2">{description}</p>
-          <p className="text-xs text-blue-100 mt-2 max-w-sm">{specs}</p>
+          <p className="text-xs md:text-sm text-blue-50 mt-1 md:mt-2">
+            {description}
+          </p>
 
-          <div className="flex items-end gap-3 mt-4">
-            <span className="text-blue-200 line-through">${subtotal} MXN</span>
-            <span className="text-2xl font-bold">${total} MXN</span>
+          <p className="text-xs text-blue-100 mt-1 md:mt-2 max-w-sm">
+            {specs}
+          </p>
+
+          <div className="hidden md:flex items-end gap-3 mt-4">
+            <span className="text-blue-200 line-through">
+              ${subtotal} MXN
+            </span>
+
+            <span className="text-2xl font-bold">
+              ${total} MXN
+            </span>
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setQty((prev) => prev + PAQUETE_10)}
-          className="bg-white text-[#1e40af] hover:bg-slate-100 font-semibold rounded-xl px-5 py-3 min-w-36"
-        >
-          Agregar 10
-        </button>
+        <div className="flex items-center justify-between gap-2">
+          <div className="md:hidden">
+            <p className="text-xs text-blue-200 line-through">
+              ${subtotal} MXN
+            </p>
+
+            <p className="text-lg font-bold">
+              ${total} MXN
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setQty((prev) => prev + PAQUETE_10)}
+            className="shrink-0 bg-white text-[#1e40af] hover:bg-slate-100 font-semibold rounded-xl px-4 md:px-5 min-h-[44px] md:py-3 text-sm md:text-base md:min-w-36"
+          >
+            Agregar 10
+          </button>
+        </div>
       </div>
     </div>
   );

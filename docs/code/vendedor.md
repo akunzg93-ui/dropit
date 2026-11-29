@@ -6,7 +6,7 @@
 >
 > Estado: En construcción
 >
-> Última actualización: 11/07/2026
+> Última actualización: 29/11/2026
 
 ---
 
@@ -275,13 +275,38 @@ Representa el punto de entrada del sistema de pagos de Dropit. :contentReference
 
 **Horarios y capacidad de establecimientos**
 
-- `app/vendedor/crear-pedido/page.js` consulta establecimientos activos y `establecimiento_horarios` (`establecimiento_uuid`, `dia_semana`, `hora_apertura`, `hora_cierre`).
+- `app/vendedor/crear-pedido/page.jsx` consulta establecimientos activos y `establecimiento_horarios` (`establecimiento_uuid`, `dia_semana`, `hora_apertura`, `hora_cierre`).
 - Asocia horarios a cada establecimiento mediante `establecimientos.uuid`, formatea intervalos por día y agrupa días consecutivos con horario idéntico. Si no hay registros semanales, utiliza el campo legado `establecimientos.horario` cuando existe.
 - Las tarjetas indican «Capacidad disponible» con `capacidad_small` y `capacidad_medium`. El filtrado de candidatos por capacidad positiva para el tamaño elegido se mantiene; no se reserva capacidad por mostrarlos o seleccionarlos como candidatos.
 
 **Confirmación visual posterior a compra de Coins**
 
-- `app/vendedor/coins/page.js` redirige después de `onSuccess` a `/vendedor/crear-pedido?coins=ok`.
-- `app/vendedor/crear-pedido/page.js` detecta el parámetro y muestra `FlowGuideModal` con pasos para crear pedido, elegir establecimientos y compartir folio.
+- `app/vendedor/coins/page.jsx` redirige después de `onSuccess` a `/vendedor/crear-pedido?coins=ok`.
+- `app/vendedor/crear-pedido/page.jsx` detecta el parámetro y muestra `FlowGuideModal` con pasos para crear pedido, elegir establecimientos y compartir folio.
 - El cierre oculta el modal y elimina el parámetro mediante navegación sin scroll; no modifica el consumo de Coins ni la creación del pedido.
 - `coins=ok` no es prueba de acreditación; la acreditación real sigue el webhook/RPC de Stripe. La verificación de saldo permanece separada.
+
+## Mobile V1 — 29/11/2026
+
+Archivos modificados:
+
+| Archivo | Ajuste |
+|---|---|
+| `app/vendedor/dashboard/page.jsx` | Encabezado, saldo, métricas y acciones compactas en móvil. |
+| `app/vendedor/pedidos/page.jsx` | Márgenes, métricas en cuadrícula 2×2 y filtros compactos. |
+| `app/vendedor/crear-pedido/page.jsx` | Formulario responsive, selector multilínea y selección de establecimientos reorganizada. |
+| `app/vendedor/coins/page.jsx` | Saldo, selectores, paquetes, cupón y resumen de pago compactos. |
+
+### Selección de establecimientos
+
+- `cargarEstablecimientos()` consulta activos y horarios semanales, filtra capacidad positiva según `tamano` en cliente y recupera predeterminados por vendedor. Se conservan `id` bigint para candidatos/defaults y `uuid` para horarios y valoraciones.
+- Estados de interfaz: `pestanaEstablecimientos`, `establecimientosPredeterminados`, `establecimientoExpandido`, `busquedaEstablecimiento`, `limiteEstablecimientos` (10 inicialmente). La búsqueda normaliza acentos y mayúsculas, y exige coincidencia de todas las palabras en nombre, dirección o CP.
+- `establecimientosFiltrados` se memoriza; Explorar muestra diez tarjetas inicialmente y agrega diez por acción. Predeterminados y Seleccionados no se paginan. Cambiar búsqueda, zona, pestaña o tamaño reinicia límite y expansión.
+- `toggleEstablecimiento` conserva selección por `id` entre pestañas y filtros. Cambiar tamaño vuelve a cargar y aplicar predeterminados. El mapa usa todos los resultados filtrados y agrupación opcional.
+- Los horarios y capacidades se muestran al expandir detalles; se mantienen el formateo semanal y el fallback legado. El RPC `crear_pedido_con_coin` y el guardado de predeterminados tras crear pedido no cambian.
+
+### Pendientes técnicos y QA
+
+- El indicador «Predeterminado» usa actualmente `defaultsAplicados && activo`, por lo que puede marcar candidatos nuevos como habituales. Corregir con pertenencia a `establecimientosPredeterminados`; revisar reinicio de estados nuevos tras crear pedido.
+- Revisar detalle/drawer de pedidos, descarga de etiqueta con URL local, Protección Dropit, Stripe móvil, OAuth y PWA instalada. La prueba visual y compilación local no sustituyen QA funcional.
+- Escalabilidad aplazada: `select("*")`, consulta global de horarios, filtro local y paginación visual siguen vigentes. Confirmar límite de filas y evitar truncamiento. Los índices de horarios por UUID y defaults por vendedor ya existen; no hay índice específico de evaluaciones por evaluado/tipo. Revisar `StarsPromedio` antes de decidir cambios. No se modificó Supabase.

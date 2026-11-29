@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   MapContainer,
   TileLayer,
@@ -10,6 +10,10 @@ import {
 } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
+
+import "leaflet.markercluster";
+import "leaflet.markercluster/dist/MarkerCluster.css";
+import "leaflet.markercluster/dist/MarkerCluster.Default.css";
 
 function CrearPin({ seleccionado = false }) {
   return L.divIcon({
@@ -43,6 +47,152 @@ function CrearPin({ seleccionado = false }) {
   });
 }
 
+function MarcadoresAgrupados({
+  establecimientos,
+  seleccionados,
+  onMarkerClick,
+}) {
+  const map = useMap();
+
+  const marcadoresRef = useRef(new Map());
+  const onMarkerClickRef = useRef(onMarkerClick);
+
+  const seleccionadosIds = useMemo(() => {
+    return new Set(
+      seleccionados.map((est) => est.uuid || est.id)
+    );
+  }, [seleccionados]);
+
+  const seleccionadosIdsRef = useRef(seleccionadosIds);
+
+  useEffect(() => {
+    onMarkerClickRef.current = onMarkerClick;
+  }, [onMarkerClick]);
+
+  useEffect(() => {
+    seleccionadosIdsRef.current = seleccionadosIds;
+  }, [seleccionadosIds]);
+
+  // Crear marcadores cuando cambien los establecimientos.
+  useEffect(() => {
+    const grupo = L.markerClusterGroup({
+      maxClusterRadius: 50,
+      showCoverageOnHover: false,
+      zoomToBoundsOnClick: true,
+      spiderfyOnMaxZoom: true,
+      removeOutsideVisibleBounds: true,
+
+      iconCreateFunction: (cluster) => {
+        const cantidad = cluster.getChildCount();
+
+        return L.divIcon({
+          className: "",
+          html: `
+            <div style="
+              width: 44px;
+              height: 44px;
+              border-radius: 50%;
+              background: #2563eb;
+              border: 4px solid #bfdbfe;
+              color: white;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-size: 14px;
+              font-weight: 700;
+              box-shadow: 0 4px 12px rgba(37,99,235,.30);
+            ">
+              ${cantidad}
+            </div>
+          `,
+          iconSize: [44, 44],
+          iconAnchor: [22, 22],
+        });
+      },
+    });
+
+    const marcadores = new Map();
+
+    establecimientos.forEach((est) => {
+      const identificador = est.uuid || est.id;
+
+      const seleccionado =
+        seleccionadosIdsRef.current.has(identificador);
+
+      const marcador = L.marker(
+        [Number(est.lat), Number(est.lng)],
+        {
+          icon: CrearPin({ seleccionado }),
+        }
+      );
+
+      const contenidoPopup = document.createElement("div");
+
+      const nombre = document.createElement("strong");
+      nombre.textContent = est.nombre ?? "";
+
+      const direccion = document.createElement("div");
+      direccion.textContent = est.direccion ?? "";
+
+      const capacidad = document.createElement("span");
+      capacidad.className = "text-xs";
+      capacidad.textContent =
+        `Pequeño: ${est.capacidad_small} — Mediano: ${est.capacidad_medium}`;
+
+      contenidoPopup.append(nombre, direccion, capacidad);
+
+      marcador.bindPopup(contenidoPopup);
+
+      marcador.on("click", () => {
+        onMarkerClickRef.current?.(est);
+      });
+
+      marcadores.set(identificador, {
+        marcador,
+        seleccionado,
+      });
+    });
+
+    marcadoresRef.current = marcadores;
+
+    grupo.addLayers(
+      Array.from(marcadores.values()).map(
+        (registro) => registro.marcador
+      )
+    );
+
+    map.addLayer(grupo);
+
+    return () => {
+      map.removeLayer(grupo);
+      grupo.clearLayers();
+      marcadores.clear();
+      marcadoresRef.current = new Map();
+    };
+  }, [map, establecimientos]);
+
+  // Actualizar únicamente los iconos que cambiaron.
+  useEffect(() => {
+    marcadoresRef.current.forEach(
+      (registro, identificador) => {
+        const seleccionado =
+          seleccionadosIds.has(identificador);
+
+        if (registro.seleccionado === seleccionado) {
+          return;
+        }
+
+        registro.marcador.setIcon(
+          CrearPin({ seleccionado })
+        );
+
+        registro.seleccionado = seleccionado;
+      }
+    );
+  }, [seleccionadosIds]);
+
+  return null;
+}
 function ResizeMap() {
   const map = useMap();
 
@@ -132,6 +282,7 @@ export default function MapaEstablecimientos({
   onMarkerClick,
   selectedPoint = null,
   onLocationSelected,
+  agruparMarcadores = false,
 }) {
   const [mounted, setMounted] = useState(false);
 
@@ -213,7 +364,15 @@ export default function MapaEstablecimientos({
         </Marker>
       )}
 
-      {establecimientosValidos.map((est) => {
+      {agruparMarcadores && (
+  <MarcadoresAgrupados
+    establecimientos={establecimientosValidos}
+    seleccionados={seleccionados}
+    onMarkerClick={onMarkerClick}
+  />
+)}
+
+{!agruparMarcadores && establecimientosValidos.map((est) => {
         const identificador =
           est.uuid || est.id;
 

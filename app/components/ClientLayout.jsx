@@ -16,19 +16,22 @@ export default function ClientLayout({ children }) {
       <Navbar />
 
       <main
-        className="
-          w-full
-          max-w-7xl
-          mx-auto
-          px-4
-          sm:px-6
-          lg:px-8
-          pt-24
-          pb-10
-        "
-      >
-        {children}
-      </main>
+  className="
+    w-full
+    min-w-0
+    max-w-7xl
+    mx-auto
+    px-0
+    md:px-6
+    lg:px-8
+    pt-[calc(56px+env(safe-area-inset-top)+12px)]
+    md:pt-24
+    pb-[calc(96px+env(safe-area-inset-bottom))]
+    md:pb-10
+  "
+>
+  {children}
+</main>
 
       {(pathname === "/login" ||
         pathname === "/comprador/validar-pedido") && (

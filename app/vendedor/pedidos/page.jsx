@@ -318,18 +318,18 @@ async function cancelarPedido() {
 
 
   return (
-    <div className="min-h-screen bg-slate-50 px-5 py-12 pb-36">
-      <div className="mx-auto max-w-6xl space-y-8">
-        <section className="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm md:p-10">
-          <h1 className="text-4xl font-bold leading-tight text-[#1e3a8a] md:text-5xl">
-            Mis pedidos <span className="inline-block">📦</span>
-          </h1>
+    <div className="min-h-screen bg-slate-50 px-4 pt-4 pb-24 md:px-5 md:pt-12 md:pb-36">
+      <div className="mx-auto max-w-6xl space-y-4 md:space-y-8">
+        <section className="rounded-2xl md:rounded-3xl border border-slate-200 bg-white p-5 md:p-10 shadow-sm">
+  <h1 className="text-2xl md:text-5xl font-bold leading-tight text-[#1e3a8a]">
+    Mis pedidos <span className="inline-block">📦</span>
+  </h1>
 
-          <p className="mt-4 max-w-2xl text-lg text-slate-600">
-            Consulta el estado de todos tus envíos y da seguimiento a cada
-            pedido desde un solo lugar.
-          </p>
-        </section>
+  <p className="mt-2 md:mt-4 max-w-2xl text-sm md:text-lg text-slate-600">
+    Consulta el estado de todos tus envíos y da seguimiento a cada
+    pedido desde un solo lugar.
+  </p>
+</section>
 
         {/* MINI TUBERÍA */}
 <section className="space-y-3">
@@ -408,31 +408,31 @@ active={estadoFiltro === "inicio"}
   </div>
 </section>
 
-        <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm md:p-6">
-          <div className="mb-5">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
-              Filtros
-            </p>
+        <section className="rounded-2xl md:rounded-3xl border border-slate-200 bg-white p-4 md:p-6 shadow-sm">
+  <div className="mb-5">
+    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
+      Filtros
+    </p>
 
-            <h2 className="mt-1 text-xl font-bold text-[#1e3a8a]">
-              Encuentra rápidamente un pedido
-            </h2>
-          </div>
+    <h2 className="mt-1 text-xl font-bold text-[#1e3a8a]">
+      Encuentra rápidamente un pedido
+    </h2>
+  </div>
 
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
-            <div className="relative">
-              <Search
-                size={18}
-                className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
-              />
+          <div className="grid grid-cols-2 gap-2 md:grid-cols-3 md:gap-3">
+  <div className="relative col-span-2 md:col-span-1">
+    <Search
+      size={18}
+      className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+    />
 
-              <Input
-                placeholder="Buscar por folio o producto..."
-                value={busqueda}
-                onChange={(event) => setBusqueda(event.target.value)}
-                className="h-12 rounded-xl border-slate-300 bg-white pl-11 focus:ring-2 focus:ring-blue-100"
-              />
-            </div>
+    <Input
+      placeholder="Buscar por folio o producto..."
+      value={busqueda}
+      onChange={(event) => setBusqueda(event.target.value)}
+      className="h-12 rounded-xl border-slate-300 bg-white pl-11 focus:ring-2 focus:ring-blue-100"
+    />
+  </div>
 
             <Select
               onValueChange={setTamanoFiltro}
@@ -957,7 +957,7 @@ function PipelineMetric({
     <button
       type="button"
       onClick={onClick}
-      className={`relative rounded-2xl border p-5 text-left shadow-sm transition-all ${
+      className={`relative min-w-0 rounded-xl md:rounded-2xl border p-3 md:p-5 text-left shadow-sm transition-all ${
         active
           ? "border-blue-300 bg-blue-50 shadow-md"
           : "border-slate-200 bg-white hover:border-blue-200 hover:shadow-md"
@@ -971,7 +971,7 @@ function PipelineMetric({
 
       <div className="flex items-start justify-between gap-3">
         <div
-          className={`flex h-10 w-10 items-center justify-center rounded-xl border ${
+          className={`flex h-8 w-8 md:h-10 md:w-10 items-center justify-center rounded-xl border ${
             last
               ? "border-emerald-100 bg-emerald-50 text-emerald-600"
               : first
@@ -982,12 +982,12 @@ function PipelineMetric({
           {icon}
         </div>
 
-        <span className="text-3xl font-bold text-[#1e3a8a]">
+        <span className="text-2xl md:text-3xl font-bold text-[#1e3a8a]">
           {value}
         </span>
       </div>
 
-      <p className="mt-4 text-sm font-semibold text-slate-600">
+      <p className="mt-2 md:mt-4 text-xs md:text-sm font-semibold text-slate-600">
         {label}
       </p>
     </button>

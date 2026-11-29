@@ -29,6 +29,7 @@
     "fontkit": "^1.9.0",
     "html5-qrcode": "^2.3.8",
     "leaflet": "^1.9.4",
+    "leaflet.markercluster": "1.5.3",
     "lucide-react": "^0.555.0",
     "mapbox-gl": "^3.17.0",
     "maplibre-gl": "^5.15.0",

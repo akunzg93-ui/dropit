@@ -10,6 +10,18 @@ El formato utilizado sigue el estándar **Keep a Changelog** adaptado a Dropit.
 
 ## 2026-11-29
 
+### Mobile V1 — Vendedor (local)
+
+- Se compactaron Navbar, ClientLayout y MobileBottomNav; navegación inferior integrada con área segura.
+- Se adaptaron Dashboard, Mis pedidos, Crear pedido y Coins a móvil, manteniendo variantes de escritorio.
+- Crear pedido incorpora pestañas, búsqueda local, filtro de zona, tarjetas expandibles y paginación visual de diez en diez; conserva selección y predeterminados.
+- Se incorporó `leaflet.markercluster@1.5.3` con agrupación opcional y actualización selectiva de iconos sin reconstruir el grupo por cada selección.
+- Sin cambios persistentes en APIs, autenticación, base de datos ni reglas de negocio. Optimización de consultas aplazada.
+- Validación visual local aprobada por el usuario; `npm run build` exitoso con Next.js 16.1.6, TypeScript y 93/93 páginas. Advertencias no bloqueantes: múltiples lockfiles y Browserslist desactualizado.
+- Pendientes: QA funcional móvil y escritorio, Stripe, OAuth, PWA instalada, Protección Dropit, indicador/reset de predeterminados, etiqueta con URL local y prueba de volumen. No se declara despliegue en producción ni publicación Android.
+- Próxima sesión: Mobile V2 — Establecimiento.
+
+
 ### Facturación de retiros de establecimientos — QA/local
 
 - Se documenta el CFDI de Dropit por retiro pagado, por comisión e IVA de comisión, separado de la factura del servicio del establecimiento.
