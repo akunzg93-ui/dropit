@@ -131,7 +131,7 @@ function CompletarRegistroContent() {
   if (checking) {
     return (
       <main className="min-h-[100dvh] flex items-center justify-center bg-slate-50 px-4">
-        <div className="flex items-center gap-3 text-slate-600">
+        <div className="flex items-center gap-3 text-sm md:text-base text-slate-600">
           <Loader2
             size={20}
             className="animate-spin text-[#2563eb]"
@@ -146,29 +146,29 @@ function CompletarRegistroContent() {
     requestedRole === "establishment";
 
   return (
-    <main className="min-h-[100dvh] bg-slate-50 px-4 py-8 flex items-center justify-center">
-      <div className="w-full max-w-xl">
-        <div className="rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-          <div className="mb-6 text-center">
-            <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-3xl bg-white shadow-sm ring-1 ring-slate-200">
+    <main className="min-h-[100dvh] bg-slate-50 px-3 py-4 md:px-6 md:py-12 flex items-center justify-center overflow-y-auto">
+      <div className="w-full min-w-0 max-w-xl">
+        <div className="min-w-0 rounded-2xl md:rounded-[1.75rem] border border-slate-200 bg-white p-4 md:p-8 shadow-sm">
+          <div className="mb-4 md:mb-6 text-center">
+            <div className="mx-auto mb-3 md:mb-5 flex h-14 w-14 md:h-16 md:w-16 items-center justify-center rounded-2xl md:rounded-3xl bg-white shadow-sm ring-1 ring-slate-200">
               <img
                 src="/brand/logo-dropit.png"
                 alt="Dropit"
-                className="h-12 w-12 object-contain"
+                className="h-10 w-10 md:h-12 md:w-12 object-contain"
               />
             </div>
 
-            <p className="text-xs font-bold uppercase tracking-[0.3em] text-slate-400">
+            <p className="text-[10px] md:text-xs font-bold uppercase tracking-[0.3em] text-slate-400">
               Último paso
             </p>
 
-            <h1 className="mt-3 text-3xl font-black tracking-tight text-[#1e3a8a]">
+            <h1 className="mt-2 md:mt-3 text-2xl md:text-3xl font-black leading-tight tracking-tight text-[#1e3a8a]">
               Completa tu registro
             </h1>
 
-            <p className="mt-3 text-sm leading-relaxed text-slate-600">
+            <p className="mt-2 md:mt-3 text-sm leading-relaxed text-slate-600">
               Estás creando una cuenta como{" "}
-              <span className="font-semibold text-slate-800">
+              <span className="text-sm md:text-base font-semibold text-slate-800">
                 {esEstablecimiento
                   ? "establecimiento"
                   : "emprendedor"}
@@ -177,7 +177,7 @@ function CompletarRegistroContent() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-blue-100 bg-blue-50 p-4">
+          <div className="rounded-xl md:rounded-2xl border border-blue-100 bg-blue-50 p-3 md:p-4">
             <div className="flex items-start gap-3">
               <ShieldCheck
                 size={20}
@@ -185,11 +185,11 @@ function CompletarRegistroContent() {
               />
 
               <div>
-                <p className="font-semibold text-slate-800">
+                <p className="text-sm md:text-base font-semibold text-slate-800">
                   Revisa y acepta para continuar
                 </p>
 
-                <p className="mt-1 text-sm leading-relaxed text-slate-600">
+                <p className="mt-1 text-xs md:text-sm leading-relaxed text-slate-600">
                   Necesitamos tu aceptación antes de terminar
                   la configuración de tu cuenta.
                 </p>
@@ -197,7 +197,7 @@ function CompletarRegistroContent() {
             </div>
           </div>
 
-          <div className="mt-6 flex items-start gap-3">
+          <div className="mt-4 md:mt-6 flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3 md:p-4">
             <input
               id="oauth-terms"
               type="checkbox"
@@ -205,7 +205,7 @@ function CompletarRegistroContent() {
               onChange={(e) =>
                 setAceptaTerminos(e.target.checked)
               }
-              className="mt-1"
+              className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer accent-blue-600"
             />
 
             <label
@@ -235,7 +235,7 @@ function CompletarRegistroContent() {
           </div>
 
           {mensaje && (
-            <div className="mt-5 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-600">
+            <div className="mt-3 md:mt-5 rounded-xl border border-red-200 bg-red-50 p-3 break-words text-sm text-red-600">
               {mensaje}
             </div>
           )}
@@ -244,7 +244,7 @@ function CompletarRegistroContent() {
             type="button"
             disabled={loading || !aceptaTerminos}
             onClick={completarRegistro}
-            className="mt-6 h-12 w-full rounded-xl bg-gradient-to-r from-[#2563eb] to-[#1e40af] text-base font-bold text-white shadow-lg transition-all duration-200 hover:shadow-xl active:scale-[0.99] disabled:opacity-60"
+            className="mt-4 md:mt-6 h-12 w-full min-w-0 rounded-xl bg-gradient-to-r from-[#2563eb] to-[#1e40af] text-sm md:text-base font-bold text-white shadow-sm md:shadow-lg transition-all duration-200 hover:shadow-xl active:scale-[0.99] disabled:opacity-60"
           >
             {loading ? (
               <>
@@ -265,7 +265,7 @@ function CompletarRegistroContent() {
             )}
           </Button>
 
-          <p className="mt-5 text-center text-xs leading-relaxed text-slate-500">
+          <p className="mt-3 md:mt-5 text-center text-xs leading-relaxed text-slate-500">
             Tu cuenta de Google ya fue autenticada.
             Al continuar terminaremos la configuración
             de tu cuenta Dropit.
@@ -281,7 +281,7 @@ export default function CompletarRegistro() {
     <Suspense
       fallback={
         <main className="min-h-[100dvh] flex items-center justify-center bg-slate-50 px-4">
-          <div className="flex items-center gap-3 text-slate-600">
+          <div className="flex items-center gap-3 text-sm md:text-base text-slate-600">
             <Loader2
               size={20}
               className="animate-spin text-[#2563eb]"

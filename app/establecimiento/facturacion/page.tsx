@@ -94,7 +94,7 @@ export default function FacturacionEstablecimientoPage() {
       if (!response.ok) {
         throw new Error(
           data?.error ||
-            "No se pudieron cargar las facturas"
+          "No se pudieron cargar las facturas"
         );
       }
 
@@ -168,33 +168,33 @@ export default function FacturacionEstablecimientoPage() {
   }
 
   return (
-    <main className="min-h-screen bg-slate-50 px-5 py-8 pb-32 lg:py-12">
-      <div className="mx-auto w-full max-w-5xl space-y-7">
+    <main className="min-h-screen bg-slate-50 px-3 pt-4 pb-24 md:px-5 md:pt-12 md:pb-32">
+      <div className="mx-auto w-full max-w-5xl space-y-4 md:space-y-7">
 
         {/* ENCABEZADO */}
 
-        <section className="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm md:p-9">
-          <div className="flex items-start gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-blue-100 bg-blue-50 text-[#2563eb]">
-              <ReceiptText size={24} />
+        <section className="min-w-0 rounded-2xl md:rounded-3xl border border-slate-200 bg-white p-4 md:p-9 shadow-sm">
+          <div className="flex items-center gap-3 md:gap-4">
+            <div className="flex h-11 w-11 md:h-12 md:w-12 shrink-0 items-center justify-center rounded-xl md:rounded-2xl border border-blue-100 bg-blue-50 text-[#2563eb]">
+              <ReceiptText size={22} />
             </div>
 
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-blue-500">
-                Facturación
+            <div className="min-w-0">
+              <p className="text-[10px] md:text-xs font-bold uppercase tracking-[0.22em] text-blue-500">
+                Gestión fiscal
               </p>
 
-              <h1 className="mt-2 text-3xl font-black tracking-tight text-[#1e3a8a] md:text-4xl">
+              <h1 className="mt-1 text-2xl md:text-4xl font-black leading-tight tracking-tight text-[#1e3a8a]">
                 Facturación
               </h1>
-
-              <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600">
-                Consulta las solicitudes de factura de tus
-                establecimientos y revisa las facturas
-                entregadas y validadas.
-              </p>
             </div>
           </div>
+
+          <p className="mt-3 md:mt-4 max-w-2xl text-sm leading-relaxed text-slate-600">
+            Consulta las solicitudes de factura de tus
+            establecimientos y revisa las facturas
+            entregadas y validadas.
+          </p>
         </section>
 
         {/* ERROR */}
@@ -207,7 +207,7 @@ export default function FacturacionEstablecimientoPage() {
 
         {/* INDICADORES */}
 
-        <section className="grid gap-4 sm:grid-cols-3">
+        <section className="grid grid-cols-3 gap-2 md:gap-4">
           <ResumenCard
             label="Pendientes"
             value={pendientes.length}
@@ -246,17 +246,17 @@ export default function FacturacionEstablecimientoPage() {
           </div>
 
           {pendientes.length === 0 ? (
-            <div className="rounded-3xl border border-slate-200 bg-white p-10 text-center shadow-sm">
+            <div className="rounded-2xl md:rounded-3xl border border-slate-200 bg-white p-5 md:p-10 text-center shadow-sm">
               <CheckCircle2
-                size={40}
+                size={32}
                 className="mx-auto text-emerald-500"
               />
 
-              <h3 className="mt-4 text-xl font-bold text-[#1e3a8a]">
+              <h3 className="mt-3 md:mt-4 text-base md:text-xl font-bold text-[#1e3a8a]">
                 No tienes facturas pendientes
               </h3>
 
-              <p className="mt-2 text-sm text-slate-500">
+              <p className="mt-2 text-xs md:text-sm text-slate-500">
                 Cuando un vendedor solicite una factura,
                 aparecerá aquí.
               </p>
@@ -289,15 +289,15 @@ export default function FacturacionEstablecimientoPage() {
               setMostrarEntregadas((prev) => !prev)
             }
             aria-expanded={mostrarEntregadas}
-            className="flex w-full items-center justify-between rounded-3xl border border-emerald-200 bg-white p-5 text-left shadow-sm transition-colors hover:bg-emerald-50 md:p-6"
+            className="flex w-full min-w-0 items-center justify-between gap-2 rounded-2xl md:rounded-3xl border border-emerald-200 bg-white p-3 md:p-6 text-left shadow-sm transition-colors hover:bg-emerald-50"
           >
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600">
+            <div className="flex min-w-0 items-center gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600">
                 <CheckCircle2 size={22} />
               </div>
 
               <div>
-                <h2 className="text-lg font-black text-[#1e3a8a]">
+                <h2 className="text-base md:text-lg font-black text-[#1e3a8a]">
                   Facturas entregadas
                 </h2>
 
@@ -380,40 +380,39 @@ function FacturaCard({
   const fechaEmision =
     item.invoice?.fecha_emision
       ? new Date(
-          item.invoice.fecha_emision
-        ).toLocaleDateString("es-MX", {
-          day: "2-digit",
-          month: "long",
-          year: "numeric",
-        })
+        item.invoice.fecha_emision
+      ).toLocaleDateString("es-MX", {
+        day: "2-digit",
+        month: "long",
+        year: "numeric",
+      })
       : null;
 
   return (
     <div
-      className={`rounded-3xl border bg-white p-5 shadow-sm md:p-6 ${
-        entregada
-          ? "border-emerald-200"
-          : "border-slate-200"
-      }`}
+      className={`min-w-0 rounded-2xl md:rounded-3xl border bg-white p-3 md:p-6 shadow-sm ${entregada
+        ? "border-emerald-200"
+        : "border-slate-200"
+        }`}
     >
-      <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
+      <div className="flex flex-col gap-3 md:gap-5 md:flex-row md:items-start md:justify-between">
 
         {/* INFORMACIÓN */}
 
         <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2">
+          <div className="flex min-w-0 items-center gap-2">
             <Store
               size={17}
-              className="text-[#2563eb]"
+              className="shrink-0 text-[#2563eb]"
             />
 
-            <p className="text-sm font-semibold text-slate-500">
+            <p className="min-w-0 break-words text-xs md:text-sm font-semibold text-slate-500">
               {item.establecimiento_nombre ||
                 "Establecimiento"}
             </p>
           </div>
 
-          <h3 className="mt-2 text-xl font-black text-[#1e3a8a]">
+          <h3 className="mt-1 md:mt-2 break-words text-lg md:text-xl font-black text-[#1e3a8a]">
             {item.folio ||
               `Pedido ${item.pedido_id}`}
           </h3>
@@ -425,7 +424,7 @@ function FacturaCard({
             </div>
           )}
 
-          <div className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
+          <div className="mt-3 md:mt-4 grid grid-cols-2 gap-2 md:gap-3 text-sm">
             <InfoItem
               label="Importe esperado"
               value={
@@ -441,7 +440,7 @@ function FacturaCard({
                 entregada
                   ? "Entregada y validada"
                   : item.invoice?.estado ||
-                    "pendiente"
+                  "pendiente"
               }
             />
 
@@ -453,17 +452,19 @@ function FacturaCard({
               }
             />
 
-            <InfoItem
-              label="Razón social"
-              value={
-                item.receptor?.razon_social ||
-                "No disponible"
-              }
-            />
+            <div className="col-span-2 md:col-span-1">
+              <InfoItem
+                label="Razón social"
+                value={
+                  item.receptor?.razon_social ||
+                  "No disponible"
+                }
+              />
+            </div>
 
             {entregada &&
               item.invoice?.uuid_fiscal && (
-                <div className="sm:col-span-2">
+                <div className="col-span-2">
                   <InfoItem
                     label="UUID fiscal"
                     value={item.invoice.uuid_fiscal}
@@ -552,12 +553,12 @@ function InfoItem({
   value: string;
 }) {
   return (
-    <div className="rounded-xl border border-slate-100 bg-slate-50 px-3 py-2.5">
-      <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+    <div className="min-w-0 rounded-xl border border-slate-100 bg-slate-50 px-3 py-2.5">
+      <p className="text-[10px] md:text-xs font-semibold uppercase tracking-wide text-slate-400">
         {label}
       </p>
 
-      <p className="mt-1 font-semibold text-slate-800">
+      <p className="mt-1 break-words text-xs md:text-base font-semibold text-slate-800">
         {value}
       </p>
     </div>
@@ -574,18 +575,18 @@ function ResumenCard({
   icon: React.ReactNode;
 }) {
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-      <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-blue-100 bg-blue-50 text-[#2563eb]">
+    <div className="min-w-0 rounded-xl md:rounded-2xl border border-slate-200 bg-white p-3 md:p-5 shadow-sm">
+      <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-3">
+        <div className="flex h-8 w-8 md:h-10 md:w-10 shrink-0 items-center justify-center rounded-lg md:rounded-xl border border-blue-100 bg-blue-50 text-[#2563eb]">
           {icon}
         </div>
 
-        <div>
-          <p className="text-sm text-slate-500">
+        <div className="min-w-0">
+          <p className="text-[11px] md:text-sm leading-tight text-slate-500">
             {label}
           </p>
 
-          <p className="text-2xl font-black text-[#1e3a8a]">
+          <p className="mt-1 text-2xl md:text-3xl font-black text-[#1e3a8a] tabular-nums">
             {value}
           </p>
         </div>

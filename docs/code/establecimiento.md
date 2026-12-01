@@ -3,7 +3,7 @@
 > Documento Oficial  
 > Versión: 1.3  
 > Estado: En construcción  
-> Última actualización: 29/11/2026
+> Última actualización: 01/12/2026
 
 # Objetivo
 
@@ -151,3 +151,14 @@ El panel del establecimiento dispone de la sección `Facturas de Dropit` para co
 El acceso se sirve con autenticación mediante las APIs `GET /api/orders/billing/dropit-invoices` y `GET /api/orders/billing/dropit-settlements/{retiroId}`. Los archivos permanecen en el bucket privado `billing-documents`. El flujo se probó en QA/local; Producción en Vercel está pendiente de verificación.
 
 El usuario propietario comparte un solo perfil fiscal entre todos sus establecimientos. La pantalla no debe permitir asignar un perfil distinto por ubicación. La garantía global de esta regla debe verificarse en APIs/base de datos.
+
+## Mobile V2 — 01/12/2026
+
+- `app/establecimiento/page.js`: registro/edición responsive, mapa y formulario compactos, horarios y capacidades conservados. Revisar tamaño de mapa en edición.
+- `estado/page.js`: métricas compactas, selector de ubicación, aprobaciones y pedidos; se conservan consultas y alertas. `aprobar/[id]/page.tsx`: resumen, valoración y acciones adaptadas; revisar destino de Volver (actualmente `/establecimiento`).
+- `recibir-pedido/page.tsx` y `entregar/page.tsx`: lector QR, entrada manual, resumen, confirmaciones y evaluación compactos; no se modifica lógica de escaneo ni endpoints. Lector permanece montado; borde visible sólo al activarlo. Cámara pendiente de QA HTTPS (HTTP LAN no es contexto seguro).
+- `balance/page.tsx`: métricas, selección de movimientos, resumen no sticky en móvil y modal de éxito adaptados. `datos-bancarios/page.tsx`: formulario, consentimiento y resumen enmascarado compactos. No se cambian elegibilidad, montos ni reglas financieras.
+- `facturacion/page.tsx`, `facturacion/[id]/page.tsx`, `facturas-dropit/page.tsx`: listado, detalle, carga XML/PDF, estados y botones de descarga responsive; Facturas Dropit conserva descarga PDF y liquidación. Descarga XML desde esa pantalla queda pendiente de revisión, no se añade.
+- `onboarding-fiscal/page.tsx`: selector y formularios compactos mediante FiscalProfileCard/Form compartidos; sin alterar asociación fiscal ni regla de perfil común.
+- Navbar móvil añade Registrar establecimiento, Datos bancarios, Datos fiscales, Facturación y Facturas Dropit; barra inferior operativa sin cambios. Registro de cuenta `register/page.jsx` homologado.
+- Validación visual y compilación correctas; pruebas operativas, fiscales y regresión compartida pendientes. No se modifican APIs ni BD.

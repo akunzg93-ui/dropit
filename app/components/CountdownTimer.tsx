@@ -81,56 +81,68 @@ export default function CountdownTimer({
   const mostrarDias = tiempo.dias > 0;
 
   return (
-    <div className="mt-5 rounded-3xl border border-blue-200 bg-blue-100/70 p-5">
-      <div className="flex items-start gap-4">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white text-[#2563eb] shadow-sm">
-          {vencido ? <AlertTriangle size={21} /> : <Clock size={21} />}
-        </div>
+    <div className="mt-3 md:mt-5 min-w-0 rounded-xl md:rounded-3xl border border-blue-200 bg-blue-100/70 p-3 md:p-5">
 
-        <div className="min-w-0 flex-1">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#2563eb]">
-            {title}
-          </p>
+      {/* Encabezado */}
 
-          <div
-  className={`mt-3 grid gap-3 ${
-    mostrarDias ? "grid-cols-3" : "grid-cols-2"
-  }`}
->
-  {mostrarDias && (
-    <TimeBox value={tiempo.dias} label="días" />
-  )}
-
-  <TimeBox value={tiempo.horas} label="horas" />
-
-  <TimeBox value={tiempo.minutos} label="min" />
-</div>
-
-          <p className="mt-4 text-sm leading-6 text-slate-600">
-            {vencido ? expiredMessage : description}
-          </p>
-
-          {vencido && (
-            <p className="mt-3 text-xs font-semibold text-[#1e3a8a]">
-              El sistema actualizará el estado del pedido automáticamente.
-            </p>
+      <div className="flex items-center gap-2.5 md:gap-3">
+        <div className="flex h-9 w-9 md:h-11 md:w-11 shrink-0 items-center justify-center rounded-xl md:rounded-2xl bg-white text-[#2563eb] shadow-sm">
+          {vencido ? (
+            <AlertTriangle size={20} />
+          ) : (
+            <Clock size={20} />
           )}
         </div>
+
+        <p className="min-w-0 break-words text-xs md:text-sm font-bold uppercase tracking-wide text-[#2563eb]">
+          {title}
+        </p>
       </div>
+
+      {/* Tiempo restante */}
+
+      <div
+        className={`mt-3 md:mt-4 grid min-w-0 gap-2 md:gap-3 ${mostrarDias ? "grid-cols-3" : "grid-cols-2"
+          }`}
+      >
+        {mostrarDias && (
+          <TimeBox value={tiempo.dias} label="días" />
+        )}
+
+        <TimeBox value={tiempo.horas} label="horas" />
+
+        <TimeBox value={tiempo.minutos} label="min" />
+      </div>
+
+      {/* Descripción */}
+
+      <p className="mt-3 md:mt-4 break-words text-xs md:text-sm leading-relaxed text-slate-600">
+        {vencido ? expiredMessage : description}
+      </p>
+
+      {vencido && (
+        <div className="mt-3 rounded-lg md:rounded-xl border border-amber-200 bg-amber-50 p-2.5 md:p-3">
+          <p className="text-xs font-semibold leading-relaxed text-amber-800">
+            El sistema actualizará el estado del pedido automáticamente.
+          </p>
+        </div>
+      )}
     </div>
   );
 }
 
 function TimeBox({ value, label }: { value: number; label: string }) {
   return (
-    <div className="rounded-2xl border border-blue-100 bg-white px-3 py-3 text-center shadow-sm">
-      <p className="text-xl font-bold tabular-nums text-[#1e3a8a]">
+    <div className="min-w-0 rounded-xl md:rounded-2xl border border-blue-100 bg-white px-2 py-2.5 md:px-3 md:py-3 text-center shadow-sm">
+
+      <p className="text-2xl md:text-3xl font-black tabular-nums leading-none text-[#1e3a8a]">
         {String(value).padStart(2, "0")}
       </p>
 
-      <p className="mt-1 text-[10px] font-semibold uppercase tracking-wide text-slate-400">
+      <p className="mt-1.5 text-[10px] md:text-xs font-semibold uppercase tracking-wide text-slate-400">
         {label}
       </p>
+
     </div>
   );
 }

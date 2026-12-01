@@ -23,14 +23,14 @@ export default function FiscalProfileForm({
   onVolver,
 }) {
   return (
-    <div className="space-y-4">
+    <div className="min-w-0 space-y-3 md:space-y-4">
       <div>
-        <p className="text-sm font-semibold text-slate-700">
+        <p className="text-xs md:text-sm font-semibold text-slate-700">
           Nombre del perfil
         </p>
 
         <Input
-          className="mt-2 h-11 rounded-xl"
+          className="mt-1.5 md:mt-2 h-11 w-full min-w-0 rounded-xl text-base md:text-sm"
           placeholder="Ej. Empresa principal"
           value={nuevoPerfilFiscal.nombre_perfil}
           onChange={(event) =>
@@ -43,12 +43,12 @@ export default function FiscalProfileForm({
       </div>
 
       <div>
-        <p className="text-sm font-semibold text-slate-700">
+        <p className="text-xs md:text-sm font-semibold text-slate-700">
           RFC
         </p>
 
         <Input
-          className="mt-2 h-11 rounded-xl uppercase"
+          className="mt-1.5 md:mt-2 h-11 w-full min-w-0 rounded-xl uppercase text-base md:text-sm"
           placeholder="RFC"
           maxLength={13}
           value={nuevoPerfilFiscal.rfc}
@@ -64,12 +64,12 @@ export default function FiscalProfileForm({
       </div>
 
       <div>
-        <p className="text-sm font-semibold text-slate-700">
+        <p className="text-xs md:text-sm font-semibold text-slate-700">
           Nombre o razón social
         </p>
 
         <Input
-          className="mt-2 h-11 rounded-xl"
+          className="mt-1.5 md:mt-2 h-11 w-full min-w-0 rounded-xl text-base md:text-sm"
           placeholder="Razón social"
           value={nuevoPerfilFiscal.razon_social}
           onChange={(event) =>
@@ -81,14 +81,14 @@ export default function FiscalProfileForm({
         />
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="min-w-0 grid grid-cols-1 gap-3 md:gap-4 sm:grid-cols-2">
         <div>
-          <p className="text-sm font-semibold text-slate-700">
+          <p className="text-xs md:text-sm font-semibold text-slate-700">
             Código postal fiscal
           </p>
 
           <Input
-            className="mt-2 h-11 rounded-xl"
+            className="mt-1.5 md:mt-2 h-11 w-full min-w-0 rounded-xl text-base md:text-sm"
             placeholder="00000"
             maxLength={5}
             inputMode="numeric"
@@ -103,13 +103,13 @@ export default function FiscalProfileForm({
         </div>
 
         <div>
-          <p className="text-sm font-semibold text-slate-700">
+          <p className="text-xs md:text-sm font-semibold text-slate-700">
             Correo
           </p>
 
           <Input
             type="email"
-            className="mt-2 h-11 rounded-xl"
+            className="mt-1.5 md:mt-2 h-11 w-full min-w-0 rounded-xl text-base md:text-sm"
             placeholder="correo@empresa.com"
             value={nuevoPerfilFiscal.email}
             onChange={(event) =>
@@ -123,7 +123,7 @@ export default function FiscalProfileForm({
       </div>
 
       <div>
-        <p className="text-sm font-semibold text-slate-700">
+        <p className="text-xs md:text-sm font-semibold text-slate-700">
           Régimen fiscal
         </p>
 
@@ -136,15 +136,16 @@ export default function FiscalProfileForm({
             })
           }
         >
-          <SelectTrigger className="mt-2 h-11 rounded-xl">
+          <SelectTrigger className="mt-1.5 md:mt-2 h-11 w-full min-w-0 rounded-xl text-base md:text-sm">
             <SelectValue placeholder="Selecciona un régimen fiscal" />
           </SelectTrigger>
 
-          <SelectContent className="z-[130]">
+          <SelectContent className="z-[130] max-w-[calc(100vw-2rem)]">
             {REGIMENES_FISCALES.map((regimen) => (
               <SelectItem
                 key={regimen.value}
                 value={regimen.value}
+                className="min-h-[44px] md:min-h-0 whitespace-normal text-sm"
               >
                 {regimen.label}
               </SelectItem>
@@ -154,7 +155,7 @@ export default function FiscalProfileForm({
       </div>
 
       <div>
-        <p className="text-sm font-semibold text-slate-700">
+        <p className="text-xs md:text-sm font-semibold text-slate-700">
           Uso del CFDI
         </p>
 
@@ -167,15 +168,16 @@ export default function FiscalProfileForm({
             })
           }
         >
-          <SelectTrigger className="mt-2 h-11 rounded-xl">
+          <SelectTrigger className="mt-1.5 md:mt-2 h-11 w-full min-w-0 rounded-xl text-base md:text-sm">
             <SelectValue placeholder="Selecciona el uso del CFDI" />
           </SelectTrigger>
 
-          <SelectContent className="z-[130]">
+          <SelectContent className="z-[130] max-w-[calc(100vw-2rem)]">
             {USOS_CFDI.map((uso) => (
               <SelectItem
                 key={uso.value}
                 value={uso.value}
+                className="min-h-[44px] md:min-h-0 whitespace-normal text-sm"
               >
                 {uso.label}
               </SelectItem>
@@ -184,10 +186,10 @@ export default function FiscalProfileForm({
         </Select>
       </div>
 
-      <div className="flex flex-col-reverse gap-3 pt-2 sm:flex-row">
+      <div className="flex flex-col-reverse gap-2 md:gap-3 border-t border-slate-100 pt-4 md:pt-5 sm:flex-row">
         <Button
           variant="outline"
-          className="h-12 flex-1 rounded-xl"
+          className="h-12 w-full sm:flex-1 rounded-xl text-sm font-semibold"
           onClick={onVolver}
         >
           Volver
@@ -195,7 +197,7 @@ export default function FiscalProfileForm({
 
         <Button
           disabled={guardandoPerfilFiscal}
-          className="h-12 flex-1 rounded-xl bg-gradient-to-r from-[#2563eb] to-[#1e40af] font-semibold text-white"
+          className="h-12 w-full sm:flex-1 rounded-xl bg-gradient-to-r from-[#2563eb] to-[#1e40af] text-sm font-semibold text-white"
           onClick={crearPerfilFiscal}
         >
           {guardandoPerfilFiscal

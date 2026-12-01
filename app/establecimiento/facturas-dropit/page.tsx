@@ -97,7 +97,7 @@ export default function FacturasDropitPage() {
       if (!response.ok) {
         throw new Error(
           data?.error ||
-            "No se pudieron cargar las facturas y liquidaciones"
+          "No se pudieron cargar las facturas y liquidaciones"
         );
       }
 
@@ -211,7 +211,7 @@ export default function FacturasDropitPage() {
 
         throw new Error(
           data?.error ||
-            "No se pudo descargar el estado de liquidación"
+          "No se pudo descargar el estado de liquidación"
         );
       }
 
@@ -259,40 +259,40 @@ export default function FacturasDropitPage() {
   }
 
   return (
-    <main className="min-h-screen bg-slate-50 px-5 py-8 pb-32 lg:py-12">
-      <div className="mx-auto w-full max-w-5xl space-y-7">
-        <section className="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm md:p-9">
-          <div className="flex items-start gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-blue-100 bg-blue-50 text-[#2563eb]">
-              <ReceiptText size={24} />
+    <main className="min-h-screen bg-slate-50 px-3 pt-4 pb-24 md:px-5 md:pt-12 md:pb-32">
+      <div className="mx-auto w-full max-w-5xl space-y-4 md:space-y-7">
+        <section className="min-w-0 rounded-2xl md:rounded-3xl border border-slate-200 bg-white p-4 md:p-9 shadow-sm">
+          <div className="flex items-center gap-3 md:gap-4">
+            <div className="flex h-11 w-11 md:h-12 md:w-12 shrink-0 items-center justify-center rounded-xl md:rounded-2xl border border-blue-100 bg-blue-50 text-[#2563eb]">
+              <ReceiptText size={22} />
             </div>
 
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-blue-500">
+            <div className="min-w-0">
+              <p className="text-[10px] md:text-xs font-bold uppercase tracking-[0.22em] text-blue-500">
                 Finanzas
               </p>
 
-              <h1 className="mt-2 text-3xl font-black tracking-tight text-[#1e3a8a] md:text-4xl">
+              <h1 className="mt-1 text-xl md:text-4xl font-black leading-tight tracking-tight text-[#1e3a8a]">
                 Facturas de Dropit
               </h1>
-
-              <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600">
-                Consulta los CFDI de comisiones y descarga el desglose
-                financiero de tus retiros pagados.
-              </p>
             </div>
           </div>
+
+          <p className="mt-3 md:mt-4 max-w-2xl text-sm leading-relaxed text-slate-600">
+            Consulta los CFDI de comisiones y descarga el desglose
+            financiero de tus retiros pagados.
+          </p>
         </section>
 
         {error && (
-          <div className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-700">
+          <div className="min-w-0 break-words rounded-xl md:rounded-2xl border border-red-200 bg-red-50 p-3 md:p-4 text-xs md:text-sm font-medium text-red-700">
             {error}
           </div>
         )}
 
-        <section className="space-y-4">
+        <section className="min-w-0 space-y-3 md:space-y-4">
           <div>
-            <h2 className="text-xl font-black text-[#1e3a8a]">
+            <h2 className="text-lg md:text-xl font-black text-[#1e3a8a]">
               CFDI de comisiones
             </h2>
             <p className="mt-1 text-sm text-slate-500">
@@ -301,13 +301,13 @@ export default function FacturasDropitPage() {
           </div>
 
           {facturas.length === 0 ? (
-            <div className="rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-sm">
+            <div className="rounded-2xl md:rounded-3xl border border-slate-200 bg-white px-4 py-6 md:p-8 text-center shadow-sm">
               <FileText
                 size={36}
                 className="mx-auto text-slate-400"
               />
 
-              <h3 className="mt-4 text-lg font-bold text-[#1e3a8a]">
+              <h3 className="mt-3 md:mt-4 text-base md:text-lg font-bold text-[#1e3a8a]">
                 Aún no tienes CFDI de Dropit
               </h3>
 
@@ -328,17 +328,16 @@ export default function FacturasDropitPage() {
               return (
                 <article
                   key={factura.id}
-                  className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm md:p-6"
+                  className="min-w-0 rounded-2xl md:rounded-3xl border border-slate-200 bg-white p-4 md:p-6 shadow-sm"
                 >
-                  <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
+                  <div className="flex flex-col gap-3 md:gap-5 md:flex-row md:items-start md:justify-between">
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <span
-                          className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold ${
-                            emitida
-                              ? "bg-emerald-100 text-emerald-700"
-                              : "bg-amber-100 text-amber-800"
-                          }`}
+                          className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold ${emitida
+                            ? "bg-emerald-100 text-emerald-700"
+                            : "bg-amber-100 text-amber-800"
+                            }`}
                         >
                           {emitida ? (
                             <CheckCircle2 size={14} />
@@ -348,15 +347,15 @@ export default function FacturasDropitPage() {
                           {estado}
                         </span>
 
-                        <span className="text-sm text-slate-500">
+                        <span className="text-xs md:text-sm text-slate-500">
                           {formatoFecha(
                             factura.fecha_emision ||
-                              factura.retiro?.created_at
+                            factura.retiro?.created_at
                           )}
                         </span>
                       </div>
 
-                      <h3 className="mt-3 break-all text-lg font-black text-[#1e3a8a]">
+                      <h3 className="mt-2 md:mt-3 break-words text-base md:text-lg font-black leading-tight text-[#1e3a8a]">
                         Factura de retiro ·{" "}
                         {factura.folio || factura.id}
                       </h3>
@@ -367,7 +366,7 @@ export default function FacturasDropitPage() {
                         </p>
                       )}
 
-                      <div className="mt-4 grid gap-3 sm:grid-cols-3">
+                      <div className="mt-3 md:mt-4 grid grid-cols-2 gap-2 md:gap-3 md:grid-cols-3">
                         <Importe
                           label="Subtotal"
                           value={formatoMoneda(factura.subtotal)}
@@ -376,10 +375,12 @@ export default function FacturasDropitPage() {
                           label="IVA"
                           value={formatoMoneda(factura.impuestos)}
                         />
-                        <Importe
-                          label="Total factura"
-                          value={formatoMoneda(factura.total)}
-                        />
+                        <div className="col-span-2 md:col-span-1 min-w-0">
+                          <Importe
+                            label="Total factura"
+                            value={formatoMoneda(factura.total)}
+                          />
+                        </div>
                       </div>
 
                       {factura.retiro && (
@@ -390,10 +391,10 @@ export default function FacturasDropitPage() {
                       )}
                     </div>
 
-                    <div className="w-full md:w-56">
+                    <div className="w-full md:w-56 md:shrink-0 border-t border-slate-100 pt-3 md:border-0 md:pt-0">
                       {emitida && factura.pdf_disponible ? (
                         <Button
-                          className="h-11 w-full rounded-xl bg-gradient-to-r from-[#2563eb] to-[#1e40af] font-semibold text-white"
+                          className="h-12 md:h-11 w-full rounded-xl bg-gradient-to-r from-[#2563eb] to-[#1e40af] text-sm font-semibold text-white"
                           onClick={() => descargarPdf(factura)}
                           disabled={descargandoId === factura.id}
                         >
@@ -425,9 +426,9 @@ export default function FacturasDropitPage() {
           )}
         </section>
 
-        <section className="space-y-4">
+        <section className="min-w-0 space-y-3 md:space-y-4">
           <div>
-            <h2 className="text-xl font-black text-[#1e3a8a]">
+            <h2 className="text-lg md:text-xl font-black text-[#1e3a8a]">
               Estados de liquidación
             </h2>
             <p className="mt-1 text-sm leading-6 text-slate-500">
@@ -437,13 +438,13 @@ export default function FacturasDropitPage() {
           </div>
 
           {liquidaciones.length === 0 ? (
-            <div className="rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-sm">
+            <div className="rounded-2xl md:rounded-3xl border border-slate-200 bg-white px-4 py-6 md:p-8 text-center shadow-sm">
               <FileText
                 size={36}
                 className="mx-auto text-slate-400"
               />
 
-              <h3 className="mt-4 text-lg font-bold text-[#1e3a8a]">
+              <h3 className="mt-3 md:mt-4 text-base md:text-lg font-bold text-[#1e3a8a]">
                 Aún no tienes retiros pagados
               </h3>
 
@@ -455,7 +456,7 @@ export default function FacturasDropitPage() {
             liquidaciones.map((liquidacion) => (
               <article
                 key={liquidacion.retiro_id}
-                className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm md:p-6"
+                className="min-w-0 rounded-2xl md:rounded-3xl border border-slate-200 bg-white p-4 md:p-6 shadow-sm"
               >
                 <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
                   <div>
@@ -465,12 +466,12 @@ export default function FacturasDropitPage() {
                         Pagado
                       </span>
 
-                      <span className="text-sm text-slate-500">
+                      <span className="text-xs md:text-sm text-slate-500">
                         Solicitud del {formatoFecha(liquidacion.created_at)}
                       </span>
                     </div>
 
-                    <h3 className="mt-3 break-all text-lg font-black text-[#1e3a8a]">
+                    <h3 className="mt-2 md:mt-3 break-words text-base md:text-lg font-black leading-tight text-[#1e3a8a]">
                       Estado de liquidación · #
                       {liquidacion.retiro_id.slice(0, 8).toUpperCase()}
                     </h3>
@@ -481,17 +482,20 @@ export default function FacturasDropitPage() {
                       </p>
                     )}
 
-                    <p className="mt-3 text-sm text-slate-600">
-                      Total transferido:{" "}
-                      <span className="font-bold text-slate-900">
+                    <div className="mt-3 rounded-xl border border-emerald-100 bg-emerald-50 px-3 py-3 md:inline-block md:px-4">
+                      <p className="text-[10px] md:text-xs font-bold uppercase tracking-wide text-emerald-700">
+                        Total transferido
+                      </p>
+
+                      <p className="mt-1 break-words text-xl md:text-2xl font-black tabular-nums text-emerald-800">
                         {formatoMoneda(liquidacion.monto)}
-                      </span>
-                    </p>
+                      </p>
+                    </div>
                   </div>
 
-                  <div className="w-full md:w-56">
+                  <div className="w-full md:w-56 md:shrink-0 border-t border-slate-100 pt-3 md:border-0 md:pt-0">
                     <Button
-                      className="h-11 w-full rounded-xl bg-emerald-600 font-semibold text-white hover:bg-emerald-700"
+                      className="h-12 md:h-11 w-full rounded-xl bg-emerald-600 text-sm font-semibold text-white hover:bg-emerald-700"
                       onClick={() => descargarLiquidacion(liquidacion)}
                       disabled={
                         descargandoLiquidacionId ===
@@ -499,7 +503,7 @@ export default function FacturasDropitPage() {
                       }
                     >
                       {descargandoLiquidacionId ===
-                      liquidacion.retiro_id ? (
+                        liquidacion.retiro_id ? (
                         <Loader2
                           size={17}
                           className="mr-2 animate-spin"
@@ -531,11 +535,14 @@ function Importe({
   value: string;
 }) {
   return (
-    <div className="rounded-xl border border-slate-100 bg-slate-50 px-3 py-2.5">
-      <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+    <div className="min-w-0 rounded-xl border border-slate-100 bg-slate-50 px-3 py-2.5">
+      <p className="text-[10px] md:text-xs font-semibold uppercase tracking-wide text-slate-400">
         {label}
       </p>
-      <p className="mt-1 font-semibold text-slate-800">{value}</p>
+
+      <p className="mt-1 break-words text-base font-bold tabular-nums text-slate-800">
+        {value}
+      </p>
     </div>
   );
 }

@@ -74,7 +74,7 @@ export default function DatosBancariosPage() {
       if (!response.ok) {
         throw new Error(
           data?.error ||
-            "No se pudieron cargar tus datos bancarios"
+          "No se pudieron cargar tus datos bancarios"
         );
       }
 
@@ -203,7 +203,7 @@ export default function DatosBancariosPage() {
       if (!response.ok) {
         throw new Error(
           data?.error ||
-            "No fue posible guardar tus datos bancarios"
+          "No fue posible guardar tus datos bancarios"
         );
       }
 
@@ -263,15 +263,15 @@ export default function DatosBancariosPage() {
   }
 
   return (
-    <main className="min-h-screen bg-slate-50 px-5 py-8 pb-32 lg:py-12">
-      <div className="mx-auto w-full max-w-3xl space-y-6">
+    <main className="min-h-screen bg-slate-50 px-3 pt-4 pb-24 md:px-5 md:pt-12 md:pb-32">
+      <div className="mx-auto w-full max-w-3xl space-y-4 md:space-y-6">
 
         <button
           type="button"
           onClick={() =>
             router.push("/establecimiento/balance")
           }
-          className="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 hover:text-[#2563eb]"
+          className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-slate-500 transition hover:text-[#2563eb]"
         >
           <ArrowLeft size={16} />
           Volver a Balance
@@ -279,27 +279,27 @@ export default function DatosBancariosPage() {
 
         {/* HEADER */}
 
-        <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:p-8">
-          <div className="flex items-start gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-blue-100 bg-blue-50 text-[#2563eb]">
-              <Landmark size={24} />
+        <section className="min-w-0 rounded-2xl md:rounded-3xl border border-slate-200 bg-white p-4 md:p-8 shadow-sm">
+          <div className="flex items-center gap-3 md:gap-4">
+            <div className="flex h-11 w-11 md:h-12 md:w-12 shrink-0 items-center justify-center rounded-xl md:rounded-2xl border border-blue-100 bg-blue-50 text-[#2563eb]">
+              <Landmark size={22} />
             </div>
 
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-blue-500">
+            <div className="min-w-0">
+              <p className="text-[10px] md:text-xs font-bold uppercase tracking-[0.22em] text-blue-500">
                 Liquidaciones
               </p>
 
-              <h1 className="mt-2 text-3xl font-black tracking-tight text-[#1e3a8a]">
+              <h1 className="mt-1 text-xl md:text-3xl font-black leading-tight tracking-tight text-[#1e3a8a]">
                 Cuenta para recibir tus pagos
               </h1>
-
-              <p className="mt-3 text-sm leading-6 text-slate-600">
-                Esta cuenta se utilizará para recibir las
-                liquidaciones generadas por todos tus establecimientos.
-              </p>
             </div>
           </div>
+
+          <p className="mt-3 md:mt-4 text-sm leading-relaxed text-slate-600">
+            Esta cuenta se utilizará para recibir las
+            liquidaciones generadas por todos tus establecimientos.
+          </p>
         </section>
 
         {error && (
@@ -321,7 +321,7 @@ export default function DatosBancariosPage() {
         {/* CUENTA REGISTRADA */}
 
         {datos && !editando && (
-          <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:p-8">
+          <section className="min-w-0 rounded-2xl md:rounded-3xl border border-slate-200 bg-white p-4 md:p-8 shadow-sm">
             <div className="flex items-start gap-3">
               <CheckCircle2
                 size={22}
@@ -329,7 +329,7 @@ export default function DatosBancariosPage() {
               />
 
               <div>
-                <h2 className="text-xl font-bold text-[#1e3a8a]">
+                <h2 className="text-lg md:text-xl font-bold text-[#1e3a8a]">
                   Cuenta bancaria registrada
                 </h2>
 
@@ -339,7 +339,7 @@ export default function DatosBancariosPage() {
               </div>
             </div>
 
-            <div className="mt-6 grid gap-3 sm:grid-cols-2">
+            <div className="mt-4 md:mt-6 grid gap-2 md:gap-3 sm:grid-cols-2">
               <InfoItem
                 label="Titular"
                 value={datos.titular_cuenta}
@@ -358,14 +358,14 @@ export default function DatosBancariosPage() {
               </div>
             </div>
 
-            <div className="mt-6 rounded-2xl border border-blue-100 bg-blue-50 p-4">
+            <div className="mt-4 md:mt-6 rounded-xl md:rounded-2xl border border-blue-100 bg-blue-50 p-3 md:p-4">
               <div className="flex items-start gap-3">
                 <ShieldCheck
                   size={19}
                   className="mt-0.5 shrink-0 text-[#2563eb]"
                 />
 
-                <p className="text-sm leading-6 text-slate-600">
+                <p className="text-xs md:text-sm leading-relaxed text-slate-600">
                   Si cambias esta cuenta, la modificación aplicará
                   únicamente a futuros retiros. Las solicitudes ya
                   creadas conservarán la cuenta registrada al momento
@@ -377,7 +377,7 @@ export default function DatosBancariosPage() {
             <Button
               type="button"
               onClick={comenzarEdicion}
-              className="mt-6 h-11 w-full rounded-xl bg-gradient-to-r from-[#2563eb] to-[#1e40af] font-semibold text-white"
+              className="mt-4 md:mt-6 h-12 w-full rounded-xl bg-gradient-to-r from-[#2563eb] to-[#1e40af] text-sm font-semibold text-white"
             >
               <Pencil size={17} className="mr-2" />
               Editar cuenta bancaria
@@ -390,7 +390,7 @@ export default function DatosBancariosPage() {
         {editando && (
           <form
             onSubmit={guardarDatos}
-            className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:p-8"
+            className="min-w-0 rounded-2xl md:rounded-3xl border border-slate-200 bg-white p-4 md:p-8 shadow-sm"
           >
             <div>
               <h2 className="text-xl font-bold text-[#1e3a8a]">
@@ -406,9 +406,9 @@ export default function DatosBancariosPage() {
               </p>
             </div>
 
-            <div className="mt-7 space-y-5">
+            <div className="mt-4 md:mt-7 space-y-4 md:space-y-5">
               <div>
-                <label className="mb-2 block text-sm font-semibold text-slate-700">
+                <label className="mb-1.5 md:mb-2 block text-xs md:text-sm font-semibold text-slate-700">
                   Titular de la cuenta
                 </label>
 
@@ -424,7 +424,7 @@ export default function DatosBancariosPage() {
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-semibold text-slate-700">
+                <label className="mb-1.5 md:mb-2 block text-xs md:text-sm font-semibold text-slate-700">
                   CLABE interbancaria
                 </label>
 
@@ -438,19 +438,21 @@ export default function DatosBancariosPage() {
                   placeholder="18 dígitos"
                   maxLength={18}
                   autoComplete="off"
-                  className="h-12 w-full rounded-xl border border-slate-300 px-4 font-mono tracking-wider outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                  className="h-11 md:h-12 w-full min-w-0 rounded-xl border border-slate-300 px-3 md:px-4 text-base font-mono tracking-wider outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                 />
 
-                <div className="mt-2 flex justify-between text-xs text-slate-500">
+                <div className="mt-2 flex items-start justify-between gap-2 text-[11px] md:text-xs text-slate-500">
                   <span>
                     Utilizaremos esta CLABE para tus retiros.
                   </span>
-                  <span>{clabe.length}/18</span>
+                  <span className="shrink-0 tabular-nums">
+                    {clabe.length}/18
+                  </span>
                 </div>
               </div>
 
               <div>
-                <label className="mb-2 block text-sm font-semibold text-slate-700">
+                <label className="mb-1.5 md:mb-2 block text-xs md:text-sm font-semibold text-slate-700">
                   Banco
                 </label>
 
@@ -461,11 +463,11 @@ export default function DatosBancariosPage() {
                     setBanco(event.target.value)
                   }
                   placeholder="Ej. BBVA, Santander, Banorte"
-                  className="h-12 w-full rounded-xl border border-slate-300 px-4 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                  className="h-11 md:h-12 w-full min-w-0 rounded-xl border border-slate-300 px-3 md:px-4 text-base outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
                 />
               </div>
 
-              <div className="rounded-2xl border border-blue-100 bg-blue-50 p-5">
+              <div className="rounded-xl md:rounded-2xl border border-blue-100 bg-blue-50 p-3 md:p-5">
                 <label className="flex cursor-pointer items-start gap-3">
                   <input
                     type="checkbox"
@@ -473,32 +475,31 @@ export default function DatosBancariosPage() {
                     onChange={(event) =>
                       setConsentimiento(event.target.checked)
                     }
-                    className="mt-1 h-4 w-4 shrink-0"
+                    className="mt-0.5 h-5 w-5 shrink-0 accent-blue-600"
                   />
 
-                  <span className="text-sm leading-6 text-slate-700">
-  Autorizo expresamente a Dropit el tratamiento de mis
-  datos financieros y bancarios, incluyendo titular de
-  la cuenta, CLABE e institución bancaria, para gestionar
-  y realizar mis retiros y liquidaciones, conforme al{" "}
-  <a
-    href="/privacidad"
-    target="_blank"
-    rel="noopener noreferrer"
-    className="font-semibold text-[#2563eb] hover:underline"
-  >
-    Aviso de Privacidad
-  </a>
-  .
-</span>
+                  <span className="text-xs md:text-sm leading-relaxed text-slate-700">
+                    Autorizo expresamente a Dropit el tratamiento de mis
+                    datos financieros y bancarios, incluyendo titular de
+                    la cuenta, CLABE e institución bancaria, para gestionar
+                    y realizar mis retiros y liquidaciones, conforme al{" "}
+                    <a
+                      href="/privacidad"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-[#2563eb] hover:underline"
+                    >
+                      Aviso de Privacidad
+                    </a>
+                    .
+                  </span>
                 </label>
               </div>
             </div>
 
             <div
-              className={`mt-6 grid gap-3 ${
-                datos ? "sm:grid-cols-2" : ""
-              }`}
+              className={`mt-4 md:mt-6 grid gap-2 md:gap-3 ${datos ? "sm:grid-cols-2" : ""
+                }`}
             >
               {datos && (
                 <Button
@@ -547,14 +548,14 @@ function InfoItem({
   value: string;
 }) {
   return (
-    <div className="rounded-xl border border-slate-100 bg-slate-50 px-3 py-2.5">
-      <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+    <div className="min-w-0 rounded-xl border border-slate-100 bg-slate-50 px-3 py-3">
+      <p className="text-[10px] md:text-xs font-semibold uppercase tracking-wide text-slate-400">
         {label}
       </p>
 
-      <p className="mt-1 font-semibold text-slate-800">
+      <p className="mt-1 break-words text-sm md:text-base font-semibold text-slate-800">
         {value}
       </p>
     </div>
   );
-}   
+}

@@ -36,64 +36,64 @@ export default function Navbar() {
   const pathname = usePathname();
 
   useEffect(() => {
-  let mounted = true;
+    let mounted = true;
 
-  async function cargarUsuarioYRol() {
-    const {
-      data: { user: currentUser },
-    } = await supabase.auth.getUser();
+    async function cargarUsuarioYRol() {
+      const {
+        data: { user: currentUser },
+      } = await supabase.auth.getUser();
 
-    if (!mounted) return;
+      if (!mounted) return;
 
-    setUser(currentUser || null);
+      setUser(currentUser || null);
 
-    if (!currentUser) {
-      setRole(null);
-      return;
+      if (!currentUser) {
+        setRole(null);
+        return;
+      }
+
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("role")
+        .eq("id", currentUser.id)
+        .maybeSingle();
+
+      if (!mounted) return;
+
+      setRole(profile?.role || null);
     }
 
-    const { data: profile } = await supabase
-      .from("profiles")
-      .select("role")
-      .eq("id", currentUser.id)
-      .maybeSingle();
+    cargarUsuarioYRol();
 
-    if (!mounted) return;
+    const { data: listener } =
+      supabase.auth.onAuthStateChange(() => {
+        setTimeout(() => {
+          cargarUsuarioYRol();
+        }, 0);
+      });
 
-    setRole(profile?.role || null);
-  }
+    return () => {
+      mounted = false;
+      listener.subscription.unsubscribe();
+    };
+  }, [pathname]);
 
-  cargarUsuarioYRol();
-
-  const { data: listener } =
-    supabase.auth.onAuthStateChange(() => {
-      setTimeout(() => {
-        cargarUsuarioYRol();
-      }, 0);
-    });
-
-  return () => {
-    mounted = false;
-    listener.subscription.unsubscribe();
-  };
-}, [pathname]);
-
-useEffect(() => {
-  function handleClickOutside(event) {
-    if (
-      userMenuRef.current &&
-      !userMenuRef.current.contains(event.target)
-    ) {
-      setUserMenu(false);
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (
+        userMenuRef.current &&
+        !userMenuRef.current.contains(event.target)
+      ) {
+        setUserMenu(false);
+      }
     }
-  }
 
-  document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
 
-  return () => {
-    document.removeEventListener("mousedown", handleClickOutside);
-  };
-}, []);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
 
   const handleLogout = async () => {
     await supabase.auth.signOut();
@@ -224,53 +224,52 @@ useEffect(() => {
                 />
 
                 <div className="relative">
-  <button
-    type="button"
-    onClick={() => setFinanceMenu(!financeMenu)}
-    className={`flex items-center gap-2 rounded-xl px-3 py-2 transition ${
-      pathname.startsWith("/establecimiento/balance") ||
-      pathname.startsWith("/establecimiento/datos-bancarios") ||
-      pathname.startsWith("/establecimiento/onboarding-fiscal")
-        ? "bg-blue-50 text-[#2563eb] font-semibold"
-        : "text-slate-700 hover:bg-blue-50 hover:text-[#2563eb]"
-    }`}
-  >
-    <Wallet size={16} />
-    <span>Finanzas</span>
-    <span className="text-xs">▾</span>
-  </button>
+                  <button
+                    type="button"
+                    onClick={() => setFinanceMenu(!financeMenu)}
+                    className={`flex items-center gap-2 rounded-xl px-3 py-2 transition ${pathname.startsWith("/establecimiento/balance") ||
+                      pathname.startsWith("/establecimiento/datos-bancarios") ||
+                      pathname.startsWith("/establecimiento/onboarding-fiscal")
+                      ? "bg-blue-50 text-[#2563eb] font-semibold"
+                      : "text-slate-700 hover:bg-blue-50 hover:text-[#2563eb]"
+                      }`}
+                  >
+                    <Wallet size={16} />
+                    <span>Finanzas</span>
+                    <span className="text-xs">▾</span>
+                  </button>
 
-  {financeMenu && (
-    <div className="absolute left-0 mt-2 w-56 overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-xl">
-      <Link
-        href="/establecimiento/balance"
-        onClick={() => setFinanceMenu(false)}
-        className="flex items-center gap-3 rounded-xl px-3 py-3 text-slate-700 hover:bg-blue-50 hover:text-[#2563eb]"
-      >
-        <Wallet size={16} />
-        Balance y retiros
-      </Link>
+                  {financeMenu && (
+                    <div className="absolute left-0 mt-2 w-56 overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-xl">
+                      <Link
+                        href="/establecimiento/balance"
+                        onClick={() => setFinanceMenu(false)}
+                        className="flex items-center gap-3 rounded-xl px-3 py-3 text-slate-700 hover:bg-blue-50 hover:text-[#2563eb]"
+                      >
+                        <Wallet size={16} />
+                        Balance y retiros
+                      </Link>
 
-      <Link
-        href="/establecimiento/datos-bancarios"
-        onClick={() => setFinanceMenu(false)}
-        className="flex items-center gap-3 rounded-xl px-3 py-3 text-slate-700 hover:bg-blue-50 hover:text-[#2563eb]"
-      >
-        <Landmark size={16} />
-        Datos bancarios
-      </Link>
+                      <Link
+                        href="/establecimiento/datos-bancarios"
+                        onClick={() => setFinanceMenu(false)}
+                        className="flex items-center gap-3 rounded-xl px-3 py-3 text-slate-700 hover:bg-blue-50 hover:text-[#2563eb]"
+                      >
+                        <Landmark size={16} />
+                        Datos bancarios
+                      </Link>
 
-      <Link
-        href="/establecimiento/onboarding-fiscal"
-        onClick={() => setFinanceMenu(false)}
-        className="flex items-center gap-3 rounded-xl px-3 py-3 text-slate-700 hover:bg-blue-50 hover:text-[#2563eb]"
-      >
-        <ReceiptText size={16} />
-        Datos fiscales
-      </Link>
-    </div>
-  )}
-</div>
+                      <Link
+                        href="/establecimiento/onboarding-fiscal"
+                        onClick={() => setFinanceMenu(false)}
+                        className="flex items-center gap-3 rounded-xl px-3 py-3 text-slate-700 hover:bg-blue-50 hover:text-[#2563eb]"
+                      >
+                        <ReceiptText size={16} />
+                        Datos fiscales
+                      </Link>
+                    </div>
+                  )}
+                </div>
               </>
             )}
 
@@ -346,10 +345,10 @@ useEffect(() => {
 
             {/* USER */}
             {user ? (
-  <div
-    className="relative"
-    ref={userMenuRef}
-  >
+              <div
+                className="relative"
+                ref={userMenuRef}
+              >
                 <button
                   onClick={() => setUserMenu(!userMenu)}
                   className="flex items-center gap-2 rounded-xl px-3 py-2 hover:bg-blue-50 hover:text-[#2563eb] transition text-slate-700"
@@ -400,7 +399,65 @@ useEffect(() => {
 
         {/* MOBILE MENU */}
         {open && (
-          <div className="md:hidden border-t border-slate-200 bg-white/95 backdrop-blur-xl px-4 pb-6 pt-4 space-y-3 shadow-xl">
+          <div className="md:hidden max-h-[calc(100dvh-8rem)] overflow-y-auto overscroll-contain border-t border-slate-200 bg-white px-4 pb-4 pt-4 space-y-3 shadow-xl">
+            {user && role === "establishment" && (
+              <div className="space-y-2">
+                <p className="px-2 pb-1 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">
+                  Administración
+                </p>
+
+                <Link
+                  href="/establecimiento"
+                  onClick={() => setOpen(false)}
+                  className="flex min-h-[48px] items-center gap-3 rounded-xl px-3 py-3 bg-slate-50 text-sm font-semibold text-slate-700"
+                >
+                  <PlusCircle size={20} className="shrink-0 text-[#2563eb]" />
+                  Registrar establecimiento
+                </Link>
+
+                <p className="px-2 pt-3 pb-1 text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">
+                  Finanzas y facturación
+                </p>
+
+                <Link
+                  href="/establecimiento/datos-bancarios"
+                  onClick={() => setOpen(false)}
+                  className={`flex min-h-[48px] items-center gap-3 rounded-xl px-3 py-3 text-sm ${active("/establecimiento/datos-bancarios")}`}
+                >
+                  <Landmark size={20} className="shrink-0 text-[#2563eb]" />
+                  Datos bancarios
+                </Link>
+
+                <Link
+                  href="/establecimiento/onboarding-fiscal"
+                  onClick={() => setOpen(false)}
+                  className={`flex min-h-[48px] items-center gap-3 rounded-xl px-3 py-3 text-sm ${active("/establecimiento/onboarding-fiscal")}`}
+                >
+                  <ReceiptText size={20} className="shrink-0 text-[#2563eb]" />
+                  Datos fiscales
+                </Link>
+
+                <Link
+                  href="/establecimiento/facturacion"
+                  onClick={() => setOpen(false)}
+                  className={`flex min-h-[48px] items-center gap-3 rounded-xl px-3 py-3 text-sm ${active("/establecimiento/facturacion")}`}
+                >
+                  <FileText size={20} className="shrink-0 text-[#2563eb]" />
+                  Facturación
+                </Link>
+
+                <Link
+                  href="/establecimiento/facturas-dropit"
+                  onClick={() => setOpen(false)}
+                  className={`flex min-h-[48px] items-center gap-3 rounded-xl px-3 py-3 text-sm ${active("/establecimiento/facturas-dropit")}`}
+                >
+                  <ReceiptText size={20} className="shrink-0 text-[#2563eb]" />
+                  Facturas Dropit
+                </Link>
+
+                <div className="my-2 border-t border-slate-100" />
+              </div>
+            )}
             {!user && (
               <Link
                 href="/comprador/validar-pedido"

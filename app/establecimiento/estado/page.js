@@ -357,7 +357,7 @@ const guardarEstadoOnboarding = async (status) => {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 px-5 py-12 pb-36">
+    <div className="min-h-screen bg-slate-50 px-4 pt-4 pb-24 md:px-5 md:pt-12 md:pb-36">
       {onboardingCargado && mostrarOnboarding && (
   <OnboardingModal
     title={
@@ -508,19 +508,19 @@ const guardarEstadoOnboarding = async (status) => {
     )}
   </OnboardingModal>
 )}
-      <div className="mx-auto max-w-6xl space-y-8">
-        <section className="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm md:p-10">
-          <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
-            <div>
-              <h1 className="text-4xl font-bold leading-tight text-[#1e3a8a] md:text-5xl">
-                Panel del establecimiento 🏪
-              </h1>
+      <div className="mx-auto max-w-6xl space-y-4 md:space-y-8">
+        <section className="rounded-2xl md:rounded-3xl border border-slate-200 bg-white p-5 shadow-sm md:p-10">
+  <div className="flex flex-col gap-3 md:gap-6 md:flex-row md:items-start md:justify-between">
+    <div>
+      <h1 className="text-2xl font-bold leading-tight text-[#1e3a8a] md:text-5xl">
+        Panel del establecimiento 🏪
+      </h1>
 
-              <p className="mt-4 max-w-2xl text-lg text-slate-600">
-                Gestiona pedidos, revisa aprobaciones y mantén tu operación en
-                tiempo real.
-              </p>
-            </div>
+      <p className="mt-2 md:mt-4 max-w-2xl text-sm md:text-lg text-slate-600">
+        Gestiona pedidos, revisa aprobaciones y mantén tu operación en
+        tiempo real.
+      </p>
+    </div>
 
            <div className="flex flex-wrap items-center gap-3">
   {facturasPendientes > 0 && (
@@ -528,7 +528,7 @@ const guardarEstadoOnboarding = async (status) => {
       onClick={() =>
         router.push("/establecimiento/facturacion")
       }
-      className="flex w-fit items-center gap-3 rounded-2xl border border-blue-200 bg-blue-50 px-5 py-4 font-semibold text-blue-700 transition hover:bg-blue-100"
+      className="flex w-fit min-h-[44px] items-center gap-2 md:gap-3 rounded-xl md:rounded-2xl border border-blue-200 bg-blue-50 px-3 py-2 md:px-5 md:py-4 text-xs md:text-base font-semibold text-blue-700 transition hover:bg-blue-100"
     >
       <ReceiptText size={20} />
 
@@ -541,7 +541,7 @@ const guardarEstadoOnboarding = async (status) => {
   {pendientesGlobales.length > 0 && (
     <button
       onClick={irAPendientesGlobales}
-      className="flex w-fit items-center gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 font-semibold text-amber-700 transition hover:bg-amber-100"
+      className="flex w-fit min-h-[44px] items-center gap-2 md:gap-3 rounded-xl md:rounded-2xl border border-amber-200 bg-amber-50 px-3 py-2 md:px-5 md:py-4 text-xs md:text-base font-semibold text-amber-700 transition hover:bg-amber-100"
     >
       <Bell size={20} />
       {pendientesGlobales.length} por revisar
@@ -597,7 +597,7 @@ const guardarEstadoOnboarding = async (status) => {
     <button
       type="button"
       onClick={() => setEstadoFiltro("devolucion_pendiente")}
-      className={`flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition ${
+      className={`flex min-h-[44px] items-center gap-2 rounded-xl border px-3 md:px-4 py-2 md:py-2.5 text-xs md:text-sm font-semibold transition ${
         estadoFiltro === "devolucion_pendiente"
           ? "border-amber-200 bg-amber-50 text-amber-700"
           : "border-slate-200 bg-white text-slate-600 hover:border-amber-200"
@@ -638,16 +638,16 @@ const guardarEstadoOnboarding = async (status) => {
     <button
       type="button"
       onClick={() => setEstadoFiltro("todos")}
-      className="ml-auto text-sm font-semibold text-[#2563eb] transition hover:text-[#1e40af]"
+      className="ml-auto min-h-[44px] text-xs md:text-sm font-semibold text-[#2563eb] transition hover:text-[#1e40af]"
     >
       Ver todos ({pedidos.length})
     </button>
   </div>
 </section>
 
-        <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm md:p-6">
-  <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
-    <div className="flex items-start gap-3">
+        <section className="min-w-0 rounded-2xl md:rounded-3xl border border-slate-200 bg-white p-4 shadow-sm md:p-6">
+  <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
+    <div className="flex min-w-0 flex-1 items-start gap-3">
       <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-blue-100 bg-blue-50 text-[#2563eb]">
         <Store size={21} />
       </div>
@@ -657,7 +657,7 @@ const guardarEstadoOnboarding = async (status) => {
           Tus establecimientos
         </p>
 
-        <h2 className="mt-1 text-xl font-bold text-[#1e3a8a]">
+        <h2 className="mt-1 text-lg md:text-xl font-bold text-[#1e3a8a]">
           Administra tu operación
         </h2>
 
@@ -670,22 +670,22 @@ const guardarEstadoOnboarding = async (status) => {
     <button
       type="button"
       onClick={() => router.push("/establecimiento")}
-      className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-blue-200 bg-blue-50 px-4 text-sm font-bold text-[#2563eb] transition hover:bg-blue-100"
+      className="inline-flex w-full max-w-full md:w-auto h-11 items-center justify-center gap-2 rounded-xl border border-blue-200 bg-blue-50 px-3 md:px-4 text-xs md:text-sm font-bold text-[#2563eb] transition hover:bg-blue-100"
     >
       <Plus size={17} />
       Agregar establecimiento
     </button>
   </div>
 
-  <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-4 md:p-5">
-    <div className="flex flex-col gap-4 md:flex-row md:items-end">
+  <div className="mt-3 md:mt-6 rounded-xl md:rounded-2xl border border-slate-200 bg-slate-50 p-3 md:p-5">
+    <div className="flex items-end gap-2 md:gap-4">
       <div className="min-w-0 flex-1">
         <label className="text-xs font-bold uppercase tracking-[0.15em] text-slate-400">
           Establecimiento actual
         </label>
 
         <select
-          className="mt-2 h-12 w-full rounded-xl border border-slate-300 bg-white px-4 text-sm font-semibold text-[#1e3a8a] focus:outline-none focus:ring-2 focus:ring-blue-100"
+          className="mt-2 h-11 md:h-12 w-full min-w-0 rounded-xl border border-slate-300 bg-white px-2 md:px-4 text-base md:text-sm font-semibold text-[#1e3a8a] focus:outline-none focus:ring-2 focus:ring-blue-100"
           value={selectedEstId || ""}
           onChange={(e) => setSelectedEstId(e.target.value)}
         >
@@ -705,7 +705,7 @@ const guardarEstadoOnboarding = async (status) => {
 )
         }
         disabled={!selectedEstablecimiento}
-        className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 text-sm font-bold text-[#1e3a8a] transition hover:border-blue-200 hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-50"
+        className="inline-flex h-11 md:h-12 shrink-0 items-center justify-center gap-1.5 md:gap-2 rounded-xl border border-slate-200 bg-white px-3 md:px-5 text-xs md:text-sm font-bold text-[#1e3a8a] transition hover:border-blue-200 hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-50"
       >
         <Settings size={17} />
         Editar
@@ -726,15 +726,15 @@ const guardarEstadoOnboarding = async (status) => {
 
         {pendientes.length > 0 && (
           <section
-            ref={pendientesRef}
-            className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm md:p-6"
-          >
-            <div className="mb-5 flex items-center justify-between">
+  ref={pendientesRef}
+  className="min-w-0 rounded-2xl md:rounded-3xl border border-slate-200 bg-white p-4 shadow-sm md:p-6"
+>
+  <div className="mb-3 md:mb-5 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
                   Acción requerida
                 </p>
-                <h2 className="mt-1 text-xl font-bold text-[#1e3a8a]">
+                <h2 className="mt-1 text-base md:text-xl font-bold text-[#1e3a8a]">
                   Pendientes de aprobación
                 </h2>
               </div>
@@ -749,7 +749,7 @@ const guardarEstadoOnboarding = async (status) => {
                 <div
                   key={p.id}
                   onClick={() => router.push(`/establecimiento/aprobar/${p.id}`)}
-                  className="flex cursor-pointer items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-amber-200 hover:bg-amber-50/40"
+                  className="flex cursor-pointer items-center justify-between gap-2 md:gap-4 rounded-xl md:rounded-2xl border border-slate-200 bg-white p-3 md:p-4 transition hover:border-amber-200 hover:bg-amber-50/40"
                 >
                   <div className="min-w-0">
                     <p className="truncate font-bold text-[#1e3a8a]">
@@ -766,7 +766,7 @@ const guardarEstadoOnboarding = async (status) => {
                       e.stopPropagation();
                       router.push(`/establecimiento/aprobar/${p.id}`);
                     }}
-                    className="inline-flex items-center gap-2 rounded-xl bg-[#2563eb] px-4 py-2 text-sm font-semibold text-white hover:bg-[#1e40af]"
+                    className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 md:gap-2 rounded-xl bg-[#2563eb] px-3 md:px-4 py-2 text-xs md:text-sm font-semibold text-white hover:bg-[#1e40af]"
                   >
                     <Eye size={15} />
                     Revisar
@@ -777,20 +777,20 @@ const guardarEstadoOnboarding = async (status) => {
           </section>
         )}
 
-        <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm md:p-6">
-          <div className="mb-5 flex items-center justify-between">
+        <section className="min-w-0 rounded-2xl md:rounded-3xl border border-slate-200 bg-white p-4 shadow-sm md:p-6">
+  <div className="mb-3 md:mb-5 flex items-center justify-between gap-2">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
                 Pedidos
               </p>
-              <h2 className="mt-1 text-xl font-bold text-[#1e3a8a]">
+              <h2 className="mt-1 text-lg md:text-xl font-bold text-[#1e3a8a]">
                 Todos los pedidos
               </h2>
             </div>
 
-            <span className="rounded-full bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-500">
-              {pedidos.length} registros
-            </span>
+            <span className="w-fit whitespace-nowrap rounded-full bg-slate-50 px-2 md:px-3 py-1 text-[11px] md:text-xs font-semibold text-slate-500">
+  {pedidos.length} {pedidos.length === 1 ? "registro" : "registros"}
+</span>
           </div>
 
           <div className="max-h-[320px] space-y-3 overflow-y-auto pr-2">
@@ -805,7 +805,7 @@ const guardarEstadoOnboarding = async (status) => {
             {pedidosFiltrados.map((p) => (
               <div
                 key={p.id}
-                className="flex items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-4"
+                className="flex items-center justify-between gap-2 md:gap-4 rounded-xl md:rounded-2xl border border-slate-200 bg-white p-3 md:p-4"
               >
                 <div className="min-w-0">
                   <p className="truncate font-bold text-[#1e3a8a]">
@@ -844,7 +844,7 @@ function PipelineMetric({
     <button
       type="button"
       onClick={onClick}
-      className={`relative rounded-2xl border p-5 text-left shadow-sm transition-all ${
+      className={`relative min-w-0 rounded-xl md:rounded-2xl border p-3 md:p-5 text-left shadow-sm transition-all ${
         active
           ? "border-blue-300 bg-blue-50 shadow-md"
           : "border-slate-200 bg-white hover:border-blue-200 hover:shadow-md"
@@ -856,9 +856,9 @@ function PipelineMetric({
         </div>
       )}
 
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex items-center md:items-start justify-between gap-2 md:gap-3">
         <div
-          className={`flex h-10 w-10 items-center justify-center rounded-xl border ${
+          className={`flex shrink-0 h-8 w-8 md:h-10 md:w-10 items-center justify-center rounded-lg md:rounded-xl border ${
             first
               ? "border-amber-100 bg-amber-50 text-amber-600"
               : last
@@ -869,12 +869,12 @@ function PipelineMetric({
           {icon}
         </div>
 
-        <span className="text-3xl font-bold text-[#1e3a8a]">
+        <span className="text-2xl md:text-3xl font-bold text-[#1e3a8a]">
           {value}
         </span>
       </div>
 
-      <p className="mt-4 text-sm font-semibold text-slate-600">
+      <p className="mt-2 md:mt-4 text-xs md:text-sm font-semibold text-slate-600">
         {label}
       </p>
     </button>
@@ -909,23 +909,52 @@ function MetricCard({ icon, label, value, tone }) {
 }
 
 function EstadoBadge({ estado }) {
-  const styles =
-    estado === "pendiente_aprobacion_establecimiento"
-      ? "bg-amber-50 text-amber-700 border-amber-200"
-      : estado === "pendiente_recoleccion"
-      ? "bg-indigo-50 text-indigo-700 border-indigo-200"
-      : estado === "en_transito"
-      ? "bg-blue-50 text-[#2563eb] border-blue-100"
-      : estado === "entregado"
-      ? "bg-emerald-50 text-emerald-700 border-emerald-100"
-      : "bg-slate-100 text-slate-700 border-slate-200";
+  const configuracion = {
+    pendiente_aprobacion_establecimiento: {
+      label: "Por aprobar",
+      styles: "bg-amber-50 text-amber-700 border-amber-200",
+    },
+    pendiente_recoleccion: {
+      label: "Por entregar",
+      styles: "bg-indigo-50 text-indigo-700 border-indigo-200",
+    },
+    en_transito: {
+      label: "En tránsito",
+      styles: "bg-blue-50 text-[#2563eb] border-blue-100",
+    },
+    entregado: {
+      label: "Entregado",
+      styles: "bg-emerald-50 text-emerald-700 border-emerald-100",
+    },
+    devolucion_pendiente: {
+      label: "Por devolver",
+      styles: "bg-orange-50 text-orange-700 border-orange-200",
+    },
+    devuelto: {
+      label: "Devuelto",
+      styles: "bg-slate-100 text-slate-700 border-slate-200",
+    },
+    custodia_vencida: {
+      label: "Custodia vencida",
+      styles: "bg-red-50 text-red-700 border-red-200",
+    },
+    cancelado: {
+      label: "Cancelado",
+      styles: "bg-slate-100 text-slate-700 border-slate-200",
+    },
+  };
+
+  const config = configuracion[estado] || {
+    label: estado?.replaceAll("_", " ") || "Sin estado",
+    styles: "bg-slate-100 text-slate-700 border-slate-200",
+  };
 
   return (
     <span
-      className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold ${styles}`}
+      className={`inline-flex items-center gap-1.5 md:gap-2 rounded-full border px-2 md:px-3 py-1 text-[11px] md:text-xs font-semibold ${config.styles}`}
     >
-      <span className="h-1.5 w-1.5 rounded-full bg-current" />
-      {estado?.replaceAll("_", " ")}
+      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-current" />
+      {config.label}
     </span>
   );
 }

@@ -270,11 +270,11 @@ export default function RecibirPedidoPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 px-5 py-12">
+    <div className="min-h-screen bg-slate-50 px-3 py-4 md:px-5 md:py-12">
       {/* Feedback temporal al leer correctamente el QR */}
       {qrExitoso && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/30 px-4 backdrop-blur-sm">
-          <div className="w-full max-w-sm rounded-3xl border border-emerald-100 bg-white p-8 text-center shadow-2xl">
+          <div className="w-full max-w-sm rounded-2xl md:rounded-3xl border border-emerald-100 bg-white p-5 md:p-8 text-center shadow-2xl">
             <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-emerald-50">
               <div className="flex h-16 w-16 animate-[ping_0.5s_ease-out_1] items-center justify-center rounded-full bg-emerald-500 text-3xl font-bold text-white">
                 ✓
@@ -296,10 +296,10 @@ export default function RecibirPedidoPage() {
         </div>
       )}
 
-      <div className="max-w-4xl mx-auto space-y-8">
+      <div className="max-w-4xl mx-auto space-y-4 md:space-y-8">
         {showSuccess && (
           <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center px-4">
-            <div className="relative max-w-md w-full bg-white rounded-3xl shadow-2xl border border-slate-200 p-8 text-center space-y-6">
+            <div className="relative max-w-md w-full bg-white rounded-2xl md:rounded-3xl shadow-2xl border border-slate-200 p-5 md:p-8 text-center space-y-4 md:space-y-6">
               <button
                 onClick={cerrarPopup}
                 className="absolute top-4 right-4 h-10 w-10 rounded-full bg-slate-100 hover:bg-slate-200 transition text-slate-500 font-bold"
@@ -307,7 +307,7 @@ export default function RecibirPedidoPage() {
                 ✕
               </button>
 
-              <div className="h-20 w-20 rounded-full bg-blue-50 flex items-center justify-center mx-auto text-4xl">
+              <div className="h-16 w-16 md:h-20 md:w-20 rounded-full bg-blue-50 flex items-center justify-center mx-auto text-3xl md:text-4xl">
                 📦
               </div>
 
@@ -339,42 +339,42 @@ export default function RecibirPedidoPage() {
           </div>
         )}
 
-        <section className="bg-white border border-slate-200 rounded-3xl p-7 md:p-10 shadow-sm">
-          <div>
-            <p className="text-xs uppercase tracking-[0.22em] text-slate-400 font-semibold">
-              Logística fácil y sin dramas
-            </p>
+        <section className="bg-white border border-slate-200 rounded-2xl md:rounded-3xl p-4 md:p-10 shadow-sm">
+  <div>
+    <p className="text-[10px] md:text-xs uppercase tracking-[0.22em] text-slate-400 font-semibold">
+      Logística fácil y sin dramas
+    </p>
 
-            <h1 className="text-4xl md:text-5xl font-bold text-[#1e3a8a] mt-3 leading-tight">
-              Recepción de pedido{" "}
-              <span className="inline-block">📦</span>
-            </h1>
+    <h1 className="text-2xl md:text-5xl font-bold text-[#1e3a8a] mt-2 md:mt-3 leading-tight">
+      Recepción de pedido{" "}
+      <span className="inline-block">📦</span>
+    </h1>
 
-            <p className="text-slate-600 mt-4 max-w-2xl text-lg">
-              Valida el paquete escaneando el QR del vendedor o ingresando los
-              datos manualmente.
-            </p>
-          </div>
-        </section>
+    <p className="text-slate-600 mt-2 md:mt-4 max-w-2xl text-sm md:text-lg">
+      Valida el paquete escaneando el QR del vendedor o ingresando los
+      datos manualmente.
+    </p>
+  </div>
+</section>
 
-        <section className="bg-white border border-slate-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-8">
-          <div>
-            <p className="text-xs uppercase tracking-[0.2em] text-slate-400 font-semibold">
-              Paso 1
-            </p>
+       <section className="min-w-0 bg-white border border-slate-200 rounded-2xl md:rounded-3xl p-4 md:p-8 shadow-sm space-y-4 md:space-y-8">
+  <div>
+    <p className="text-[10px] md:text-xs uppercase tracking-[0.2em] text-slate-400 font-semibold">
+      Paso 1
+    </p>
 
-            <h2 className="text-2xl md:text-3xl font-bold text-[#1e3a8a] mt-2">
-              Validar pedido
-            </h2>
+    <h2 className="text-xl md:text-3xl font-bold text-[#1e3a8a] mt-2">
+      Validar pedido
+    </h2>
 
-            <p className="text-slate-500 mt-2">
-              Escanea el QR del vendedor o captura el folio y código para revisar
-              el resumen antes de recibir el paquete.
-            </p>
-          </div>
+    <p className="text-sm md:text-base text-slate-500 mt-2">
+      Escanea el QR del vendedor o captura el folio y código para revisar
+      el resumen antes de recibir el paquete.
+    </p>
+  </div>
 
           {!pedido && (
-            <div className="space-y-5">
+            <div className="space-y-3 md:space-y-5">
               <button
                 onClick={
                   scannerActivo
@@ -393,10 +393,14 @@ export default function RecibirPedidoPage() {
                   : "📷 Escanear QR del vendedor"}
               </button>
 
-              <div
-                id="qr-reader"
-                className="w-full rounded-3xl overflow-hidden border border-blue-100 shadow-sm ring-1 ring-blue-50"
-              />
+             <div
+  id="qr-reader"
+  className={`w-full min-w-0 rounded-xl md:rounded-3xl overflow-hidden ${
+    scannerActivo
+      ? "border border-blue-100 shadow-sm ring-1 ring-blue-50"
+      : ""
+  }`}
+/>
 
               <div className="flex items-center gap-4">
                 <div className="flex-1 h-px bg-slate-200" />
@@ -408,27 +412,28 @@ export default function RecibirPedidoPage() {
                 <div className="flex-1 h-px bg-slate-200" />
               </div>
 
-              <div className="grid gap-5">
-                <input
-                  className="w-full h-12 rounded-xl border border-slate-300 bg-white px-4 focus:ring-2 focus:ring-blue-100 focus:outline-none uppercase"
-                  placeholder="EW-XXXXXXX"
-                  value={folio}
-                  onChange={(e) =>
-                    setFolio(
-                      e.target.value.toUpperCase()
-                    )
-                  }
-                />
+              <div className="grid gap-3 md:gap-5">
+  <input
+    className="w-full min-w-0 h-11 md:h-12 rounded-xl border border-slate-300 bg-white px-3 md:px-4 text-base focus:ring-2 focus:ring-blue-100 focus:outline-none uppercase"
+    placeholder="EW-XXXXXXXX"
+    value={folio}
+    onChange={(e) =>
+      setFolio(
+        e.target.value.toUpperCase()
+      )
+    }
+  />
 
-                <input
-                  className="w-full h-12 rounded-xl border border-slate-300 bg-white px-4 focus:ring-2 focus:ring-blue-100 focus:outline-none"
-                  placeholder="Código de 6 dígitos"
-                  value={codigo}
-                  onChange={(e) =>
-                    setCodigo(e.target.value)
-                  }
-                />
-              </div>
+  <input
+    className="w-full min-w-0 h-11 md:h-12 rounded-xl border border-slate-300 bg-white px-3 md:px-4 text-base focus:ring-2 focus:ring-blue-100 focus:outline-none"
+    placeholder="Código de 6 dígitos"
+    inputMode="numeric"
+    value={codigo}
+    onChange={(e) =>
+      setCodigo(e.target.value)
+    }
+  />
+</div>
 
               <button
                 onClick={consultarPedido}
@@ -443,17 +448,17 @@ export default function RecibirPedidoPage() {
           )}
 
           {pedido && (
-            <div className="space-y-6">
-              <div className="rounded-3xl border border-blue-100 bg-blue-50 p-5 shadow-sm">
+            <div className="space-y-3 md:space-y-6">
+              <div className="rounded-xl md:rounded-3xl border border-blue-100 bg-blue-50 p-3 md:p-5 shadow-sm">
                 <p className="text-xs uppercase tracking-[0.2em] text-blue-500 font-semibold">
                   Pedido encontrado
                 </p>
 
-                <h3 className="text-xl font-bold text-[#1e3a8a] mt-2">
-                  Resumen del pedido
-                </h3>
+                <h3 className="text-lg md:text-xl font-bold text-[#1e3a8a] mt-2">
+                 Resumen del pedido
+                 </h3>
 
-                <div className="mt-4 grid gap-3 text-sm">
+                 <div className="mt-3 md:mt-4 grid gap-2 md:gap-3 text-sm">
                   <InfoRow
                     label="Folio"
                     value={pedido.folio}
@@ -511,24 +516,24 @@ export default function RecibirPedidoPage() {
           )}
         </section>
 
-        <section className="bg-white border border-slate-200 rounded-3xl p-5 md:p-6 shadow-sm">
-          <div className="flex items-start gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-blue-50 text-xl">
-              🛡️
-            </div>
+        <section className="bg-white border border-slate-200 rounded-2xl md:rounded-3xl p-3 md:p-6 shadow-sm">
+  <div className="flex items-start gap-3">
+    <div className="flex shrink-0 h-9 w-9 md:h-10 md:w-10 items-center justify-center rounded-xl md:rounded-2xl bg-blue-50 text-lg md:text-xl">
+      🛡️
+    </div>
 
-            <div>
-              <h3 className="font-bold text-[#1e3a8a]">
-                Buenas prácticas de recepción
-              </h3>
+    <div className="min-w-0">
+      <h3 className="text-sm md:text-base font-bold text-[#1e3a8a]">
+        Buenas prácticas de recepción
+      </h3>
 
-              <p className="text-sm text-slate-600 mt-1">
-                Recibe únicamente paquetes con folio y código válidos. Si algo no
-                coincide, no confirmes la recepción y contacta al equipo Dropit.
-              </p>
-            </div>
-          </div>
-        </section>
+      <p className="text-xs md:text-sm text-slate-600 mt-1">
+        Recibe únicamente paquetes con folio y código válidos. Si algo no
+        coincide, no confirmes la recepción y contacta al equipo Dropit.
+      </p>
+    </div>
+  </div>
+</section>
       </div>
     </div>
   );
@@ -542,12 +547,12 @@ function InfoRow({
   value: string;
 }) {
   return (
-    <div className="flex items-start justify-between gap-4 rounded-2xl bg-white border border-blue-100 px-4 py-3">
-      <span className="text-slate-500">
+    <div className="flex items-start justify-between gap-3 md:gap-4 rounded-xl md:rounded-2xl bg-white border border-blue-100 px-3 py-2.5 md:px-4 md:py-3">
+      <span className="shrink-0 text-xs md:text-sm text-slate-500">
         {label}
       </span>
 
-      <span className="font-semibold text-slate-900 text-right">
+      <span className="min-w-0 break-words font-semibold text-sm text-slate-900 text-right">
         {value}
       </span>
     </div>

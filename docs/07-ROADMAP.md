@@ -57,13 +57,27 @@
 
 - ✅ Cancelación automática por falta de entrega (24 horas) implementada y validada de extremo a extremo.
 
-## Mobile — actualización 29/11/2026
+## Mobile — actualización 01/12/2026
 
-- **Mobile V1 — Vendedor:** adaptación visual de navegación, Dashboard, Mis pedidos, Crear pedido y Coins aprobada; compilación local correcta. No equivale a una app nativa publicada ni a QA funcional completo.
-- **Siguiente sesión: Mobile V2 — Establecimiento.** Adaptar su panel y flujos operativos, reutilizando la navegación compartida.
-- **Después: Capacitor / Android.** Evaluar integración con Next.js App Router y APIs dinámicas, autenticación (incluido Google OAuth), Stripe y navegación; definir arquitectura antes de instalar Capacitor. Compilar, probar en dispositivo y preparar publicación en Google Play. No implementado.
-- **QA pendiente:** Protección Dropit, login/registro y perfil si aplica, detalle de pedidos, Stripe móvil, OAuth, PWA instalada y regresión de escritorio. Revisar descarga de etiqueta con URL local y los estados/indicador de predeterminados.
+- **Mobile V1 — Vendedor:** adaptación visual aprobada, commit `da533f9` enviado a GitHub.
+- **Mobile V2 — Establecimiento y Mobile V3 — Cliente/autenticación:** homologación visual local aprobada; build Next.js 16.1.6, TypeScript y 92/92 páginas correctos. Cierre documental previo al commit/push; no se declara despliegue.
+- **Siguiente bloque: Mobile V4 — Administración.** Revisar layout y admin.css antes de adaptar dashboard, usuarios, establecimientos (listado, alta y detalle), Coins, retiros, devoluciones y protección. Sin cambios administrativos en V2/V3.
+- **Después: Capacitor / Android.** Definir arquitectura compatible con App Router, APIs dinámicas, sesión, OAuth, Stripe y navegación antes de instalar Capacitor. Compilar, probar en dispositivo y preparar publicación en Google Play. No implementado.
 
-### Escalabilidad de establecimientos — aplazada por decisión de producto
+### QA funcional y Go Live Audit pendientes
 
-Diagnóstico inicial realizado; sin cambios en Supabase. Retomar después de la adaptación móvil: seleccionar columnas necesarias, filtrar capacidad en servidor, cargar horarios bajo demanda con caché temporal, revisar `StarsPromedio` y posibles consultas por tarjeta, paginación real y consultas geográficas. Confirmar límite de filas de Supabase (riesgo de truncamiento), revisar planes de ejecución e índices y medir con miles de establecimientos. No se ha aprobado PostGIS ni un nuevo RPC.
+- Probar flujos completos de vendedor, cliente y establecimiento en dispositivos, regresión de escritorio y componentes compartidos (LoginCard, FlowGuideModal, perfiles fiscales y CountdownTimer).
+- Cámara QR y portapapeles en contexto seguro HTTPS; recepción, entrega/devolución, aprobación y modales reales. Revisar mapa de edición de establecimiento, acceso móvil a RoleSwitcher y destino de Volver en aprobación.
+- Registro, correo de verificación, OAuth, recuperación real de contraseña y cierre de sesión; revisar espera prolongada de updateUser y fallos de signOut. Validar PWA instalada y áreas seguras.
+- Facturación: carga XML/PDF, validación, perfiles fiscales, descarga CFDI/liquidación, retiros y datos bancarios. Conservar pendientes de producción de Billing.
+- Protección Dropit, Stripe móvil, detalle/drawer de pedidos, etiqueta con URL local, indicador/reset de predeterminados y compatibilidad de crypto.randomUUID en HTTP local.
+- Cliente: confirmar selección y comportamiento de marcadores, revisar validación automática del folio (umbral actual >=10 frente a formato de 11 caracteres), evaluación doble parcialmente registrada si falla segunda solicitud y texto de tracking «tiempo real» (consulta al cargar, sin suscripción/polling). No se corrigen en este bloque.
+- Advertencias de build: múltiples lockfiles y Browserslist desactualizado, no bloqueantes.
+
+### Escalabilidad de establecimientos — después de Google Play
+
+Diagnóstico inicial realizado; sin cambios en Supabase. Seleccionar columnas necesarias, filtrar capacidad en servidor, cargar horarios bajo demanda con caché temporal, revisar `StarsPromedio` y posibles consultas por tarjeta, paginación real y consultas geográficas. Confirmar límite de filas de Supabase (riesgo de truncamiento), revisar planes de ejecución e índices y medir con miles de establecimientos. No se ha aprobado PostGIS ni un nuevo RPC.
+
+### Auditoría de formato de código — después de Google Play y escalabilidad
+
+Revisar herramientas/configuración existentes antes de homologar formato. Separar cambios mecánicos de cambios funcionales; no refactorizar código estable ni imponer una configuración nueva sin revisión.

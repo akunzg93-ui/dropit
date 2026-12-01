@@ -1,6 +1,6 @@
 # Componentes
 
-> Última actualización: 29/11/2026
+> Última actualización: 01/12/2026
 
 # Componentes de negocio
 
@@ -68,5 +68,14 @@ Modal reutilizable para experiencias educativas por pasos. Admite paso actual y 
 - `app/components/Navbar.jsx`: encabezado móvil compacto.
 - `app/components/ClientLayout.jsx`: ajuste de distribución y márgenes móviles.
 - `app/components/mobile/MobileBottomNav.tsx`: barra inferior integrada, fondo blanco, borde superior, ancho completo y padding `env(safe-area-inset-bottom)`; altura mínima de elemento 52 px y texto 11 px.
-- Los cambios son compartidos por vendedor y establecimiento; falta validar la adaptación completa del segundo y el espacio inferior en PWA instalada.
+- Los cambios son compartidos por vendedor y establecimiento; la adaptación visual del segundo se completó en Mobile V2. Falta validar el espacio inferior en PWA instalada.
 - `MapaEstablecimientos` admite agrupación opcional; ver [maps.md](maps.md). `StarsPromedio` se conserva; revisar su patrón de consultas en la fase de escalabilidad.
+
+## Componentes compartidos — Mobile V2/V3 (01/12/2026)
+
+- Navbar: menú móvil desplazable con accesos de administración de cuenta y finanzas del establecimiento; MobileBottomNav sin cambios en este bloque. Revisar RoleSwitcher móvil y área segura en PWA instalada.
+- `components/ui/FlowGuideModal.tsx`: altura máxima móvil 88dvh, scroll interno, encabezado compacto, pasos horizontales en móvil, acciones de ancho completo y controles táctiles. Se elimina animación de pulso; props y callbacks conservados. Una acción ocupa ancho completo también en escritorio.
+- `app/components/CountdownTimer.tsx`: encabezado y cajas de tiempo compactas, cuadrícula de dos o tres columnas; cálculo, intervalo y vencimiento intactos.
+- `app/components/billing/FiscalProfileCard.jsx` y `FiscalProfileForm.jsx`: tarjetas, campos y selectores responsive; se mantienen validaciones y contratos fiscales.
+- `app/components/auth/LoginCard.tsx`: versión híbrida aprobada, fondo y panel promocional conservados, bordes de 28 px móvil, subtítulo 16 px, selector 14 px y controles táctiles. Google se recibe mediante extraButtons sin modificación de OAuth.
+- Regresión de consumidores compartidos y escritorio pendiente.

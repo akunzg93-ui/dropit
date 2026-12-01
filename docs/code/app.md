@@ -6,7 +6,7 @@
 >
 > Estado: En construcción
 >
-> Última actualización: 18/09/2026
+> Última actualización: 01/12/2026
 
 ---
 
@@ -39,7 +39,7 @@ Cada módulo representa una responsabilidad específica del negocio.
 | update-password | Cambio de contraseña |
 | utils | Utilidades locales |
 | vendedor | Flujo del vendedor |
-| verificar | Validación de pedidos |
+| verificar | Aviso de verificación de correo |
 
 ---
 
@@ -67,3 +67,7 @@ Ejemplo:
 - El módulo `admin` no implementa lógica del cliente.
 
 Cada carpeta representa un dominio funcional del sistema.
+
+## Actualización Mobile V3 (01/12/2026)
+
+Se elimina `/comprador/register`; se conserva `/comprador/validar-pedido` para validar folios y `/post-login` para redirección por rol. No se cambian rutas administrativas ni APIs.

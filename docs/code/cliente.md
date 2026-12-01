@@ -3,7 +3,7 @@
 > Documento Oficial  
 > Versión: 1.1  
 > Estado: En construcción  
-> Última actualización: 23/09/2026
+> Última actualización: 01/12/2026
 
 # Objetivo
 
@@ -43,3 +43,12 @@ La pantalla pública muestra:
 - aviso de `custodia_vencida`.
 
 La consulta se realiza mediante `get_pedido_tracking`.
+
+## Mobile V3 — 01/12/2026
+
+- `app/comprador/page.js`: consulta de candidatos incluye `cp`; conserva filtro de activos, zona y orden por distancia. Búsqueda normalizada por nombre, dirección o CP (todas las palabras), `useMemo`, detalles expandibles con horario legado, zona y CP. Lista de diez en diez; búsqueda/zona reinician límite y expansión. No hay nueva consulta de horarios semanales.
+- Selección única por id; el resumen busca en el conjunto completo para no perder selección al filtrar. Mapa recibe resultados filtrados y agrupación habilitada. Confirmación conserva POST `/api/orders/confirmado`; FlowGuideModal y redirección a tracking tras 6000 ms (antes 3000).
+- `validar-pedido/page.jsx`: entrada de folio y estados visuales adaptados; RPC y navegación conservadas. Revisar umbral de autovalidación >=10 frente a folio de 11 caracteres.
+- `track/[folio]/page.tsx`: resumen, pasos, avisos e historial compactos; plazos y RPC intactos. La consulta se realiza al cargar/cambiar folio, no hay actualización continua; revisar texto «tiempo real».
+- `/evaluar/[pedidoId]`: UI compartida para cliente (vendedor y establecimiento) y vendedor (establecimiento), estrellas táctiles y comentario opcional de hasta 500 caracteres. Dos solicitudes consecutivas del cliente pueden producir registro parcial si falla la segunda; revisar API antes de corregir.
+- Eliminada `/comprador/register` sin referencias encontradas en app/components/lib; no se elimina el rol buyer ni el flujo público. QA real de selección, marcadores, portapapeles HTTPS y evaluaciones pendiente.

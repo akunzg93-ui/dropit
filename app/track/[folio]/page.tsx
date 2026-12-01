@@ -98,7 +98,7 @@ export default function TrackPedidoPage() {
 
   if (error) {
     return (
-      <div className="mt-20 text-center font-medium text-red-600">
+      <div className="mx-3 mt-8 md:mt-20 rounded-xl border border-red-200 bg-red-50 p-4 text-center text-sm md:text-base font-medium text-red-600">
         {error}
       </div>
     );
@@ -126,10 +126,10 @@ export default function TrackPedidoPage() {
   const eventos = Array.isArray(pedido.eventos) ? pedido.eventos : [];
 
   return (
-    <main className="min-h-screen bg-slate-50 px-5 py-12 pb-36">
-      <section className="mx-auto max-w-6xl space-y-6">
+    <main className="min-h-[100dvh] bg-slate-50 px-3 pt-4 pb-24 md:px-5 md:pt-12 md:pb-36">
+      <section className="mx-auto w-full min-w-0 max-w-6xl space-y-4 md:space-y-6">
         {confirmed && (
-          <div className="rounded-3xl border border-emerald-200 bg-emerald-50 p-5 text-emerald-800 shadow-sm">
+          <div className="rounded-xl md:rounded-3xl border border-emerald-200 bg-emerald-50 p-3 md:p-5 text-sm md:text-base text-emerald-800 shadow-sm">
             <p className="font-semibold">✅ Punto de entrega confirmado</p>
 
             <p className="mt-1 text-sm">
@@ -139,11 +139,11 @@ export default function TrackPedidoPage() {
           </div>
         )}
 
-        <section className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm md:p-8">
-          <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
+        <section className="min-w-0 rounded-2xl md:rounded-[2rem] border border-slate-200 bg-white p-4 md:p-8 shadow-sm">
+          <div className="flex min-w-0 flex-col gap-3 md:gap-5 md:flex-row md:items-start md:justify-between">
             <div>
-              <div className="mb-4 flex items-center gap-3">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 p-2">
+              <div className="mb-3 md:mb-4 flex items-center gap-2.5 md:gap-3">
+                <div className="flex h-10 w-10 md:h-12 md:w-12 shrink-0 items-center justify-center rounded-xl md:rounded-2xl bg-blue-50 p-2">
                   <img
                     src="/brand/logo-dropit.png"
                     alt="Dropit"
@@ -152,7 +152,7 @@ export default function TrackPedidoPage() {
                 </div>
 
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
+                  <p className="text-[10px] md:text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
                     Seguimiento de pedido
                   </p>
 
@@ -162,29 +162,29 @@ export default function TrackPedidoPage() {
                 </div>
               </div>
 
-              <h1 className="text-3xl font-bold leading-tight text-[#1e3a8a] md:text-5xl">
+              <h1 className="break-words text-2xl md:text-5xl font-black leading-tight tracking-tight text-[#1e3a8a]">
                 Pedido {pedido.folio}
               </h1>
 
-              <p className="mt-3 max-w-2xl text-slate-600">
+              <p className="mt-2 md:mt-3 max-w-2xl text-sm md:text-base leading-relaxed text-slate-600">
                 Consulta el estado actual, punto de recolección e historial de
                 movimientos.
               </p>
             </div>
 
-            <div className="w-fit rounded-2xl bg-blue-50 px-5 py-4 text-[#1e3a8a]">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#2563eb]">
+            <div className="w-full md:w-fit min-w-0 rounded-xl md:rounded-2xl bg-blue-50 px-3 py-3 md:px-5 md:py-4 text-[#1e3a8a]">
+              <p className="text-[10px] md:text-xs font-semibold uppercase tracking-[0.18em] text-[#2563eb]">
                 Estado actual
               </p>
 
-              <p className="mt-1 text-2xl font-bold">
+              <p className="mt-1 break-words text-lg md:text-2xl font-bold">
                 {ESTADOS_LABEL[pedido.estado] || pedido.estado}
               </p>
             </div>
           </div>
         </section>
 
-        <section className="grid gap-4 md:grid-cols-3">
+        <section className="grid min-w-0 gap-2 md:gap-4 md:grid-cols-3">
           <SummaryCard
             icon={<PackageCheck size={20} />}
             label="Producto"
@@ -204,24 +204,24 @@ export default function TrackPedidoPage() {
           />
         </section>
 
-        <section className="rounded-[2rem] border border-slate-200 bg-white p-5 shadow-sm md:p-8">
-          <div className="mb-8 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <section className="min-w-0 rounded-2xl md:rounded-[2rem] border border-slate-200 bg-white p-4 md:p-8 shadow-sm">
+          <div className="mb-4 md:mb-8 flex flex-col gap-2 md:gap-3 md:flex-row md:items-center md:justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
+              <p className="text-[10px] md:text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
                 Progreso
               </p>
 
-              <h2 className="mt-2 text-2xl font-bold text-[#1e3a8a]">
+              <h2 className="mt-1 md:mt-2 break-words text-xl md:text-2xl font-bold text-[#1e3a8a]">
                 Ruta del pedido
               </h2>
             </div>
 
-            <span className="w-fit rounded-full bg-blue-50 px-4 py-2 text-sm font-semibold text-[#2563eb]">
+            <span className="w-fit max-w-full rounded-full bg-blue-50 px-3 py-1.5 md:px-4 md:py-2 text-xs md:text-sm font-semibold text-[#2563eb]">
               {ESTADOS_LABEL[pedido.estado] || pedido.estado}
             </span>
           </div>
 
-          <div className="space-y-5 md:hidden">
+          <div className="space-y-2 md:hidden">
             {estadosRuta.map((estado, index) => {
               const completado = estadoIndex >= 0 && index < estadoIndex;
               const actual = index === estadoIndex;
@@ -244,9 +244,8 @@ export default function TrackPedidoPage() {
               <div className="absolute left-8 right-8 top-5 h-1 rounded-full bg-slate-200" />
 
               <div
-                className={`relative grid gap-3 ${
-                  estadosRuta.length === 6 ? "grid-cols-6" : "grid-cols-5"
-                }`}
+                className={`relative grid gap-3 ${estadosRuta.length === 6 ? "grid-cols-6" : "grid-cols-5"
+                  }`}
               >
                 {estadosRuta.map((estado, index) => {
                   const completado = estadoIndex >= 0 && index < estadoIndex;
@@ -258,21 +257,19 @@ export default function TrackPedidoPage() {
                       className="flex flex-col items-center text-center"
                     >
                       <div
-                        className={`z-10 flex h-11 w-11 items-center justify-center rounded-full text-sm font-bold transition-all ${
-                          completado
+                        className={`z-10 flex h-11 w-11 items-center justify-center rounded-full text-sm font-bold transition-all ${completado
                             ? "bg-emerald-500 text-white"
                             : actual
                               ? "bg-[#2563eb] text-white ring-4 ring-blue-100"
                               : "bg-slate-200 text-slate-500"
-                        }`}
+                          }`}
                       >
                         {index + 1}
                       </div>
 
                       <p
-                        className={`mt-3 text-xs font-medium ${
-                          actual ? "text-[#2563eb]" : "text-slate-600"
-                        }`}
+                        className={`mt-3 text-xs font-medium ${actual ? "text-[#2563eb]" : "text-slate-600"
+                          }`}
                       >
                         {ESTADOS_LABEL[estado]}
                       </p>
@@ -284,7 +281,7 @@ export default function TrackPedidoPage() {
           </div>
 
           {pedido.estado === "custodia_vencida" && (
-            <div className="mt-6 rounded-3xl border border-slate-300 bg-slate-100 p-5 text-sm text-slate-700">
+            <div className="mt-4 md:mt-6 rounded-xl md:rounded-3xl border border-slate-300 bg-slate-100 p-3 md:p-5 text-xs md:text-sm text-slate-700">
               <p className="font-semibold">Custodia vencida</p>
 
               <p className="mt-1 leading-6">
@@ -296,23 +293,23 @@ export default function TrackPedidoPage() {
         </section>
 
         {pedido.estado === "pendiente_aprobacion_establecimiento" && (
-          <div className="rounded-3xl border border-blue-200 bg-blue-50 p-5 text-sm text-[#1e3a8a]">
+          <div className="rounded-xl md:rounded-3xl border border-blue-200 bg-blue-50 p-3 md:p-5 text-sm leading-relaxed text-[#1e3a8a]">
             ⏳ El establecimiento está revisando tu pedido. Te avisaremos en
             cuanto sea aceptado.
           </div>
         )}
 
-        <section className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-          <div className="rounded-[2rem] border border-slate-200 bg-blue-50 p-6">
-            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-[#2563eb]">
+        <section className="grid min-w-0 gap-4 md:gap-6 lg:grid-cols-[0.9fr_1.1fr]">
+          <div className="min-w-0 rounded-2xl md:rounded-[2rem] border border-slate-200 bg-blue-50 p-4 md:p-6">
+            <div className="mb-3 md:mb-4 flex h-10 w-10 md:h-12 md:w-12 items-center justify-center rounded-xl md:rounded-2xl bg-white text-[#2563eb]">
               <Truck size={22} />
             </div>
 
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
+            <p className="text-[10px] md:text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
               Estado actual
             </p>
 
-            <h3 className="mt-2 text-2xl font-bold text-[#1e3a8a]">
+            <h3 className="mt-1 md:mt-2 break-words text-xl md:text-2xl font-bold text-[#1e3a8a]">
               {ESTADOS_LABEL[pedido.estado] || pedido.estado}
             </h3>
 
@@ -350,14 +347,14 @@ export default function TrackPedidoPage() {
               />
             )}
 
-            <div className="mt-5 flex items-center gap-2 text-xs text-slate-500">
+            <div className="mt-3 md:mt-5 flex items-center gap-2 text-[11px] md:text-xs text-slate-500">
               <ShieldCheck size={14} />
               Seguimiento seguro y protegido por Dropit
             </div>
           </div>
 
-          <div className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm">
-            <h3 className="text-xl font-bold text-[#1e3a8a]">
+          <div className="min-w-0 rounded-2xl md:rounded-[2rem] border border-slate-200 bg-white p-4 md:p-6 shadow-sm">
+            <h3 className="text-lg md:text-xl font-bold text-[#1e3a8a]">
               Historial del pedido
             </h3>
 
@@ -366,7 +363,7 @@ export default function TrackPedidoPage() {
                 Aún no hay eventos registrados.
               </p>
             ) : (
-              <div className="relative mt-6 space-y-6 pl-8">
+              <div className="relative mt-4 md:mt-6 space-y-4 md:space-y-6 pl-8">
                 <div className="absolute bottom-0 left-3 top-0 w-[2px] rounded-full bg-slate-200" />
 
                 {eventos.map((evento: any, index: number) => (
@@ -376,17 +373,17 @@ export default function TrackPedidoPage() {
                   >
                     <div className="absolute -left-[26px] top-1 h-4 w-4 rounded-full bg-[#2563eb] ring-4 ring-blue-50" />
 
-                    <p className="font-semibold text-slate-900">
+                    <p className="break-words text-sm md:text-base font-semibold text-slate-900">
                       {ESTADOS_LABEL[evento.estado] ?? evento.estado}
                     </p>
 
                     {evento.descripcion && (
-                      <p className="mt-2 text-sm leading-6 text-slate-600">
+                      <p className="mt-1 md:mt-2 break-words text-xs md:text-sm leading-relaxed text-slate-600">
                         {evento.descripcion}
                       </p>
                     )}
 
-                    <p className="mt-2 text-xs text-slate-500">
+                    <p className="mt-1 md:mt-2 text-[11px] md:text-xs text-slate-500">
                       {evento.fecha
                         ? new Date(evento.fecha).toLocaleString("es-MX")
                         : "—"}
@@ -412,16 +409,22 @@ function SummaryCard({
   value: string;
 }) {
   return (
-    <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
-      <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-50 text-[#2563eb]">
+    <div className="flex min-w-0 items-center gap-3 rounded-xl md:rounded-3xl border border-slate-200 bg-white p-3 md:p-5 shadow-sm md:block">
+
+      <div className="flex h-10 w-10 md:h-11 md:w-11 shrink-0 items-center justify-center rounded-xl md:rounded-2xl bg-blue-50 text-[#2563eb] md:mb-4">
         {icon}
       </div>
 
-      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
-        {label}
-      </p>
+      <div className="min-w-0">
+        <p className="text-[10px] md:text-xs font-semibold uppercase tracking-[0.18em] text-slate-400">
+          {label}
+        </p>
 
-      <p className="mt-2 break-words font-bold text-[#1e3a8a]">{value}</p>
+        <p className="mt-1 md:mt-2 break-words text-sm md:text-base font-bold text-[#1e3a8a]">
+          {value}
+        </p>
+      </div>
+
     </div>
   );
 }
@@ -440,28 +443,26 @@ function StepMobile({
   isLast: boolean;
 }) {
   return (
-    <div className="flex items-start gap-4">
-      <div className="flex flex-col items-center">
+    <div className="flex min-w-0 items-start gap-3">
+      <div className="flex shrink-0 flex-col items-center">
         <div
-          className={`z-10 flex h-10 w-10 items-center justify-center rounded-full text-sm font-bold ${
-            completado
+          className={`z-10 flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold ${completado
               ? "bg-emerald-500 text-white"
               : actual
                 ? "bg-[#2563eb] text-white ring-4 ring-blue-100"
                 : "bg-slate-200 text-slate-500"
-          }`}
+            }`}
         >
           {index + 1}
         </div>
 
-        {!isLast && <div className="mt-1 h-10 w-[2px] bg-slate-200" />}
+        {!isLast && <div className="mt-1 h-5 w-[2px] bg-slate-200" />}
       </div>
 
-      <div className="pt-1">
+      <div className="min-w-0 pt-1">
         <p
-          className={`font-medium ${
-            actual ? "text-[#2563eb]" : "text-slate-700"
-          }`}
+          className={`break-words text-sm font-medium ${actual ? "text-[#2563eb]" : "text-slate-700"
+            }`}
         >
           {label}
         </p>

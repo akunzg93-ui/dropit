@@ -6,7 +6,7 @@
 >
 > Estado: En construcción
 >
-> Última actualización: 18/09/2026
+> Última actualización: 01/12/2026
 
 ---
 
@@ -118,3 +118,11 @@ Procesa enlaces de recuperación y verificación mediante `verifyOtp()`. `recove
 # Validación QA
 
 Se validaron altas por correo y Google OAuth para vendedor y establecimiento. En OAuth se comprobó el estado intermedio `role = NULL` sin aceptación legal y, tras el checkbox, la creación de `role` y aceptación `2026-09` antes de continuar al destino correspondiente.
+
+## Mobile V3 — 01/12/2026
+
+- LoginCard compartido: versión híbrida aprobada, conserva selector de roles y diseño promocional desktop, campos de 16 px en móvil y controles de visibilidad de 48 px. No se cambian OAuth ni redirecciones.
+- Registro vendedor/establecimiento, completar registro, reset-password y verificar correo adaptados; se mantienen checkbox obligatorio y versiones legales. Eliminada ruta histórica `/comprador/register`, sin referencias en app/components/lib; no cambia la asignación de roles.
+- `/post-login` revisado sin cambios: sigue siendo router por rol, no selector de perfil. Comprueba usuario y correo confirmado, espera hidratación y reintenta consulta de perfil. No se elimina.
+- `/update-password`: se elimina getSession usado sólo para imprimir sesión y el `Promise.race` que declaraba éxito tras ocho segundos. Se espera `supabase.auth.updateUser({ password })` y se confirma únicamente si no devuelve error. Guard de envío `loading || mensaje` y botón deshabilitado tras éxito; se conserva cierre de sesión y redirección a login tras 1200 ms.
+- Riesgos pendientes: espera prolongada sin timeout propio, fallo de signOut durante redirección diferida y QA real de recuperación, correo, OAuth y registro. El build correcto no verifica esos flujos.

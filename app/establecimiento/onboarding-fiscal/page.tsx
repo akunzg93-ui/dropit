@@ -35,18 +35,18 @@ function OnboardingFiscalContent() {
   const searchParams = useSearchParams();
 
   const establecimientoIdUrl =
-  searchParams.get("establecimiento_id");
+    searchParams.get("establecimiento_id");
 
-const [establecimientos, setEstablecimientos] = useState([]);
-const [establecimientoId, setEstablecimientoId] = useState(
-  establecimientoIdUrl || ""
-);
-const [cargandoEstablecimientos, setCargandoEstablecimientos] =
-  useState(true);
+  const [establecimientos, setEstablecimientos] = useState([]);
+  const [establecimientoId, setEstablecimientoId] = useState(
+    establecimientoIdUrl || ""
+  );
+  const [cargandoEstablecimientos, setCargandoEstablecimientos] =
+    useState(true);
 
-const establecimientoActual = establecimientos.find(
-  (est) => String(est.id) === String(establecimientoId)
-);
+  const establecimientoActual = establecimientos.find(
+    (est) => String(est.id) === String(establecimientoId)
+  );
 
   const [perfiles, setPerfiles] = useState([]);
   const [perfilSeleccionado, setPerfilSeleccionado] =
@@ -65,7 +65,7 @@ const establecimientoActual = establecimientos.find(
 
   const [error, setError] = useState("");
   const [mostrarRegistroExitoso, setMostrarRegistroExitoso] =
-  useState(false);
+    useState(false);
 
   // =====================================================
   // Auth headers
@@ -87,10 +87,96 @@ const establecimientoActual = establecimientos.find(
   }
 
   async function cargarEstablecimientos() {
-  try {
-    setCargandoEstablecimientos(true);
-    setError("");
+    try {
+      setCargandoEstablecimientos(true);
+      setError("");
 
+      const {
+        data: { user },
+        error: authError,
+      } = await supabase.auth.getUser();
+
+      if (authError || !user) {
+        throw new Error("UNAUTHORIZED");
+      }
+
+      const { data: profile, error: profileError } = await supabase
+        .from("profiles")
+        .select("role")
+        .eq("id", user.id)
+        .maybeSingle();
+
+      if (profileError || profile?.role !== "establishment") {
+        throw new Error("INVALID_ROLE");
+      }
+
+      const { data, error: establecimientosError } = await supabase
+        .from("establecimientos")
+        .select("id, nombre, fiscal_profile_id")
+        .eq("usuario_id", user.id)
+        .order("id", { ascending: true });
+
+      if (establecimientosError) {
+        throw establecimientosError;
+      }
+
+      const lista = data || [];
+      setEstablecimientos(lista);
+
+      if (lista.length === 0) {
+        setEstablecimientoId("");
+        setError("No tienes establecimientos registrados.");
+        setModo("error");
+        return;
+      }
+
+      if (establecimientoIdUrl) {
+        const solicitado = lista.find(
+          (est) => String(est.id) === String(establecimientoIdUrl)
+        );
+
+        if (!solicitado) {
+          setEstablecimientoId("");
+          setError("No tienes acceso a este establecimiento.");
+          setModo("error");
+          return;
+        }
+
+        setEstablecimientoId(String(solicitado.id));
+        return;
+      }
+
+      if (lista.length === 1) {
+        setEstablecimientoId(String(lista[0].id));
+        return;
+      }
+
+      setEstablecimientoId("");
+      setModo("seleccionar");
+    } catch (err) {
+      console.error("Error cargando establecimientos:", err);
+
+      if (err instanceof Error && err.message === "UNAUTHORIZED") {
+        router.replace("/establecimiento/login");
+        return;
+      }
+
+      setError(
+        err instanceof Error
+          ? err.message
+          : "No se pudieron cargar los establecimientos."
+      );
+      setModo("error");
+    } finally {
+      setCargandoEstablecimientos(false);
+    }
+  }
+
+  // =====================================================
+  // Validar establecimiento
+  // =====================================================
+
+  async function validarEstablecimiento() {
     const {
       data: { user },
       error: authError,
@@ -100,139 +186,53 @@ const establecimientoActual = establecimientos.find(
       throw new Error("UNAUTHORIZED");
     }
 
-    const { data: profile, error: profileError } = await supabase
+    const {
+      data: profile,
+      error: profileError,
+    } = await supabase
       .from("profiles")
       .select("role")
       .eq("id", user.id)
       .maybeSingle();
 
-    if (profileError || profile?.role !== "establishment") {
-      throw new Error("INVALID_ROLE");
+    if (profileError) {
+      throw new Error(
+        "No se pudo validar el rol del usuario"
+      );
     }
 
-    const { data, error: establecimientosError } = await supabase
+    if (profile?.role !== "establishment") {
+      throw new Error(
+        "INVALID_ROLE"
+      );
+    }
+
+    const { data, error } = await supabase
       .from("establecimientos")
-      .select("id, nombre, fiscal_profile_id")
+      .select("id")
+      .eq("id", Number(establecimientoId))
       .eq("usuario_id", user.id)
-      .order("id", { ascending: true });
+      .maybeSingle();
 
-    if (establecimientosError) {
-      throw establecimientosError;
-    }
-
-    const lista = data || [];
-    setEstablecimientos(lista);
-
-    if (lista.length === 0) {
-      setEstablecimientoId("");
-      setError("No tienes establecimientos registrados.");
-      setModo("error");
-      return;
-    }
-
-    if (establecimientoIdUrl) {
-      const solicitado = lista.find(
-        (est) => String(est.id) === String(establecimientoIdUrl)
+    if (error) {
+      console.error(
+        "Error validando establecimiento:",
+        error
       );
 
-      if (!solicitado) {
-        setEstablecimientoId("");
-        setError("No tienes acceso a este establecimiento.");
-        setModo("error");
-        return;
-      }
-
-      setEstablecimientoId(String(solicitado.id));
-      return;
+      throw new Error(
+        "No se pudo validar el establecimiento"
+      );
     }
 
-    if (lista.length === 1) {
-      setEstablecimientoId(String(lista[0].id));
-      return;
+    if (!data) {
+      throw new Error(
+        "ESTABLISHMENT_NOT_FOUND"
+      );
     }
 
-    setEstablecimientoId("");
-    setModo("seleccionar");
-  } catch (err) {
-    console.error("Error cargando establecimientos:", err);
-
-    if (err instanceof Error && err.message === "UNAUTHORIZED") {
-      router.replace("/establecimiento/login");
-      return;
-    }
-
-    setError(
-      err instanceof Error
-        ? err.message
-        : "No se pudieron cargar los establecimientos."
-    );
-    setModo("error");
-  } finally {
-    setCargandoEstablecimientos(false);
+    return data;
   }
-}
-
-// =====================================================
-// Validar establecimiento
-// =====================================================
-
-async function validarEstablecimiento() {
-  const {
-    data: { user },
-    error: authError,
-  } = await supabase.auth.getUser();
-
-  if (authError || !user) {
-    throw new Error("UNAUTHORIZED");
-  }
-
-  const {
-  data: profile,
-  error: profileError,
-} = await supabase
-  .from("profiles")
-  .select("role")
-  .eq("id", user.id)
-  .maybeSingle();
-
-if (profileError) {
-  throw new Error(
-    "No se pudo validar el rol del usuario"
-  );
-}
-
-if (profile?.role !== "establishment") {
-  throw new Error(
-    "INVALID_ROLE"
-  );
-}
-
-  const { data, error } = await supabase
-    .from("establecimientos")
-    .select("id")
-    .eq("id", Number(establecimientoId))
-    .eq("usuario_id", user.id)
-    .maybeSingle();
-
-  if (error) {
-    console.error(
-      "Error validando establecimiento:",
-      error
-    );
-
-    throw new Error(
-      "No se pudo validar el establecimiento"
-    );
-  }
-
-  if (!data) {
-    throw new Error(
-      "ESTABLISHMENT_NOT_FOUND"
-    );
-  }
-
-  return data;
-}
 
   // =====================================================
   // Cargar perfiles fiscales
@@ -253,7 +253,7 @@ if (profile?.role !== "establishment") {
       const headers =
         await getAuthHeaders();
 
-        await validarEstablecimiento();
+      await validarEstablecimiento();
 
       const response = await fetch(
         "/api/orders/billing/fiscal-profiles",
@@ -270,7 +270,7 @@ if (profile?.role !== "establishment") {
       if (!response.ok) {
         throw new Error(
           data?.error ||
-            "No se pudieron cargar los perfiles fiscales"
+          "No se pudieron cargar los perfiles fiscales"
         );
       }
 
@@ -285,28 +285,28 @@ if (profile?.role !== "establishment") {
       }
 
       // Identificar el establecimiento seleccionado
-const establecimiento = establecimientos.find(
-  (est) => String(est.id) === String(establecimientoId)
-);
+      const establecimiento = establecimientos.find(
+        (est) => String(est.id) === String(establecimientoId)
+      );
 
-// Buscar primero el perfil fiscal vinculado
-const perfilVinculado = profiles.find(
-  (perfil) =>
-    perfil.id === establecimiento?.fiscal_profile_id
-);
+      // Buscar primero el perfil fiscal vinculado
+      const perfilVinculado = profiles.find(
+        (perfil) =>
+          perfil.id === establecimiento?.fiscal_profile_id
+      );
 
-// Si no tiene perfil vinculado, sugerir el predeterminado
-const perfilPredeterminado =
-  profiles.find((perfil) => perfil.es_predeterminado) ||
-  profiles[0];
+      // Si no tiene perfil vinculado, sugerir el predeterminado
+      const perfilPredeterminado =
+        profiles.find((perfil) => perfil.es_predeterminado) ||
+        profiles[0];
 
-// Priorizar siempre el perfil realmente vinculado
-const perfilInicial =
-  perfilVinculado || perfilPredeterminado;
+      // Priorizar siempre el perfil realmente vinculado
+      const perfilInicial =
+        perfilVinculado || perfilPredeterminado;
 
-setPerfilSeleccionado(perfilInicial.id);
+      setPerfilSeleccionado(perfilInicial.id);
 
-setModo("lista");
+      setModo("lista");
     } catch (err) {
       console.error(
         "Error cargando perfiles fiscales:",
@@ -324,16 +324,16 @@ setModo("lista");
       }
 
       if (
-  err instanceof Error &&
-  err.message ===
-    "ESTABLISHMENT_NOT_FOUND"
-) {
-  setError(
-    "No tienes acceso a este establecimiento."
-  );
-  setModo("error");
-  return;
-}
+        err instanceof Error &&
+        err.message ===
+        "ESTABLISHMENT_NOT_FOUND"
+      ) {
+        setError(
+          "No tienes acceso a este establecimiento."
+        );
+        setModo("error");
+        return;
+      }
 
       setError(
         err instanceof Error
@@ -345,16 +345,16 @@ setModo("lista");
     }
   }
 
- useEffect(() => {
-  cargarEstablecimientos();
-}, [establecimientoIdUrl]);
+  useEffect(() => {
+    cargarEstablecimientos();
+  }, [establecimientoIdUrl]);
 
-useEffect(() => {
-  if (cargandoEstablecimientos || !establecimientoId) return;
+  useEffect(() => {
+    if (cargandoEstablecimientos || !establecimientoId) return;
 
-  setModo("cargando");
-  cargarPerfiles();
-}, [establecimientoId, cargandoEstablecimientos]);
+    setModo("cargando");
+    cargarPerfiles();
+  }, [establecimientoId, cargandoEstablecimientos]);
   // =====================================================
   // Crear perfil fiscal
   // =====================================================
@@ -386,7 +386,7 @@ useEffect(() => {
       if (!response.ok) {
         throw new Error(
           data?.error ||
-            "No se pudo guardar el perfil fiscal"
+          "No se pudo guardar el perfil fiscal"
         );
       }
 
@@ -463,7 +463,7 @@ useEffect(() => {
       if (!response.ok) {
         throw new Error(
           data?.error ||
-            "No se pudo completar la configuración"
+          "No se pudo completar la configuración"
         );
       }
 
@@ -510,171 +510,172 @@ useEffect(() => {
   // =====================================================
 
   return (
-    <main className="min-h-screen bg-slate-50 px-5 py-8 lg:py-12">
+    <main className="min-h-screen bg-slate-50 px-3 pt-4 pb-24 md:px-5 md:pt-12 md:pb-32">
       {mostrarRegistroExitoso && (
-  <FlowGuideModal
-    title="¡Establecimiento registrado!"
-    subtitle="Guardamos correctamente la información de tu establecimiento."
-    heroLabel="Estado"
-    heroValue="Registro completado"
-    steps={[
-      {
-        emoji: "🏪",
-        title: "Conoce tu panel",
-        text: "Desde ahí podrás administrar la operación de tu establecimiento.",
-      },
-      {
-        emoji: "📦",
-        title: "Revisa tus pedidos",
-        text: "Consulta los pedidos asociados a tu establecimiento.",
-      },
-      {
-        emoji: "📲",
-        title: "Recibe y entrega",
-        text: "Dropit te guiará durante la recepción y entrega de cada paquete.",
-      },
-    ]}
-    tip="Tu panel será el punto principal para administrar la operación de tu establecimiento."
-    actions={[
-      {
-        label: "Ir al panel",
-        onClick: () => router.replace("/establecimiento/estado"),
-        variant: "primary",
-      },
-    ]}
-    onClose={() => router.replace("/establecimiento/estado")}
-  />
-)}
+        <FlowGuideModal
+          title="¡Establecimiento registrado!"
+          subtitle="Guardamos correctamente la información de tu establecimiento."
+          heroLabel="Estado"
+          heroValue="Registro completado"
+          steps={[
+            {
+              emoji: "🏪",
+              title: "Conoce tu panel",
+              text: "Desde ahí podrás administrar la operación de tu establecimiento.",
+            },
+            {
+              emoji: "📦",
+              title: "Revisa tus pedidos",
+              text: "Consulta los pedidos asociados a tu establecimiento.",
+            },
+            {
+              emoji: "📲",
+              title: "Recibe y entrega",
+              text: "Dropit te guiará durante la recepción y entrega de cada paquete.",
+            },
+          ]}
+          tip="Tu panel será el punto principal para administrar la operación de tu establecimiento."
+          actions={[
+            {
+              label: "Ir al panel",
+              onClick: () => router.replace("/establecimiento/estado"),
+              variant: "primary",
+            },
+          ]}
+          onClose={() => router.replace("/establecimiento/estado")}
+        />
+      )}
       <div className="mx-auto w-full max-w-2xl">
 
-        <div className="mb-7 text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-blue-100 bg-white shadow-sm">
-            <ReceiptText
-              size={26}
-              className="text-[#2563eb]"
-            />
+        <div className="mb-4 md:mb-6 min-w-0 rounded-2xl md:rounded-3xl border border-slate-200 bg-white p-4 md:p-8 shadow-sm">
+          <div className="flex items-center gap-3 md:gap-4">
+            <div className="flex h-11 w-11 md:h-12 md:w-12 shrink-0 items-center justify-center rounded-xl md:rounded-2xl border border-blue-100 bg-blue-50 text-[#2563eb]">
+              <ReceiptText size={22} />
+            </div>
+
+            <div className="min-w-0">
+              <p className="text-[10px] md:text-xs font-bold uppercase tracking-[0.22em] text-blue-500">
+                Configuración fiscal
+              </p>
+
+              <h1 className="mt-1 text-xl md:text-3xl font-black leading-tight tracking-tight text-[#1e3a8a]">
+                Datos fiscales
+              </h1>
+            </div>
           </div>
 
-          <p className="mt-5 text-xs font-bold uppercase tracking-[0.25em] text-blue-500">
-            CONFIGURACIÓN FISCAL
+          <p className="mt-3 md:mt-4 text-sm leading-relaxed text-slate-600">
+            Puedes registrar ahora los datos fiscales de tu establecimiento
+            o completar esta información más adelante.
           </p>
-
-          <h1 className="mt-2 text-3xl font-black tracking-tight text-[#1e3a8a]">
-            Datos fiscales
-          </h1>
-
-          <p className="mx-auto mt-3 max-w-lg text-sm leading-6 text-slate-600">
-  Puedes registrar ahora los datos fiscales de tu establecimiento
-  o completar esta información más adelante.
-</p>
         </div>
 
-{establecimientos.length > 0 && (
-  <div className="mb-5 rounded-2xl border border-blue-100 bg-blue-50 p-4">
-    <label className="mb-2 block text-sm font-semibold text-[#1e3a8a]">
-      Establecimiento
-    </label>
+        {establecimientos.length > 0 && (
+          <div className="mb-4 md:mb-5 min-w-0 rounded-xl md:rounded-2xl border border-blue-100 bg-blue-50 p-3 md:p-4">
+            <label className="mb-2 block text-xs md:text-sm font-semibold text-[#1e3a8a]">
+              Establecimiento
+            </label>
 
-    {establecimientos.length === 1 ? (
-      <p className="font-semibold text-slate-800">
-        {establecimientos[0].nombre}
-      </p>
-    ) : (
-      <select
-        value={establecimientoId}
-        onChange={(e) => {
-          setError("");
-          setEstablecimientoId(e.target.value);
-        }}
-        className="w-full rounded-xl border border-blue-200 bg-white px-4 py-3 text-sm"
-      >
-        <option value="">Selecciona un establecimiento</option>
+            {establecimientos.length === 1 ? (
+              <p className="break-words text-sm md:text-base font-semibold text-slate-800">
+                {establecimientos[0].nombre}
+              </p>
+            ) : (
+              <select
+                value={establecimientoId}
+                onChange={(e) => {
+                  setError("");
+                  setEstablecimientoId(e.target.value);
+                }}
+                className="h-11 md:h-12 w-full min-w-0 rounded-xl border border-blue-200 bg-white px-3 md:px-4 text-base md:text-sm"
+              >
+                <option value="">Selecciona un establecimiento</option>
 
-        {establecimientos.map((est) => (
-          <option key={est.id} value={String(est.id)}>
-            {est.nombre}
-          </option>
-        ))}
-      </select>
-    )}
+                {establecimientos.map((est) => (
+                  <option key={est.id} value={String(est.id)}>
+                    {est.nombre}
+                  </option>
+                ))}
+              </select>
+            )}
 
-    {establecimientoActual && (
-      <p className="mt-2 text-xs text-slate-600">
-        {establecimientoActual.fiscal_profile_id
-          ? "Este establecimiento tiene un perfil fiscal vinculado."
-          : "Este establecimiento todavía no tiene un perfil fiscal vinculado."}
-      </p>
-    )}
-  </div>
-)}
+            {establecimientoActual && (
+              <p className="mt-2 text-xs text-slate-600">
+                {establecimientoActual.fiscal_profile_id
+                  ? "Este establecimiento tiene un perfil fiscal vinculado."
+                  : "Este establecimiento todavía no tiene un perfil fiscal vinculado."}
+              </p>
+            )}
+          </div>
+        )}
 
-        <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+        <div className="min-w-0 rounded-2xl md:rounded-3xl border border-slate-200 bg-white p-4 md:p-7 shadow-sm">
 
-          <div className="mb-6 flex items-start gap-3 rounded-2xl border border-blue-100 bg-blue-50 p-4">
+          <div className="mb-4 md:mb-6 flex min-w-0 items-start gap-3 rounded-xl md:rounded-2xl border border-blue-100 bg-blue-50 p-3 md:p-4">
             <ShieldCheck
               size={20}
               className="mt-0.5 shrink-0 text-[#2563eb]"
             />
 
-            <div>
-              <p className="font-semibold text-[#1e3a8a]">
-  Información fiscal
-</p>
+            <div className="min-w-0">
+              <p className="text-sm md:text-base font-semibold text-[#1e3a8a]">
+                Información fiscal
+              </p>
 
-<p className="mt-1 text-sm leading-5 text-slate-600">
-  Estos datos se utilizarán para la facturación y configuración
-  fiscal relacionada con los servicios de tu establecimiento.
-</p>
+              <p className="mt-1 text-xs md:text-sm leading-relaxed text-slate-600">
+                Estos datos se utilizarán para la facturación y configuración
+                fiscal relacionada con los servicios de tu establecimiento.
+              </p>
             </div>
           </div>
 
           {error && (
-            <div className="mb-5 rounded-xl border border-red-200 bg-red-50 p-3 text-sm font-medium text-red-700">
+            <div className="mb-3 md:mb-5 min-w-0 break-words rounded-xl border border-red-200 bg-red-50 p-3 text-xs md:text-sm font-medium text-red-700">
               {error}
             </div>
           )}
 
           {modo === "error" || modo === "seleccionar" ? null : modo === "crear" ? (
-  <>
-    <FiscalProfileForm
-      nuevoPerfilFiscal={
-        nuevoPerfilFiscal
-      }
-      setNuevoPerfilFiscal={
-        setNuevoPerfilFiscal
-      }
-      guardandoPerfilFiscal={
-        guardandoPerfil
-      }
-      crearPerfilFiscal={
-        crearPerfilFiscal
-      }
-      onVolver={() => {
-        if (perfiles.length > 0) {
-          setModo("lista");
-        } else {
-          router.back();
-        }
-      }}
-    />
+            <>
+              <FiscalProfileForm
+                nuevoPerfilFiscal={
+                  nuevoPerfilFiscal
+                }
+                setNuevoPerfilFiscal={
+                  setNuevoPerfilFiscal
+                }
+                guardandoPerfilFiscal={
+                  guardandoPerfil
+                }
+                crearPerfilFiscal={
+                  crearPerfilFiscal
+                }
+                onVolver={() => {
+                  if (perfiles.length > 0) {
+                    setModo("lista");
+                  } else {
+                    router.back();
+                  }
+                }}
+              />
 
-    {perfiles.length === 0 && (
-      <div className="mt-5 border-t border-slate-100 pt-5 text-center">
-        <button
-          type="button"
-          onClick={() => setMostrarRegistroExitoso(true)}
-          className="text-sm font-semibold text-slate-500 transition hover:text-[#1e3a8a]"
-        >
-          Omitir por ahora
-        </button>
+              {perfiles.length === 0 && (
+                <div className="mt-5 border-t border-slate-100 pt-5 text-center">
+                  <button
+                    type="button"
+                    onClick={() => setMostrarRegistroExitoso(true)}
+                    className="text-sm font-semibold text-slate-500 transition hover:text-[#1e3a8a]"
+                  >
+                    Omitir por ahora
+                  </button>
 
-        <p className="mt-2 text-xs leading-5 text-slate-400">
-          Podrás completar tus datos fiscales más adelante desde tu cuenta.
-        </p>
-      </div>
-    )}
-  </>
-) : (
+                  <p className="mt-2 text-xs leading-5 text-slate-400">
+                    Podrás completar tus datos fiscales más adelante desde tu cuenta.
+                  </p>
+                </div>
+              )}
+            </>
+          ) : (
             <>
               <div>
                 <p className="text-sm font-semibold text-slate-700">
@@ -716,18 +717,18 @@ useEffect(() => {
               </Button>
 
               <div className="mt-4 text-center">
-  <button
-    type="button"
-    onClick={() => setMostrarRegistroExitoso(true)}
-    className="text-sm font-semibold text-slate-500 transition hover:text-[#1e3a8a]"
-  >
-    Omitir por ahora
-  </button>
+                <button
+                  type="button"
+                  onClick={() => setMostrarRegistroExitoso(true)}
+                  className="text-sm font-semibold text-slate-500 transition hover:text-[#1e3a8a]"
+                >
+                  Omitir por ahora
+                </button>
 
-  <p className="mt-2 text-xs leading-5 text-slate-400">
-    Podrás completar tus datos fiscales más adelante desde tu cuenta.
-  </p>
-</div>
+                <p className="mt-2 text-xs leading-5 text-slate-400">
+                  Podrás completar tus datos fiscales más adelante desde tu cuenta.
+                </p>
+              </div>
 
               <div className="mt-6 border-t border-slate-100 pt-6">
                 <Button

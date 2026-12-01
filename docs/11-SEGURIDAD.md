@@ -6,7 +6,7 @@
 >
 > Estado: Oficial
 >
-> Última actualización: 18/09/2026
+> Última actualización: 01/12/2026
 
 ---
 
@@ -211,3 +211,7 @@ Los webhooks verifican `stripe-signature` con `STRIPE_WEBHOOK_SECRET`. La acredi
 - La RPC es `SECURITY DEFINER`, con `search_path = public`; `PUBLIC` y `anon` no tienen `EXECUTE`, y `authenticated` sí.
 - Manipular `?role=` no cambia el rol de una cuenta existente: `/post-login` prioriza siempre `profiles.role`.
 - La ruta histórica `/seleccionar-rol` fue eliminada para evitar autoasignación de roles desde el cliente.
+
+# Recuperación de contraseña — corrección 01/12/2026
+
+En `app/update-password/page.tsx` se elimina la impresión de la sesión (incluidos posibles tokens) y la consulta utilizada exclusivamente para ese registro. Se elimina la confirmación artificial por timeout de ocho segundos: sólo se informa éxito tras respuesta sin error de `supabase.auth.updateUser`. Se impide reenvío durante carga o tras confirmación. No se modifican políticas, RPC, cookies ni configuración de Supabase. Pendiente probar recuperación real, cierre de sesión, errores y espera prolongada; no se declara auditoría integral de seguridad.

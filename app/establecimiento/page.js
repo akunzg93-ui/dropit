@@ -707,24 +707,24 @@ setHorariosSemana(horariosIniciales);
     });
 
   return (
-    <div className="min-h-screen bg-slate-50 px-5 py-12">
-      <div className="max-w-6xl mx-auto space-y-8">
-        <section className="bg-white border border-slate-200 rounded-3xl p-7 md:p-10 shadow-sm">
-          <div>
-            <p className="text-xs uppercase tracking-[0.22em] text-slate-400 font-semibold">
-              Logística fácil y sin dramas
-            </p>
+    <div className="min-h-screen bg-slate-50 px-3 py-4 md:px-5 md:py-12">
+  <div className="max-w-6xl mx-auto space-y-4 md:space-y-8">
+    <section className="bg-white border border-slate-200 rounded-2xl md:rounded-3xl p-4 md:p-10 shadow-sm">
+      <div>
+        <p className="text-[10px] md:text-xs uppercase tracking-[0.22em] text-slate-400 font-semibold">
+          Logística fácil y sin dramas
+        </p>
 
-            <h1 className="text-4xl md:text-5xl font-bold text-[#1e3a8a] mt-3 leading-tight">
-              Registro de establecimientos <span className="inline-block">🏪</span>
-            </h1>
+        <h1 className="text-2xl md:text-5xl font-bold text-[#1e3a8a] mt-2 md:mt-3 leading-tight">
+          Registro de establecimientos <span className="inline-block">🏪</span>
+        </h1>
 
-            <p className="text-slate-600 mt-4 max-w-2xl text-lg">
-              Configura tus ubicaciones, horarios y capacidades para recibir
-              paquetes en Dropit.
-            </p>
-          </div>
-        </section>
+        <p className="text-slate-600 mt-2 md:mt-4 max-w-2xl text-sm md:text-lg">
+          Configura tus ubicaciones, horarios y capacidades para recibir
+          paquetes en Dropit.
+        </p>
+      </div>
+    </section>
 
         {mensaje && (
           <div
@@ -741,17 +741,17 @@ setHorariosSemana(horariosIniciales);
         )}
 
         {!editandoId && pasoRegistro === 1 && (
-  <section className="bg-white border border-slate-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
+  <section className="min-w-0 bg-white border border-slate-200 rounded-2xl md:rounded-3xl p-4 md:p-8 shadow-sm space-y-4 md:space-y-6">
     <div>
       <p className="text-xs uppercase tracking-[0.2em] text-slate-400 font-semibold">
         Paso 1 de 2
       </p>
 
-      <h2 className="text-2xl md:text-3xl font-bold text-[#1e3a8a] mt-2">
-        ¿Dónde está tu establecimiento?
-      </h2>
+      <h2 className="text-xl md:text-3xl font-bold text-[#1e3a8a] mt-2">
+  ¿Dónde está tu establecimiento?
+</h2>
 
-      <p className="text-slate-500 mt-2 max-w-2xl">
+<p className="text-sm md:text-base text-slate-500 mt-2 max-w-2xl">
         Busca la dirección o selecciona el punto exacto en el mapa.
         Usaremos esta ubicación para que vendedores y clientes sepan dónde
         entregar y recoger sus paquetes.
@@ -803,7 +803,7 @@ setHorariosSemana(horariosIniciales);
       </div>
     </div>
 
-    <div className="relative z-0 h-[320px] md:h-[420px] w-full rounded-3xl overflow-hidden border border-blue-100 shadow-sm ring-1 ring-blue-50">
+    <div className="relative z-0 h-[280px] md:h-[420px] w-full min-w-0 rounded-xl md:rounded-3xl overflow-hidden border border-blue-100 shadow-sm ring-1 ring-blue-50">
       <MapaEstablecimientos
         establecimientos={establecimientos}
         selectedPoint={selectedPoint}
@@ -842,20 +842,20 @@ setHorariosSemana(horariosIniciales);
         {(editandoId || pasoRegistro === 2) && (
 <section
   ref={formRef}
-  className="bg-white border border-slate-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-8"
+  className="min-w-0 bg-white border border-slate-200 rounded-2xl md:rounded-3xl p-4 md:p-8 shadow-sm space-y-4 md:space-y-8"
 >
          <div>
   <p className="text-xs uppercase tracking-[0.2em] text-slate-400 font-semibold">
     {editandoId ? "Editar establecimiento" : "Paso 2 de 2"}
   </p>
 
-  <h2 className="text-2xl md:text-3xl font-bold text-[#1e3a8a] mt-2">
-    {editandoId
-      ? "Información del establecimiento"
-      : "Ahora cuéntanos sobre tu establecimiento"}
-  </h2>
+  <h2 className="text-xl md:text-3xl font-bold text-[#1e3a8a] mt-2">
+  {editandoId
+    ? "Información del establecimiento"
+    : "Ahora cuéntanos sobre tu establecimiento"}
+</h2>
 
-  <p className="text-slate-500 mt-2">
+<p className="text-sm md:text-base text-slate-500 mt-2">
     {editandoId
       ? "Modifica los datos necesarios y guarda los cambios cuando termines."
       : "Completa los siguientes datos para terminar de registrar tu establecimiento."}
@@ -863,7 +863,7 @@ setHorariosSemana(horariosIniciales);
 </div>
 
 {!editandoId && (
-  <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-4">
+  <div className="rounded-xl md:rounded-2xl border border-emerald-200 bg-emerald-50 px-3 py-3 md:px-5 md:py-4">
     <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div>
         <p className="font-semibold text-emerald-800">
@@ -918,7 +918,7 @@ setHorariosSemana(horariosIniciales);
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-5">
+          <form onSubmit={handleSubmit} className="space-y-4 md:space-y-5">
            
             <InputDropit
   label="Nombre del establecimiento"
@@ -972,7 +972,7 @@ setHorariosSemana(horariosIniciales);
             <div>
             
 
-              <div className="mt-6 rounded-3xl border border-blue-100 bg-blue-50/30 p-4 md:p-6">
+              <div className="min-w-0 mt-3 md:mt-6 rounded-xl md:rounded-3xl border border-blue-100 bg-blue-50/30 p-3 md:p-6">
   <HorariosEstablecimiento
     value={horariosSemana}
     onChange={setHorariosSemana}
@@ -980,27 +980,27 @@ setHorariosSemana(horariosIniciales);
 </div>
             </div>
 
-            <div className="rounded-3xl border border-blue-100 bg-slate-50 p-5 text-sm text-slate-600 space-y-1">
-              <p className="font-bold text-[#1e3a8a]">Tipos de paquete</p>
-              <p>Paquete pequeño: hasta 3 kg · máx 40 cm por lado</p>
-              <p>Paquete mediano: hasta 10 kg · máx 70 cm por lado</p>
-            </div>
+            <div className="rounded-xl md:rounded-3xl border border-blue-100 bg-slate-50 p-3 md:p-5 text-xs md:text-sm text-slate-600 space-y-1">
+  <p className="font-bold text-[#1e3a8a]">Tipos de paquete</p>
+  <p>Paquete pequeño: hasta 3 kg · máx 40 cm por lado</p>
+  <p>Paquete mediano: hasta 10 kg · máx 70 cm por lado</p>
+</div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <InputDropit
-                label="Capacidad paquetes pequeños"
-                type="number"
-                value={capSmall}
-                onChange={setCapSmall}
-              />
+<div className="grid grid-cols-2 gap-3 md:gap-5">
+  <InputDropit
+    label="Capacidad paquetes pequeños"
+    type="number"
+    value={capSmall}
+    onChange={setCapSmall}
+  />
 
-              <InputDropit
-                label="Capacidad paquetes medianos"
-                type="number"
-                value={capMedium}
-                onChange={setCapMedium}
-              />
-            </div>
+  <InputDropit
+    label="Capacidad paquetes medianos"
+    type="number"
+    value={capMedium}
+    onChange={setCapMedium}
+  />
+</div>
 
             <button
               type="submit"
@@ -1089,20 +1089,22 @@ function InputDropit({
   type = "text",
 }) {
   return (
-    <div>
-      <label className="block text-sm font-semibold mb-2 text-slate-700">
+    <div className="min-w-0">
+      <label className="block text-xs md:text-sm font-semibold mb-1.5 md:mb-2 text-slate-700">
         {label}
       </label>
 
       <input
         type={type}
-        className="w-full h-12 rounded-xl border border-slate-300 bg-white px-4 focus:ring-2 focus:ring-blue-100 focus:outline-none"
+        className="w-full min-w-0 h-11 md:h-12 rounded-xl border border-slate-300 bg-white px-3 md:px-4 text-base focus:ring-2 focus:ring-blue-100 focus:outline-none"
         placeholder={placeholder}
         value={value}
         onChange={(e) => onChange(e.target.value)}
       />
 
-      {helper && <p className="text-xs text-slate-500 mt-2">{helper}</p>}
+      {helper && (
+        <p className="text-xs text-slate-500 mt-2">{helper}</p>
+      )}
     </div>
   );
 }

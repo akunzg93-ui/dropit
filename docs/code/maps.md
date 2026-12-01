@@ -60,3 +60,7 @@ En mapas embebidos dentro de páginas de tracking, `scrollWheelZoom` permanece d
 - Los marcadores se indexan por `uuid || id` en una referencia. Los cambios de selección actualizan sólo los iconos afectados; el callback de selección se mantiene mediante referencia. El grupo se reconstruye cuando cambia el conjunto de establecimientos y se limpia al desmontar.
 - Crear pedido memoriza el conjunto filtrado con `useMemo`; el mapa recibe todos los resultados filtrados, no sólo las diez tarjetas visibles.
 - Validado visualmente en móvil. No hay benchmark de miles de puntos ni consultas por viewport; la agrupación es del lado cliente y no reduce por sí misma la descarga desde Supabase.
+
+## Mobile V3 — selección del cliente (01/12/2026)
+
+`app/comprador/page.js` habilita `agruparMarcadores` y pasa el conjunto filtrado completo y la selección única. La lista visible se limita progresivamente de diez en diez, sin paginación de servidor. Se conserva orden por distancia y filtro de zona. Validar comportamiento de selección desde marcadores en QA; no se declara probado. El registro de establecimiento mantiene su mapa de ubicación; revisar tamaño en edición. No se añaden dependencias ni consultas geográficas nuevas.

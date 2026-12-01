@@ -6,7 +6,7 @@
 >
 > Estado: En construcción
 >
-> Última actualización: 29/11/2026
+> Última actualización: 01/12/2026
 
 ---
 
@@ -310,3 +310,7 @@ Archivos modificados:
 - El indicador «Predeterminado» usa actualmente `defaultsAplicados && activo`, por lo que puede marcar candidatos nuevos como habituales. Corregir con pertenencia a `establecimientosPredeterminados`; revisar reinicio de estados nuevos tras crear pedido.
 - Revisar detalle/drawer de pedidos, descarga de etiqueta con URL local, Protección Dropit, Stripe móvil, OAuth y PWA instalada. La prueba visual y compilación local no sustituyen QA funcional.
 - Escalabilidad aplazada: `select("*")`, consulta global de horarios, filtro local y paginación visual siguen vigentes. Confirmar límite de filas y evitar truncamiento. Los índices de horarios por UUID y defaults por vendedor ya existen; no hay índice específico de evaluaciones por evaluado/tipo. Revisar `StarsPromedio` antes de decidir cambios. No se modificó Supabase.
+
+## Ajustes compartidos — 01/12/2026
+
+Registro y LoginCard homologados; se elimina el párrafo legal redundante del registro, conservando checkbox obligatorio, enlaces y metadata. FlowGuideModal y perfiles fiscales compartidos requieren regresión en vendedor. El diff de `crear-pedido/page.jsx` revisado corresponde a formato, sin cambios funcionales. Se mantienen pendientes de Mobile V1; escalabilidad y auditoría de formato se retoman después de Google Play.

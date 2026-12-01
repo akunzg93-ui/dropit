@@ -359,11 +359,11 @@ const consultarPedido = async () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-slate-50 px-5 py-12">
+    <div className="min-h-screen bg-slate-50 px-3 py-4 md:px-5 md:py-12">
 
 {qrExitoso && (
   <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 px-4 backdrop-blur-sm">
-    <div className="w-full max-w-sm rounded-3xl border border-emerald-200 bg-white p-8 text-center shadow-2xl">
+    <div className="w-full max-w-sm rounded-2xl md:rounded-3xl border border-emerald-200 bg-white p-5 md:p-8 text-center shadow-2xl">
       <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-emerald-50 text-5xl">
         ✓
       </div>
@@ -381,9 +381,9 @@ const consultarPedido = async () => {
       
       {showDelivered && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4 backdrop-blur-sm">
-          <div className="w-full max-w-md space-y-5 rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-2xl">
+          <div className="w-full max-w-md space-y-4 md:space-y-5 rounded-2xl md:rounded-3xl border border-slate-200 bg-white p-5 md:p-8 text-center shadow-2xl">
             <div
-              className={`mx-auto flex h-20 w-20 items-center justify-center rounded-full text-4xl ${
+              className={`mx-auto flex h-16 w-16 md:h-20 md:w-20 items-center justify-center rounded-full text-3xl md:text-4xl ${
                 esDevolucion ? "bg-orange-50" : "bg-blue-50"
               }`}
             >
@@ -415,7 +415,7 @@ const consultarPedido = async () => {
 
       {showEvaluation && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4 backdrop-blur-sm">
-          <div className="relative w-full max-w-md space-y-6 rounded-3xl border border-slate-200 bg-white p-7 shadow-2xl">
+          <div className="relative w-full max-w-md max-h-[85dvh] overflow-y-auto space-y-4 md:space-y-6 rounded-2xl md:rounded-3xl border border-slate-200 bg-white p-4 md:p-7 shadow-2xl">
             <button
               type="button"
               onClick={() => setShowEvaluation(false)}
@@ -425,20 +425,20 @@ const consultarPedido = async () => {
             </button>
 
             <div className="text-center">
-              <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-blue-50 text-4xl">
-                ⭐
-              </div>
+              <div className="mx-auto flex h-14 w-14 md:h-20 md:w-20 items-center justify-center rounded-full bg-blue-50 text-2xl md:text-4xl">
+              ⭐
+             </div>
 
-              <h2 className="mt-4 text-2xl font-bold text-[#1e3a8a]">
-                ¿Cómo fue tu experiencia?
-              </h2>
+              <h2 className="mt-3 md:mt-4 text-xl md:text-2xl font-bold text-[#1e3a8a]">
+  ¿Cómo fue tu experiencia?
+             </h2>
 
               <p className="mt-2 text-sm text-slate-500">
                 Tu evaluación ayuda a mejorar la calidad de Dropit.
               </p>
             </div>
 
-            <div className="flex justify-center gap-2">
+            <div className="flex justify-center gap-1 md:gap-2">
               {[1, 2, 3, 4, 5].map((numero) => (
                 <button
                   key={numero}
@@ -450,7 +450,7 @@ const consultarPedido = async () => {
                       : "text-slate-300"
                   }`}
                 >
-                  <span className="text-5xl">★</span>
+                  <span className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-4xl md:text-5xl">★</span>
                 </button>
               ))}
             </div>
@@ -480,7 +480,7 @@ const consultarPedido = async () => {
                         setQuickTags([...quickTags, tag]);
                       }
                     }}
-                    className={`rounded-full border px-4 py-2 text-sm transition ${
+                    className={`rounded-full border px-3 md:px-4 py-2 text-xs md:text-sm transition ${
                       active
                         ? "border-[#2563eb] bg-[#2563eb] text-white"
                         : "border-slate-200 bg-slate-100 text-slate-600 hover:bg-slate-200"
@@ -508,7 +508,7 @@ const consultarPedido = async () => {
                 setComentario(event.target.value)
               }
               placeholder="Comentario opcional..."
-              className="min-h-[110px] w-full rounded-2xl border border-slate-200 p-4 text-sm transition focus:outline-none focus:ring-2 focus:ring-blue-100"
+              className="min-h-[80px] md:min-h-[110px] w-full rounded-xl md:rounded-2xl border border-slate-200 p-3 md:p-4 text-base md:text-sm transition focus:outline-none focus:ring-2 focus:ring-blue-100"
             />
 
             <button
@@ -525,35 +525,35 @@ const consultarPedido = async () => {
         </div>
       )}
 
-      <div className="mx-auto max-w-4xl space-y-8">
-        <section className="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm md:p-10">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-400">
-              Logística fácil y sin dramas
-            </p>
+      <div className="mx-auto max-w-4xl space-y-4 md:space-y-8">
+        <section className="rounded-2xl md:rounded-3xl border border-slate-200 bg-white p-4 shadow-sm md:p-10">
+  <div>
+    <p className="text-[10px] md:text-xs font-semibold uppercase tracking-[0.22em] text-slate-400">
+      Logística fácil y sin dramas
+    </p>
 
-            <h1
-              className={`mt-3 text-4xl font-bold leading-tight md:text-5xl ${
-                esDevolucion
-                  ? "text-orange-700"
-                  : "text-[#1e3a8a]"
-              }`}
-            >
-              {esDevolucion
-                ? "Entrega de devolución ↩️"
-                : "Entrega de pedido 📦"}
-            </h1>
+    <h1
+      className={`mt-2 md:mt-3 text-2xl font-bold leading-tight md:text-5xl ${
+        esDevolucion
+          ? "text-orange-700"
+          : "text-[#1e3a8a]"
+      }`}
+    >
+      {esDevolucion
+        ? "Entrega de devolución ↩️"
+        : "Entrega de pedido 📦"}
+    </h1>
 
-            <p className="mt-4 max-w-2xl text-lg text-slate-600">
-              {esDevolucion
-                ? "Escanea el QR o ingresa el código de devolución del vendedor para confirmar que recuperó el paquete."
-                : "Escanea el QR del cliente o ingresa el código manual para confirmar la entrega final del paquete."}
-            </p>
-          </div>
-        </section>
+    <p className="mt-2 md:mt-4 max-w-2xl text-sm md:text-lg text-slate-600">
+      {esDevolucion
+        ? "Escanea el QR o ingresa el código de devolución del vendedor para confirmar que recuperó el paquete."
+        : "Escanea el QR del cliente o ingresa el código manual para confirmar la entrega final del paquete."}
+    </p>
+  </div>
+</section>
 
-        <section className="space-y-8 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:p-8">
-          <div className="grid grid-cols-2 gap-2 rounded-2xl bg-slate-100 p-1.5">
+        <section className="min-w-0 space-y-4 md:space-y-8 rounded-2xl md:rounded-3xl border border-slate-200 bg-white p-4 shadow-sm md:p-8">
+            <div className="grid grid-cols-2 gap-1.5 md:gap-2 rounded-xl md:rounded-2xl bg-slate-100 p-1">
             <button
               type="button"
               onClick={() => void cambiarModo("cliente")}
@@ -569,7 +569,7 @@ const consultarPedido = async () => {
             <button
               type="button"
               onClick={() => void cambiarModo("devolucion")}
-              className={`rounded-xl px-3 py-3 text-sm font-semibold transition md:px-4 ${
+              className={`min-h-[44px] rounded-lg md:rounded-xl px-2 py-2 md:py-3 text-xs md:text-sm font-semibold transition md:px-4 ${
                 modo === "devolucion"
                   ? "bg-white text-orange-700 shadow-sm"
                   : "text-slate-500 hover:text-slate-700"
@@ -580,12 +580,12 @@ const consultarPedido = async () => {
           </div>
 
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
+            <p className="text-[10px] md:text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
               Paso 1
             </p>
 
             <h2
-              className={`mt-2 text-2xl font-bold md:text-3xl ${
+              className={`mt-2 text-xl font-bold md:text-3xl ${
                 esDevolucion
                   ? "text-orange-700"
                   : "text-[#1e3a8a]"
@@ -596,7 +596,7 @@ const consultarPedido = async () => {
                 : "Validar entrega"}
             </h2>
 
-            <p className="mt-2 text-slate-500">
+            <p className="mt-2 text-sm md:text-base text-slate-500">
               {esDevolucion
                 ? "Captura el folio y código de devolución presentado por el vendedor antes de entregar el paquete."
                 : "Escanea el QR del cliente o captura el folio y código de entrega para revisar el resumen antes de entregar el paquete."}
@@ -604,7 +604,7 @@ const consultarPedido = async () => {
           </div>
 
           {!pedido && (
-            <div className="space-y-5">
+            <div className="space-y-3 md:space-y-5">
               <button
                 type="button"
                 onClick={
@@ -628,13 +628,17 @@ const consultarPedido = async () => {
               </button>
 
               <div
-                id="qr-reader"
-                className={`w-full overflow-hidden rounded-3xl border shadow-sm ring-1 ${
-                  esDevolucion
-                    ? "border-orange-100 ring-orange-50"
-                    : "border-blue-100 ring-blue-50"
-                }`}
-              />
+  id="qr-reader"
+  className={`w-full min-w-0 overflow-hidden rounded-xl md:rounded-3xl ${
+    scannerActivo
+      ? `border shadow-sm ring-1 ${
+          esDevolucion
+            ? "border-orange-100 ring-orange-50"
+            : "border-blue-100 ring-blue-50"
+        }`
+      : ""
+  }`}
+/>
 
               <div className="flex items-center gap-4">
                 <div className="h-px flex-1 bg-slate-200" />
@@ -646,43 +650,43 @@ const consultarPedido = async () => {
                 <div className="h-px flex-1 bg-slate-200" />
               </div>
 
-              <div className="grid gap-5">
-                <input
-                  className={`h-12 w-full rounded-xl border bg-white px-4 uppercase focus:outline-none focus:ring-2 ${
-                    esDevolucion
-                      ? "border-orange-200 focus:ring-orange-100"
-                      : "border-slate-300 focus:ring-blue-100"
-                  }`}
-                  placeholder="EW-XXXXXXX"
-                  value={folio}
-                  onChange={(event) =>
-                    setFolio(
-                      event.target.value.toUpperCase()
-                    )
-                  }
-                />
+             <div className="grid gap-3 md:gap-5">
+  <input
+    className={`h-11 md:h-12 w-full min-w-0 rounded-xl border bg-white px-3 md:px-4 text-base uppercase focus:outline-none focus:ring-2 ${
+      esDevolucion
+        ? "border-orange-200 focus:ring-orange-100"
+        : "border-slate-300 focus:ring-blue-100"
+    }`}
+    placeholder="EW-XXXXXXXX"
+    value={folio}
+    onChange={(event) =>
+      setFolio(
+        event.target.value.toUpperCase()
+      )
+    }
+  />
 
-                <input
-                  className={`h-12 w-full rounded-xl border bg-white px-4 focus:outline-none focus:ring-2 ${
-                    esDevolucion
-                      ? "border-orange-200 focus:ring-orange-100"
-                      : "border-slate-300 focus:ring-blue-100"
-                  }`}
-                  placeholder={
-                    esDevolucion
-                      ? "Código de devolución (6 dígitos)"
-                      : "Código de entrega (6 dígitos)"
-                  }
-                  inputMode="numeric"
-                  maxLength={6}
-                  value={codigo}
-                  onChange={(event) =>
-                    setCodigo(
-                      event.target.value.replace(/\D/g, "")
-                    )
-                  }
-                />
-              </div>
+  <input
+    className={`h-11 md:h-12 w-full min-w-0 rounded-xl border bg-white px-3 md:px-4 text-base focus:outline-none focus:ring-2 ${
+      esDevolucion
+        ? "border-orange-200 focus:ring-orange-100"
+        : "border-slate-300 focus:ring-blue-100"
+    }`}
+    placeholder={
+      esDevolucion
+        ? "Código de devolución (6 dígitos)"
+        : "Código de entrega (6 dígitos)"
+    }
+    inputMode="numeric"
+    maxLength={6}
+    value={codigo}
+    onChange={(event) =>
+      setCodigo(
+        event.target.value.replace(/\D/g, "")
+      )
+    }
+  />
+</div>
 
               <button
                 type="button"
@@ -704,14 +708,14 @@ const consultarPedido = async () => {
           )}
 
           {pedido && (
-            <div className="space-y-6">
-              <div
-                className={`rounded-3xl border p-5 shadow-sm ${
-                  esDevolucion
-                    ? "border-orange-100 bg-orange-50"
-                    : "border-blue-100 bg-blue-50"
-                }`}
-              >
+  <div className="space-y-3 md:space-y-6">
+    <div
+      className={`rounded-xl md:rounded-3xl border p-3 md:p-5 shadow-sm ${
+        esDevolucion
+          ? "border-orange-100 bg-orange-50"
+          : "border-blue-100 bg-blue-50"
+      }`}
+    >
                 <p
                   className={`text-xs font-semibold uppercase tracking-[0.2em] ${
                     esDevolucion
@@ -725,7 +729,7 @@ const consultarPedido = async () => {
                 </p>
 
                 <h3
-                  className={`mt-2 text-xl font-bold ${
+                  className={`mt-2 text-lg md:text-xl font-bold ${
                     esDevolucion
                       ? "text-orange-700"
                       : "text-[#1e3a8a]"
@@ -734,7 +738,7 @@ const consultarPedido = async () => {
                   Resumen del paquete
                 </h3>
 
-                <div className="mt-4 grid gap-3 text-sm">
+                <div className="mt-3 md:mt-4 grid gap-2 md:gap-3 text-sm">
                   <InfoRow
                     label="Folio"
                     value={pedido.folio}
@@ -801,39 +805,39 @@ const consultarPedido = async () => {
           )}
         </section>
 
-        <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm md:p-6">
-          <div className="flex items-start gap-3">
-            <div
-              className={`flex h-10 w-10 items-center justify-center rounded-2xl text-xl ${
-                esDevolucion
-                  ? "bg-orange-50"
-                  : "bg-blue-50"
-              }`}
-            >
-              🛡️
-            </div>
+        <section className="rounded-2xl md:rounded-3xl border border-slate-200 bg-white p-3 shadow-sm md:p-6">
+  <div className="flex items-start gap-3">
+    <div
+      className={`flex shrink-0 h-9 w-9 md:h-10 md:w-10 items-center justify-center rounded-xl md:rounded-2xl text-lg md:text-xl ${
+        esDevolucion
+          ? "bg-orange-50"
+          : "bg-blue-50"
+      }`}
+    >
+      🛡️
+    </div>
 
-            <div>
-              <h3
-                className={`font-bold ${
-                  esDevolucion
-                    ? "text-orange-700"
-                    : "text-[#1e3a8a]"
-                }`}
-              >
-                {esDevolucion
-                  ? "Buenas prácticas de devolución"
-                  : "Buenas prácticas de entrega"}
-              </h3>
+    <div className="min-w-0">
+      <h3
+        className={`text-sm md:text-base font-bold ${
+          esDevolucion
+            ? "text-orange-700"
+            : "text-[#1e3a8a]"
+        }`}
+      >
+        {esDevolucion
+          ? "Buenas prácticas de devolución"
+          : "Buenas prácticas de entrega"}
+      </h3>
 
-              <p className="mt-1 text-sm text-slate-600">
-                {esDevolucion
-                  ? "Entrega la devolución únicamente cuando el vendedor presente un folio y código válidos. Si algo no coincide, no confirmes la entrega."
-                  : "Entrega únicamente paquetes con folio y código válidos. Si algo no coincide, no confirmes la entrega y contacta al equipo Dropit."}
-              </p>
-            </div>
-          </div>
-        </section>
+      <p className="mt-1 text-xs md:text-sm text-slate-600">
+        {esDevolucion
+          ? "Entrega la devolución únicamente cuando el vendedor presente un folio y código válidos. Si algo no coincide, no confirmes la entrega."
+          : "Entrega únicamente paquetes con folio y código válidos. Si algo no coincide, no confirmes la entrega y contacta al equipo Dropit."}
+      </p>
+    </div>
+  </div>
+</section>
       </div>
     </div>
   );
@@ -852,15 +856,17 @@ function InfoRow({
 
   return (
     <div
-      className={`flex items-start justify-between gap-4 rounded-2xl border bg-white px-4 py-3 ${
+      className={`flex items-start justify-between gap-3 md:gap-4 rounded-xl md:rounded-2xl border bg-white px-3 py-2.5 md:px-4 md:py-3 ${
         esDevolucion
           ? "border-orange-100"
           : "border-blue-100"
       }`}
     >
-      <span className="text-slate-500">{label}</span>
+      <span className="shrink-0 text-xs md:text-sm text-slate-500">
+        {label}
+      </span>
 
-      <span className="text-right font-semibold text-slate-900">
+      <span className="min-w-0 break-words text-right text-sm font-semibold text-slate-900">
         {value || "—"}
       </span>
     </div>

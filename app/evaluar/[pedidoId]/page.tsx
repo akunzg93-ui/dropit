@@ -179,7 +179,7 @@ export default function EvaluarPage() {
     setValue: (value: number) => void
   ) {
     return (
-      <div className="mb-2 flex justify-center gap-2">
+      <div className="mb-2 flex items-center justify-center gap-0.5 sm:gap-2">
         {[1, 2, 3, 4, 5].map((numero) => (
           <button
             key={numero}
@@ -187,7 +187,7 @@ export default function EvaluarPage() {
             onClick={() => setValue(numero)}
             disabled={success || loading}
             aria-label={`Calificar con ${numero} estrellas`}
-            className={`cursor-pointer text-4xl transition hover:scale-110 disabled:cursor-default ${
+            className={`flex h-11 w-11 min-w-0 shrink-0 items-center justify-center cursor-pointer rounded-lg text-4xl md:text-5xl transition hover:scale-110 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 disabled:cursor-default ${
               numero <= value
                 ? "text-amber-400"
                 : "text-slate-300"
@@ -202,8 +202,8 @@ export default function EvaluarPage() {
 
   if (cargandoPedido) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50 px-5">
-        <div className="rounded-2xl border border-slate-200 bg-white px-8 py-6 text-slate-600 shadow-sm">
+      <div className="flex min-h-[100dvh] items-center justify-center bg-slate-50 px-3 py-4 md:px-5">
+        <div className="rounded-xl md:rounded-2xl border border-slate-200 bg-white px-5 py-4 md:px-8 md:py-6 text-sm md:text-base text-slate-600 shadow-sm">
           Cargando evaluación...
         </div>
       </div>
@@ -212,11 +212,11 @@ export default function EvaluarPage() {
 
   if (errorCarga || !pedido) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50 px-5">
-        <div className="w-full max-w-md rounded-3xl border border-red-200 bg-white p-8 text-center shadow-lg">
-          <div className="text-4xl">⚠️</div>
+      <div className="flex min-h-[100dvh] items-center justify-center bg-slate-50 px-3 py-4 md:px-5">
+        <div className="w-full min-w-0 max-w-md rounded-2xl md:rounded-3xl border border-red-200 bg-white p-5 md:p-8 text-center shadow-sm md:shadow-lg">
+          <div className="text-3xl md:text-4xl">⚠️</div>
 
-          <h1 className="mt-4 text-xl font-bold text-red-700">
+          <h1 className="mt-3 md:mt-4 text-lg md:text-xl font-bold text-red-700">
             No se pudo abrir la evaluación
           </h1>
 
@@ -229,30 +229,30 @@ export default function EvaluarPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 px-5 py-10">
-      <div className="mx-auto max-w-md">
-        <div className="mb-6 rounded-3xl bg-gradient-to-r from-[#2563eb] to-[#1e40af] px-6 py-8 text-center text-white shadow-lg">
-          <div className="text-4xl">⭐</div>
+    <div className="min-h-[100dvh] bg-slate-50 px-3 pt-4 pb-24 md:px-5 md:pt-10 md:pb-32">
+      <div className="mx-auto w-full min-w-0 max-w-md">
+        <div className="mb-4 md:mb-6 rounded-2xl md:rounded-3xl bg-gradient-to-r from-[#2563eb] to-[#1e40af] px-4 py-5 md:px-6 md:py-8 text-center text-white shadow-sm md:shadow-lg">
+          <div className="text-3xl md:text-4xl">⭐</div>
 
-          <h1 className="mt-3 text-2xl font-bold">
+          <h1 className="mt-2 md:mt-3 text-xl md:text-2xl font-black leading-tight">
             ¿Cómo fue tu experiencia?
           </h1>
 
-          <p className="mt-2 text-sm text-blue-100">
+          <p className="mt-2 break-words text-xs md:text-sm font-medium text-blue-100">
             Pedido {pedido.folio}
           </p>
         </div>
 
-        <div className="rounded-3xl border border-slate-200 bg-white p-7 shadow-md">
+        <div className="min-w-0 rounded-2xl md:rounded-3xl border border-slate-200 bg-white p-4 md:p-7 shadow-sm md:shadow-md">
           {success ? (
-            <div className="py-8 text-center">
-              <div className="text-6xl">✅</div>
+            <div className="py-5 md:py-8 text-center">
+              <div className="text-5xl md:text-6xl">✅</div>
 
-              <h2 className="mt-5 text-2xl font-bold text-emerald-700">
+              <h2 className="mt-3 md:mt-5 text-xl md:text-2xl font-black leading-tight text-emerald-700">
                 ¡Gracias por tu evaluación!
               </h2>
 
-              <p className="mt-3 text-sm leading-6 text-slate-600">
+              <p className="mt-2 md:mt-3 text-sm leading-relaxed text-slate-600">
                 Tu opinión fue registrada correctamente y nos ayuda a
                 mejorar la experiencia de Dropit.
               </p>
@@ -261,11 +261,11 @@ export default function EvaluarPage() {
             <>
               {!esVendedor && (
                 <section>
-                  <p className="text-center text-lg font-semibold text-slate-800">
+                  <p className="text-center text-base md:text-lg font-bold text-[#1e3a8a]">
                     Vendedor
                   </p>
 
-                  <p className="mb-3 mt-1 text-center text-sm text-slate-500">
+                  <p className="mb-2 md:mb-3 mt-1 text-center text-xs md:text-sm leading-relaxed text-slate-500">
                     Califica tu experiencia con el vendedor.
                   </p>
 
@@ -276,12 +276,12 @@ export default function EvaluarPage() {
                 </section>
               )}
 
-              <section className={esVendedor ? "" : "mt-7"}>
-                <p className="text-center text-lg font-semibold text-slate-800">
+              <section className={esVendedor ? "" : "mt-4 md:mt-7 border-t border-slate-100 pt-4 md:pt-6"}>
+                <p className="text-center text-base md:text-lg font-bold text-[#1e3a8a]">
                   Establecimiento
                 </p>
 
-                <p className="mb-3 mt-1 text-center text-sm text-slate-500">
+                <p className="mb-2 md:mb-3 mt-1 text-center text-xs md:text-sm leading-relaxed text-slate-500">
                   {esVendedor
                     ? "Califica la atención y el servicio del establecimiento."
                     : "Califica tu experiencia en el punto de entrega."}
@@ -294,7 +294,7 @@ export default function EvaluarPage() {
               </section>
 
               <textarea
-                className="mt-6 min-h-[120px] w-full resize-none rounded-2xl border border-slate-200 p-4 text-sm text-slate-800 outline-none transition focus:border-blue-400 focus:ring-4 focus:ring-blue-100"
+                className="mt-4 md:mt-6 min-h-[90px] md:min-h-[120px] w-full min-w-0 resize-none rounded-xl md:rounded-2xl border border-slate-200 bg-slate-50 p-3 md:p-4 text-base md:text-sm text-slate-800 outline-none transition focus:bg-white focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
                 placeholder="Cuéntanos tu experiencia (opcional)..."
                 value={comentario}
                 maxLength={500}
@@ -304,7 +304,7 @@ export default function EvaluarPage() {
               />
 
               {errorEnvio && (
-                <div className="mt-4 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-center text-sm font-medium text-red-700">
+                <div className="mt-3 md:mt-4 rounded-xl md:rounded-2xl border border-red-200 bg-red-50 px-3 md:px-4 py-3 break-words text-center text-sm font-medium text-red-700">
                   {errorEnvio}
                 </div>
               )}
@@ -313,7 +313,7 @@ export default function EvaluarPage() {
                 type="button"
                 onClick={enviarEvaluacion}
                 disabled={loading}
-                className="mt-5 h-12 w-full rounded-xl bg-gradient-to-r from-[#2563eb] to-[#1e40af] font-semibold text-white shadow transition hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-60"
+                className="mt-4 md:mt-5 h-12 w-full rounded-xl bg-gradient-to-r from-[#2563eb] to-[#1e40af] text-sm md:text-base font-bold text-white shadow-sm transition hover:shadow-lg active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {loading
                   ? "Enviando evaluación..."

@@ -123,15 +123,15 @@ export default function CrearPedido() {
   const topRef = useRef(null);
 
   const [establecimientos, setEstablecimientos] = useState([]);
-const [seleccionados, setSeleccionados] = useState([]);
-const [defaultsAplicados, setDefaultsAplicados] = useState(false);
-const [zonaFiltro, setZonaFiltro] = useState("todas");
+  const [seleccionados, setSeleccionados] = useState([]);
+  const [defaultsAplicados, setDefaultsAplicados] = useState(false);
+  const [zonaFiltro, setZonaFiltro] = useState("todas");
 
-const [pestanaEstablecimientos, setPestanaEstablecimientos] = useState("explorar");
-const [establecimientosPredeterminados, setEstablecimientosPredeterminados] = useState([]);
-const [establecimientoExpandido, setEstablecimientoExpandido] = useState(null);
-const [busquedaEstablecimiento, setBusquedaEstablecimiento] = useState("");
-const [limiteEstablecimientos, setLimiteEstablecimientos] = useState(10);
+  const [pestanaEstablecimientos, setPestanaEstablecimientos] = useState("explorar");
+  const [establecimientosPredeterminados, setEstablecimientosPredeterminados] = useState([]);
+  const [establecimientoExpandido, setEstablecimientoExpandido] = useState(null);
+  const [busquedaEstablecimiento, setBusquedaEstablecimiento] = useState("");
+  const [limiteEstablecimientos, setLimiteEstablecimientos] = useState(10);
 
   const [coinsDisponibles, setCoinsDisponibles] = useState({
     small: 0,
@@ -151,8 +151,8 @@ const [limiteEstablecimientos, setLimiteEstablecimientos] = useState(10);
   const montoProteccion =
     protegerPedido && toNumber(valorDeclarado) > 0
       ? Number(
-          ((toNumber(valorDeclarado) * porcentajeProteccion) / 100).toFixed(2)
-        )
+        ((toNumber(valorDeclarado) * porcentajeProteccion) / 100).toFixed(2)
+      )
       : 0;
 
   async function cargarProteccionConfig() {
@@ -213,35 +213,35 @@ const [limiteEstablecimientos, setLimiteEstablecimientos] = useState(10);
   }, []);
 
   useEffect(() => {
-  const params = new URLSearchParams(window.location.search);
+    const params = new URLSearchParams(window.location.search);
 
-  if (params.get("coins") === "ok") {
-    setMostrarCompraExitosa(true);
+    if (params.get("coins") === "ok") {
+      setMostrarCompraExitosa(true);
+    }
+  }, []);
+
+  function cerrarPopupCompra() {
+    setMostrarCompraExitosa(false);
+
+    const params = new URLSearchParams(window.location.search);
+    params.delete("coins");
+
+    const query = params.toString();
+
+    router.replace(
+      `${window.location.pathname}${query ? `?${query}` : ""}`,
+      { scroll: false }
+    );
   }
-}, []);
 
-function cerrarPopupCompra() {
-  setMostrarCompraExitosa(false);
+  useEffect(() => {
+    if (tamano) cargarEstablecimientos();
+  }, [tamano]);
 
-  const params = new URLSearchParams(window.location.search);
-  params.delete("coins");
-
-  const query = params.toString();
-
-  router.replace(
-    `${window.location.pathname}${query ? `?${query}` : ""}`,
-    { scroll: false }
-  );
-}
-
- useEffect(() => {
-  if (tamano) cargarEstablecimientos();
-}, [tamano]);
-
-useEffect(() => {
-  setLimiteEstablecimientos(10);
-  setEstablecimientoExpandido(null);
-}, [busquedaEstablecimiento, zonaFiltro, pestanaEstablecimientos, tamano]);
+  useEffect(() => {
+    setLimiteEstablecimientos(10);
+    setEstablecimientoExpandido(null);
+  }, [busquedaEstablecimiento, zonaFiltro, pestanaEstablecimientos, tamano]);
 
   async function cargarEstablecimientos() {
     const columnaCap =
@@ -251,32 +251,32 @@ useEffect(() => {
     const vendedorId = userData?.user?.id;
 
     const { data, error } = await supabase
-  .from("establecimientos")
-  .select("*")
-  .eq("activo", true);
+      .from("establecimientos")
+      .select("*")
+      .eq("activo", true);
 
-if (error) {
-  setMensaje("Error cargando establecimientos");
-  return;
-}
+    if (error) {
+      setMensaje("Error cargando establecimientos");
+      return;
+    }
 
-// Consultar horarios semanales
-const { data: horarios, error: horariosError } = await supabase
-  .from("establecimiento_horarios")
-  .select(
-    "establecimiento_uuid, dia_semana, hora_apertura, hora_cierre"
-  );
+    // Consultar horarios semanales
+    const { data: horarios, error: horariosError } = await supabase
+      .from("establecimiento_horarios")
+      .select(
+        "establecimiento_uuid, dia_semana, hora_apertura, hora_cierre"
+      );
 
-if (horariosError) {
-  console.error("Error cargando horarios:", horariosError);
-}
+    if (horariosError) {
+      console.error("Error cargando horarios:", horariosError);
+    }
 
-const establecimientosConHorarios = (data || []).map((est) => ({
-  ...est,
-  horarios_semanales: (horarios || []).filter(
-    (h) => h.establecimiento_uuid === est.uuid
-  ),
-}));
+    const establecimientosConHorarios = (data || []).map((est) => ({
+      ...est,
+      horarios_semanales: (horarios || []).filter(
+        (h) => h.establecimiento_uuid === est.uuid
+      ),
+    }));
 
     if (error) {
       setMensaje("Error cargando establecimientos");
@@ -284,16 +284,16 @@ const establecimientosConHorarios = (data || []).map((est) => ({
     }
 
     const disponibles = establecimientosConHorarios.filter(
-  (e) => Number(e[columnaCap]) > 0
-);
+      (e) => Number(e[columnaCap]) > 0
+    );
 
     setEstablecimientos(disponibles);
-setSeleccionados([]);
-setDefaultsAplicados(false);
-setEstablecimientosPredeterminados([]);
-setPestanaEstablecimientos("explorar");
+    setSeleccionados([]);
+    setDefaultsAplicados(false);
+    setEstablecimientosPredeterminados([]);
+    setPestanaEstablecimientos("explorar");
 
-if (!vendedorId) return;
+    if (!vendedorId) return;
 
     const { data: defaults, error: defaultsError } = await supabase
       .from("vendedor_establecimientos_default")
@@ -308,17 +308,17 @@ if (!vendedorId) return;
     const defaultIds = defaults?.map((d) => d.establecimiento_id) || [];
 
     if (defaultIds.length > 0) {
-  const preseleccionados = disponibles.filter((e) =>
-    defaultIds.includes(e.id)
-  );
+      const preseleccionados = disponibles.filter((e) =>
+        defaultIds.includes(e.id)
+      );
 
-  if (preseleccionados.length > 0) {
-    setEstablecimientosPredeterminados(preseleccionados);
-    setSeleccionados(preseleccionados);
-    setDefaultsAplicados(true);
-    setPestanaEstablecimientos("predeterminados");
-  }
-}
+      if (preseleccionados.length > 0) {
+        setEstablecimientosPredeterminados(preseleccionados);
+        setSeleccionados(preseleccionados);
+        setDefaultsAplicados(true);
+        setPestanaEstablecimientos("predeterminados");
+      }
+    }
   }
 
   async function guardarEstablecimientosDefault(vendedorId) {
@@ -349,51 +349,51 @@ if (!vendedorId) return;
   }
 
   function normalizarBusqueda(texto) {
-  return String(texto ?? "")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .trim();
-}
+    return String(texto ?? "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .trim();
+  }
 
-const establecimientosFiltrados = useMemo(() => {
-  const palabrasBusqueda = normalizarBusqueda(
-    busquedaEstablecimiento
-  )
-    .split(/\s+/)
-    .filter(Boolean);
+  const establecimientosFiltrados = useMemo(() => {
+    const palabrasBusqueda = normalizarBusqueda(
+      busquedaEstablecimiento
+    )
+      .split(/\s+/)
+      .filter(Boolean);
 
-  return establecimientos.filter((est) => {
-    const coincideZona =
-      zonaFiltro === "todas" || est.zona === zonaFiltro;
+    return establecimientos.filter((est) => {
+      const coincideZona =
+        zonaFiltro === "todas" || est.zona === zonaFiltro;
 
-    if (!coincideZona) return false;
+      if (!coincideZona) return false;
 
-    if (palabrasBusqueda.length === 0) return true;
+      if (palabrasBusqueda.length === 0) return true;
 
-    const informacion = normalizarBusqueda(
-      `${est.nombre ?? ""} ${est.direccion ?? ""} ${est.cp ?? ""}`
-    );
+      const informacion = normalizarBusqueda(
+        `${est.nombre ?? ""} ${est.direccion ?? ""} ${est.cp ?? ""}`
+      );
 
-    return palabrasBusqueda.every((palabra) =>
-      informacion.includes(palabra)
-    );
-  });
-}, [establecimientos, zonaFiltro, busquedaEstablecimiento]);
+      return palabrasBusqueda.every((palabra) =>
+        informacion.includes(palabra)
+      );
+    });
+  }, [establecimientos, zonaFiltro, busquedaEstablecimiento]);
 
-const establecimientosVisibles =
-  pestanaEstablecimientos === "predeterminados"
-    ? establecimientosPredeterminados
-    : pestanaEstablecimientos === "seleccionados"
-      ? seleccionados
-      : establecimientosFiltrados;
+  const establecimientosVisibles =
+    pestanaEstablecimientos === "predeterminados"
+      ? establecimientosPredeterminados
+      : pestanaEstablecimientos === "seleccionados"
+        ? seleccionados
+        : establecimientosFiltrados;
 
-const establecimientosPaginados =
-  pestanaEstablecimientos === "explorar"
-    ? establecimientosVisibles.slice(0, limiteEstablecimientos)
-    : establecimientosVisibles;
+  const establecimientosPaginados =
+    pestanaEstablecimientos === "explorar"
+      ? establecimientosVisibles.slice(0, limiteEstablecimientos)
+      : establecimientosVisibles;
 
-function toggleEstablecimiento(est) {
+  function toggleEstablecimiento(est) {
     setSeleccionados((prev) =>
       prev.some((e) => e.id === est.id)
         ? prev.filter((e) => e.id !== est.id)
@@ -457,161 +457,161 @@ function toggleEstablecimiento(est) {
       await debugCoinsDB("ANTES RPC", vendedorId);
 
       const folio = generarFolio();
-const idempotencyKey = crypto.randomUUID();
+      const idempotencyKey = crypto.randomUUID();
 
-const { data: pedido, error: pedidoError } = await supabase.rpc(
-  "crear_pedido_con_coin",
-  {
-    p_producto: producto,
-    p_tipo_paquete: tamano,
-    p_email_comprador: correoComprador,
-    p_folio: folio,
-    p_declaracion_legal: declaracionLegal,
-    p_establecimiento_ids: seleccionados.map((e) => e.id),
-    p_idempotency_key: idempotencyKey,
-  }
-);
-
-if (pedidoError || !pedido?.id) {
-  console.error(
-  "Error creando pedido:",
-  JSON.stringify(pedidoError, null, 2)
-);
-
-  if (stripePaymentIntentId) {
-    const { data: sessionData } = await supabase.auth.getSession();
-    const accessToken = sessionData.session?.access_token;
-
-    if (!accessToken) {
-      setMensaje(
-        "❌ El pedido no se creó y no fue posible iniciar el reembolso automáticamente. Contacta a soporte."
-      );
-      return;
-    }
-
-    const refundRes = await fetch("/api/orders/proteccion/refund", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${accessToken}`,
-      },
-      body: JSON.stringify({
-        paymentIntentId: stripePaymentIntentId,
-      }),
-    });
-
-    if (!refundRes.ok) {
-      console.error(
-        "El pedido falló y también falló el reembolso automático"
+      const { data: pedido, error: pedidoError } = await supabase.rpc(
+        "crear_pedido_con_coin",
+        {
+          p_producto: producto,
+          p_tipo_paquete: tamano,
+          p_email_comprador: correoComprador,
+          p_folio: folio,
+          p_declaracion_legal: declaracionLegal,
+          p_establecimiento_ids: seleccionados.map((e) => e.id),
+          p_idempotency_key: idempotencyKey,
+        }
       );
 
-      setMensaje(
-        "❌ El pedido no se creó y hubo un problema con el reembolso automático. Contacta a soporte."
-      );
-      return;
-    }
+      if (pedidoError || !pedido?.id) {
+        console.error(
+          "Error creando pedido:",
+          JSON.stringify(pedidoError, null, 2)
+        );
 
-    setMensaje(
-      "❌ No se pudo crear el pedido. El pago de protección fue reembolsado automáticamente."
-    );
-    return;
-  }
+        if (stripePaymentIntentId) {
+          const { data: sessionData } = await supabase.auth.getSession();
+          const accessToken = sessionData.session?.access_token;
 
-  setMensaje(
-    pedidoError?.message
-      ? `❌ ${pedidoError.message}`
-      : "❌ Error al crear el pedido."
-  );
+          if (!accessToken) {
+            setMensaje(
+              "❌ El pedido no se creó y no fue posible iniciar el reembolso automáticamente. Contacta a soporte."
+            );
+            return;
+          }
 
-  return;
-}
+          const refundRes = await fetch("/api/orders/proteccion/refund", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${accessToken}`,
+            },
+            body: JSON.stringify({
+              paymentIntentId: stripePaymentIntentId,
+            }),
+          });
 
-await debugCoinsDB("DESPUÉS RPC", vendedorId);
+          if (!refundRes.ok) {
+            console.error(
+              "El pedido falló y también falló el reembolso automático"
+            );
+
+            setMensaje(
+              "❌ El pedido no se creó y hubo un problema con el reembolso automático. Contacta a soporte."
+            );
+            return;
+          }
+
+          setMensaje(
+            "❌ No se pudo crear el pedido. El pago de protección fue reembolsado automáticamente."
+          );
+          return;
+        }
+
+        setMensaje(
+          pedidoError?.message
+            ? `❌ ${pedidoError.message}`
+            : "❌ Error al crear el pedido."
+        );
+
+        return;
+      }
+
+      await debugCoinsDB("DESPUÉS RPC", vendedorId);
 
 
       if (protegerPedido) {
-  const { error: proteccionError } = await supabase
-    .from("pedido_protecciones")
-    .insert({
-      pedido_id: pedido.id,
-      vendedor_id: vendedorId,
-      valor_declarado: toNumber(valorDeclarado),
-      porcentaje: porcentajeProteccion,
-      monto_proteccion: montoProteccion,
-      protegido: true,
-      payment_status: "succeeded",
-      stripe_payment_intent_id: stripePaymentIntentId,
-    });
+        const { error: proteccionError } = await supabase
+          .from("pedido_protecciones")
+          .insert({
+            pedido_id: pedido.id,
+            vendedor_id: vendedorId,
+            valor_declarado: toNumber(valorDeclarado),
+            porcentaje: porcentajeProteccion,
+            monto_proteccion: montoProteccion,
+            protegido: true,
+            payment_status: "succeeded",
+            stripe_payment_intent_id: stripePaymentIntentId,
+          });
 
-  if (proteccionError) {
-    console.error(
-      "Error guardando protección:",
-      JSON.stringify(proteccionError, null, 2)
-    );
+        if (proteccionError) {
+          console.error(
+            "Error guardando protección:",
+            JSON.stringify(proteccionError, null, 2)
+          );
 
-    const { data: sessionData } = await supabase.auth.getSession();
-    const accessToken = sessionData.session?.access_token;
+          const { data: sessionData } = await supabase.auth.getSession();
+          const accessToken = sessionData.session?.access_token;
 
-    if (!accessToken) {
-      setMensaje(
-        "❌ El pedido se creó, pero falló la protección y no fue posible compensarlo automáticamente. Contacta a soporte."
-      );
-      return;
-    }
+          if (!accessToken) {
+            setMensaje(
+              "❌ El pedido se creó, pero falló la protección y no fue posible compensarlo automáticamente. Contacta a soporte."
+            );
+            return;
+          }
 
-    const cancelRes = await fetch("/api/orders/cancelar", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${accessToken}`,
-      },
-      body: JSON.stringify({
-        pedido_id: pedido.id,
-      }),
-    });
+          const cancelRes = await fetch("/api/orders/cancelar", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${accessToken}`,
+            },
+            body: JSON.stringify({
+              pedido_id: pedido.id,
+            }),
+          });
 
-    if (!cancelRes.ok) {
-      console.error(
-        "Falló guardar protección y también falló cancelar el pedido"
-      );
+          if (!cancelRes.ok) {
+            console.error(
+              "Falló guardar protección y también falló cancelar el pedido"
+            );
 
-      setMensaje(
-        "❌ Falló registrar la protección y no fue posible cancelar el pedido automáticamente. Contacta a soporte."
-      );
-      return;
-    }
+            setMensaje(
+              "❌ Falló registrar la protección y no fue posible cancelar el pedido automáticamente. Contacta a soporte."
+            );
+            return;
+          }
 
-    const refundRes = await fetch("/api/orders/proteccion/refund", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${accessToken}`,
-      },
-      body: JSON.stringify({
-        paymentIntentId: stripePaymentIntentId,
-      }),
-    });
+          const refundRes = await fetch("/api/orders/proteccion/refund", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${accessToken}`,
+            },
+            body: JSON.stringify({
+              paymentIntentId: stripePaymentIntentId,
+            }),
+          });
 
-    if (!refundRes.ok) {
-      console.error(
-        "El pedido fue cancelado, pero falló el reembolso automático"
-      );
+          if (!refundRes.ok) {
+            console.error(
+              "El pedido fue cancelado, pero falló el reembolso automático"
+            );
 
-      setMensaje(
-        "❌ El pedido fue cancelado y el Coin reintegrado, pero hubo un problema con el reembolso de la protección. Contacta a soporte."
-      );
-      return;
-    }
+            setMensaje(
+              "❌ El pedido fue cancelado y el Coin reintegrado, pero hubo un problema con el reembolso de la protección. Contacta a soporte."
+            );
+            return;
+          }
 
-    setMensaje(
-      "❌ No se pudo registrar la protección. El pedido fue cancelado, el Coin reintegrado y el pago reembolsado automáticamente."
-    );
+          setMensaje(
+            "❌ No se pudo registrar la protección. El pedido fue cancelado, el Coin reintegrado y el pago reembolsado automáticamente."
+          );
 
-    return;
-  }
-}
+          return;
+        }
+      }
 
-await guardarEstablecimientosDefault(vendedorId);
+      await guardarEstablecimientosDefault(vendedorId);
 
       setMensaje(`✅ Pedido creado correctamente. Folio: ${folio}`);
 
@@ -654,58 +654,58 @@ await guardarEstablecimientosDefault(vendedorId);
   }
 
   return (
-  <div ref={topRef} className="min-h-screen bg-slate-50 px-3 py-4 md:px-5 md:py-12">
+    <div ref={topRef} className="min-h-screen bg-slate-50 px-3 py-4 md:px-5 md:py-12">
 
-    {mostrarCompraExitosa && (
-      <FlowGuideModal
-        title="¡Felicidades! Compra exitosa"
-        subtitle="Tus Coins están listas para utilizarse. 🎉"
-        steps={[
-          {
-            emoji: "📦",
-            title: "Crea tu pedido",
-            text: "Ingresa la información del paquete y el correo de tu cliente.",
-          },
-          {
-            emoji: "🏪",
-            title: "Elige establecimientos",
-            text: "Selecciona las ubicaciones donde podrás entregar tu paquete.",
-          },
-          {
-            emoji: "🚀",
-            title: "¡Listo!",
-            text: "Comparte el folio para que tu cliente continúe el proceso.",
-          },
-        ]}
-        tip="Puedes consultar tus Coins disponibles en la parte superior de esta pantalla."
-        actions={[
-          {
-            label: "Crear mi pedido",
-            onClick: cerrarPopupCompra,
-            variant: "primary",
-          },
-        ]}
-        onClose={cerrarPopupCompra}
-      />
-    )}
+      {mostrarCompraExitosa && (
+        <FlowGuideModal
+          title="¡Felicidades! Compra exitosa"
+          subtitle="Tus Coins están listas para utilizarse. 🎉"
+          steps={[
+            {
+              emoji: "📦",
+              title: "Crea tu pedido",
+              text: "Ingresa la información del paquete y el correo de tu cliente.",
+            },
+            {
+              emoji: "🏪",
+              title: "Elige establecimientos",
+              text: "Selecciona las ubicaciones donde podrás entregar tu paquete.",
+            },
+            {
+              emoji: "🚀",
+              title: "¡Listo!",
+              text: "Comparte el folio para que tu cliente continúe el proceso.",
+            },
+          ]}
+          tip="Puedes consultar tus Coins disponibles en la parte superior de esta pantalla."
+          actions={[
+            {
+              label: "Crear mi pedido",
+              onClick: cerrarPopupCompra,
+              variant: "primary",
+            },
+          ]}
+          onClose={cerrarPopupCompra}
+        />
+      )}
 
-    <div className="max-w-6xl mx-auto space-y-4 md:space-y-8">
-    <section className="bg-white border border-slate-200 rounded-2xl md:rounded-3xl p-4 md:p-10 shadow-sm">
-      <div className="grid md:grid-cols-[1.4fr_.8fr] gap-4 md:gap-8 items-start">
-        <div>
-          <p className="text-[10px] md:text-xs uppercase tracking-[0.22em] text-slate-400 font-semibold">
-            Logística Fácil y sin dramas
-          </p>
+      <div className="max-w-6xl mx-auto space-y-4 md:space-y-8">
+        <section className="bg-white border border-slate-200 rounded-2xl md:rounded-3xl p-4 md:p-10 shadow-sm">
+          <div className="grid md:grid-cols-[1.4fr_.8fr] gap-4 md:gap-8 items-start">
+            <div>
+              <p className="text-[10px] md:text-xs uppercase tracking-[0.22em] text-slate-400 font-semibold">
+                Logística Fácil y sin dramas
+              </p>
 
-          <h1 className="text-2xl md:text-5xl font-bold text-[#1e3a8a] mt-2 md:mt-3 leading-tight">
-            Crea un nuevo envío <span className="inline-block">📦</span>
-          </h1>
+              <h1 className="text-2xl md:text-5xl font-bold text-[#1e3a8a] mt-2 md:mt-3 leading-tight">
+                Crea un nuevo envío <span className="inline-block">📦</span>
+              </h1>
 
-          <p className="text-slate-600 mt-2 md:mt-4 max-w-xl text-sm md:text-lg">
-            Usa tus coins para elegir los establecimientos donde podrán
-            recoger tu paquete.
-          </p>
-        </div>
+              <p className="text-slate-600 mt-2 md:mt-4 max-w-xl text-sm md:text-lg">
+                Usa tus coins para elegir los establecimientos donde podrán
+                recoger tu paquete.
+              </p>
+            </div>
 
             <div className="grid grid-cols-2 gap-3">
               <CoinBalanceCard
@@ -722,19 +722,19 @@ await guardarEstablecimientosDefault(vendedorId);
         </section>
 
         <section className="min-w-0 bg-white border border-slate-200 rounded-2xl md:rounded-3xl p-4 md:p-8 shadow-sm space-y-4 md:space-y-8">
-  <div>
-    <p className="text-xs uppercase tracking-[0.2em] text-slate-400 font-semibold">
-      Paso 1
-    </p>
-    <h2 className="text-xl md:text-3xl font-bold text-[#1e3a8a] mt-2">
-      Información del paquete
-    </h2>
-    <p className="text-slate-500 mt-2 text-sm md:text-base">
-      Agrega la siguiente información.
-    </p>
-  </div>
+          <div>
+            <p className="text-xs uppercase tracking-[0.2em] text-slate-400 font-semibold">
+              Paso 1
+            </p>
+            <h2 className="text-xl md:text-3xl font-bold text-[#1e3a8a] mt-2">
+              Información del paquete
+            </h2>
+            <p className="text-slate-500 mt-2 text-sm md:text-base">
+              Agrega la siguiente información.
+            </p>
+          </div>
 
-  <div className="grid grid-cols-[minmax(0,1fr)] gap-3 md:gap-5">
+          <div className="grid grid-cols-[minmax(0,1fr)] gap-3 md:gap-5">
             <Input
               placeholder="Nombre del producto"
               value={producto}
@@ -750,20 +750,20 @@ await guardarEstablecimientosDefault(vendedorId);
             />
 
             <Select onValueChange={setTamano} value={tamano}>
-  <SelectTrigger className="min-h-[48px] h-auto w-full min-w-0 rounded-xl border-slate-300 bg-white py-3 text-left focus:ring-2 focus:ring-blue-100 [&>span]:whitespace-normal [&>span]:line-clamp-none [&>svg]:shrink-0">
-    <SelectValue placeholder="Selecciona tamaño" />
-  </SelectTrigger>
+              <SelectTrigger className="min-h-[48px] h-auto w-full min-w-0 rounded-xl border-slate-300 bg-white py-3 text-left focus:ring-2 focus:ring-blue-100 [&>span]:whitespace-normal [&>span]:line-clamp-none [&>svg]:shrink-0">
+                <SelectValue placeholder="Selecciona tamaño" />
+              </SelectTrigger>
 
-  <SelectContent className="z-[9999] w-[var(--radix-select-trigger-width)] max-w-[calc(100vw-2rem)] md:w-auto md:max-w-none">
-    <SelectItem value="small" className="whitespace-normal">
-      Paquete pequeño · hasta 3 kg · máx 40 cm por lado
-    </SelectItem>
+              <SelectContent className="z-[9999] w-[var(--radix-select-trigger-width)] max-w-[calc(100vw-2rem)] md:w-auto md:max-w-none">
+                <SelectItem value="small" className="whitespace-normal">
+                  Paquete pequeño · hasta 3 kg · máx 40 cm por lado
+                </SelectItem>
 
-    <SelectItem value="medium" className="whitespace-normal">
-      Paquete mediano · hasta 10 kg · máx 70 cm por lado
-    </SelectItem>
-  </SelectContent>
-</Select>
+                <SelectItem value="medium" className="whitespace-normal">
+                  Paquete mediano · hasta 10 kg · máx 70 cm por lado
+                </SelectItem>
+              </SelectContent>
+            </Select>
 
             <p className="text-xs text-amber-600">
               ⚠️ El paquete no debe exceder el peso o tamaño indicado. El
@@ -812,14 +812,12 @@ await guardarEstablecimientosDefault(vendedorId);
                 <button
                   type="button"
                   onClick={() => setProtegerPedido(!protegerPedido)}
-                  className={`relative inline-flex h-8 w-14 shrink-0 items-center rounded-full transition ${
-                    protegerPedido ? "bg-[#2563eb]" : "bg-slate-300"
-                  }`}
+                  className={`relative inline-flex h-8 w-14 shrink-0 items-center rounded-full transition ${protegerPedido ? "bg-[#2563eb]" : "bg-slate-300"
+                    }`}
                 >
                   <span
-                    className={`inline-block h-6 w-6 transform rounded-full bg-white transition ${
-                      protegerPedido ? "translate-x-7" : "translate-x-1"
-                    }`}
+                    className={`inline-block h-6 w-6 transform rounded-full bg-white transition ${protegerPedido ? "translate-x-7" : "translate-x-1"
+                      }`}
                   />
                 </button>
               </div>
@@ -942,24 +940,24 @@ await guardarEstablecimientosDefault(vendedorId);
               </div>
 
               {pestanaEstablecimientos === "explorar" && (
-  <div className="w-full md:w-64">
-    <Select value={zonaFiltro} onValueChange={setZonaFiltro}>
-      <SelectTrigger className="h-11 rounded-xl bg-white border-slate-300">
-        <SelectValue placeholder="Selecciona zona" />
-      </SelectTrigger>
+                <div className="w-full md:w-64">
+                  <Select value={zonaFiltro} onValueChange={setZonaFiltro}>
+                    <SelectTrigger className="h-11 rounded-xl bg-white border-slate-300">
+                      <SelectValue placeholder="Selecciona zona" />
+                    </SelectTrigger>
 
-      <SelectContent className="z-[9999]">
-        <SelectItem value="todas">Todas las zonas</SelectItem>
-        <SelectItem value="Norte">Zona Norte</SelectItem>
-        <SelectItem value="Sur">Zona Sur</SelectItem>
-        <SelectItem value="Oriente">Zona Oriente</SelectItem>
-        <SelectItem value="Poniente">Zona Poniente</SelectItem>
-        <SelectItem value="Centro">Zona Centro</SelectItem>
-      </SelectContent>
-    </Select>
-  </div>
-)}
-                        </div>
+                    <SelectContent className="z-[9999]">
+                      <SelectItem value="todas">Todas las zonas</SelectItem>
+                      <SelectItem value="Norte">Zona Norte</SelectItem>
+                      <SelectItem value="Sur">Zona Sur</SelectItem>
+                      <SelectItem value="Oriente">Zona Oriente</SelectItem>
+                      <SelectItem value="Poniente">Zona Poniente</SelectItem>
+                      <SelectItem value="Centro">Zona Centro</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              )}
+            </div>
 
             <div className="grid grid-cols-3 gap-1 rounded-2xl bg-slate-100 p-1">
               {[
@@ -981,11 +979,10 @@ await guardarEstablecimientosDefault(vendedorId);
                   type="button"
                   aria-pressed={pestanaEstablecimientos === pestana.id}
                   onClick={() => setPestanaEstablecimientos(pestana.id)}
-                  className={`min-w-0 rounded-xl px-1 py-3 text-[11px] md:text-sm font-semibold transition-all ${
-                    pestanaEstablecimientos === pestana.id
+                  className={`min-w-0 rounded-xl px-1 py-3 text-[11px] md:text-sm font-semibold transition-all ${pestanaEstablecimientos === pestana.id
                       ? "bg-white text-[#2563eb] shadow-sm"
                       : "text-slate-500 hover:text-[#2563eb]"
-                  }`}
+                    }`}
                 >
                   {pestana.label}
                 </button>
@@ -993,224 +990,221 @@ await guardarEstablecimientosDefault(vendedorId);
             </div>
 
             {pestanaEstablecimientos === "explorar" && (
-  <div className="space-y-3">
+              <div className="space-y-3">
 
-    <div className="relative">
-      <Input
-        placeholder="Buscar nombre, colonia o CP..."
-        value={busquedaEstablecimiento}
-        onChange={(e) => setBusquedaEstablecimiento(e.target.value)}
-        className="h-11 w-full rounded-xl border-slate-300 bg-white pr-10 text-base"
-      />
+                <div className="relative">
+                  <Input
+                    placeholder="Buscar nombre, colonia o CP..."
+                    value={busquedaEstablecimiento}
+                    onChange={(e) => setBusquedaEstablecimiento(e.target.value)}
+                    className="h-11 w-full rounded-xl border-slate-300 bg-white pr-10 text-base"
+                  />
 
-      {busquedaEstablecimiento && (
-        <button
-          type="button"
-          aria-label="Limpiar búsqueda"
-          onClick={() => setBusquedaEstablecimiento("")}
-          className="absolute right-3 top-1/2 -translate-y-1/2 text-lg text-slate-400 hover:text-slate-700"
-        >
-          ✕
-        </button>
-      )}
-    </div>
+                  {busquedaEstablecimiento && (
+                    <button
+                      type="button"
+                      aria-label="Limpiar búsqueda"
+                      onClick={() => setBusquedaEstablecimiento("")}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-lg text-slate-400 hover:text-slate-700"
+                    >
+                      ✕
+                    </button>
+                  )}
+                </div>
 
-    <div className="relative z-0 h-[300px] md:h-[420px] w-full rounded-2xl md:rounded-3xl overflow-hidden border border-blue-100 shadow-sm ring-1 ring-blue-50">
-      <MapaEstablecimientos
-  establecimientos={establecimientosFiltrados}
-  seleccionados={seleccionados}
-  onMarkerClick={toggleEstablecimiento}
-  agruparMarcadores={true}
-/>
-    </div>
+                <div className="relative z-0 h-[300px] md:h-[420px] w-full rounded-2xl md:rounded-3xl overflow-hidden border border-blue-100 shadow-sm ring-1 ring-blue-50">
+                  <MapaEstablecimientos
+                    establecimientos={establecimientosFiltrados}
+                    seleccionados={seleccionados}
+                    onMarkerClick={toggleEstablecimiento}
+                    agruparMarcadores={true}
+                  />
+                </div>
 
-  </div>
-)}
+              </div>
+            )}
             <div className="space-y-3 md:space-y-4">
-  <div className="flex items-center justify-between gap-2">
-    <h3 className="text-base md:text-xl font-bold text-[#1e3a8a]">
-      {pestanaEstablecimientos === "predeterminados"
-        ? "Tus establecimientos habituales"
-        : pestanaEstablecimientos === "seleccionados"
-          ? "Establecimientos seleccionados"
-          : "Establecimientos disponibles"}
-    </h3>
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-base md:text-xl font-bold text-[#1e3a8a]">
+                  {pestanaEstablecimientos === "predeterminados"
+                    ? "Tus establecimientos habituales"
+                    : pestanaEstablecimientos === "seleccionados"
+                      ? "Establecimientos seleccionados"
+                      : "Establecimientos disponibles"}
+                </h3>
 
-    <span className="shrink-0 text-xs font-semibold text-slate-500">
-      {establecimientosVisibles.length} resultados
-    </span>
-  </div>
-
-    {establecimientosVisibles.length === 0 && (
-    <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 p-5 text-center">
-      <p className="text-2xl mb-2">📍</p>
-
-      <p className="text-sm font-semibold text-[#1e3a8a]">
-  {pestanaEstablecimientos === "predeterminados"
-    ? "No tienes establecimientos habituales disponibles"
-    : pestanaEstablecimientos === "seleccionados"
-      ? "Aún no has seleccionado establecimientos"
-      : "No encontramos establecimientos con estos filtros"}
-</p>
-
-      {pestanaEstablecimientos !== "explorar" && (
-        <button
-          type="button"
-          onClick={() => setPestanaEstablecimientos("explorar")}
-          className="mt-3 text-sm font-semibold text-[#2563eb]"
-        >
-          Explorar establecimientos →
-        </button>
-      )}
-    </div>
-  )}
-
-  <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
-  {establecimientosPaginados.map((est) => {
-    const activo = seleccionados.some((e) => e.id === est.id);
-    const expandido = establecimientoExpandido === est.id;
-
-  return (
-    <div
-      key={est.id}
-      onClick={() => toggleEstablecimiento(est)}
-      className={`relative border rounded-xl md:rounded-2xl p-3 md:p-4 cursor-pointer transition-all duration-200 ${
-        activo
-          ? "border-[#2563eb] bg-blue-50 shadow-sm"
-          : "bg-white hover:bg-slate-50 hover:border-blue-200 border-slate-200"
-      }`}
-    >
-      <div className="flex items-start gap-2 md:gap-3">
-            <div
-              className={`mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border text-xs font-bold ${
-                activo
-                  ? "bg-[#2563eb] border-[#2563eb] text-white"
-                  : "bg-white border-slate-300 text-transparent"
-              }`}
-            >
-              ✓
-            </div>
-
-            <div className="min-w-0 flex-1">
-              <div className="flex items-start justify-between gap-3">
-                <h4 className="font-semibold text-base text-slate-900 leading-tight">
-                  {est.nombre}
-                </h4>
-
-                {activo && (
-                  <span className="shrink-0 rounded-full bg-[#2563eb] px-3 py-1 text-[11px] font-semibold text-white">
-                    Seleccionado
-                  </span>
-                )}
-              </div>
-
-              <div className="mt-1">
-                <StarsPromedio
-                  evaluado_id={est.uuid}
-                  tipo="establecimiento"
-                />
-              </div>
-
-              <p className={`text-xs md:text-sm mt-1.5 text-slate-600 ${
-  expandido ? "" : "line-clamp-2"
-}`}>
-  {est.direccion}
-</p>
-
-<button
-  type="button"
-  aria-expanded={expandido}
-  onClick={(e) => {
-    e.stopPropagation();
-    setEstablecimientoExpandido(expandido ? null : est.id);
-  }}
-  className="mt-2 min-h-[36px] text-xs md:text-sm font-semibold text-[#2563eb]"
->
-  {expandido ? "Ocultar detalles ↑" : "Ver detalles ↓"}
-</button>
-
-{expandido && (
-  <div
-    className="mt-2 border-t border-slate-200 pt-3 space-y-3"
-    onClick={(e) => e.stopPropagation()}
-  >
-    {est.horarios_semanales?.length > 0 ? (
-      <div className="text-sm text-slate-600">
-        <p className="font-semibold mb-1">
-          🕒 Horarios de atención
-        </p>
-
-        {formatearHorarios(est.horarios_semanales).map((grupo) => (
-          <p key={grupo.dias} className="text-xs leading-5">
-            <span className="font-medium">{grupo.dias}:</span>{" "}
-            {grupo.horario}
-          </p>
-        ))}
-      </div>
-    ) : est.horario ? (
-      <p className="text-sm text-slate-600">
-        🕒 <span className="font-semibold">Horario:</span>{" "}
-        {est.horario}
-      </p>
-    ) : null}
-
-    <div className="text-xs text-slate-600">
-      <p className="font-semibold mb-1">
-        📦 Capacidad disponible
-      </p>
-
-      <div className="flex flex-wrap gap-x-4 gap-y-1 text-slate-500">
-        <span>Pequeño: {est.capacidad_small}</span>
-        <span>Mediano: {est.capacidad_medium}</span>
-      </div>
-    </div>
-  </div>
-)}
-
-              {defaultsAplicados && activo && (
-                <span className="mt-3 inline-flex rounded-full bg-blue-100 px-3 py-1 text-[11px] font-semibold text-[#2563eb]">
-                  ★ Predeterminado
+                <span className="shrink-0 text-xs font-semibold text-slate-500">
+                  {establecimientosVisibles.length} resultados
                 </span>
+              </div>
+
+              {establecimientosVisibles.length === 0 && (
+                <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 p-5 text-center">
+                  <p className="text-2xl mb-2">📍</p>
+
+                  <p className="text-sm font-semibold text-[#1e3a8a]">
+                    {pestanaEstablecimientos === "predeterminados"
+                      ? "No tienes establecimientos habituales disponibles"
+                      : pestanaEstablecimientos === "seleccionados"
+                        ? "Aún no has seleccionado establecimientos"
+                        : "No encontramos establecimientos con estos filtros"}
+                  </p>
+
+                  {pestanaEstablecimientos !== "explorar" && (
+                    <button
+                      type="button"
+                      onClick={() => setPestanaEstablecimientos("explorar")}
+                      className="mt-3 text-sm font-semibold text-[#2563eb]"
+                    >
+                      Explorar establecimientos →
+                    </button>
+                  )}
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
+                {establecimientosPaginados.map((est) => {
+                  const activo = seleccionados.some((e) => e.id === est.id);
+                  const expandido = establecimientoExpandido === est.id;
+
+                  return (
+                    <div
+                      key={est.id}
+                      onClick={() => toggleEstablecimiento(est)}
+                      className={`relative border rounded-xl md:rounded-2xl p-3 md:p-4 cursor-pointer transition-all duration-200 ${activo
+                          ? "border-[#2563eb] bg-blue-50 shadow-sm"
+                          : "bg-white hover:bg-slate-50 hover:border-blue-200 border-slate-200"
+                        }`}
+                    >
+                      <div className="flex items-start gap-2 md:gap-3">
+                        <div
+                          className={`mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border text-xs font-bold ${activo
+                              ? "bg-[#2563eb] border-[#2563eb] text-white"
+                              : "bg-white border-slate-300 text-transparent"
+                            }`}
+                        >
+                          ✓
+                        </div>
+
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-start justify-between gap-3">
+                            <h4 className="font-semibold text-base text-slate-900 leading-tight">
+                              {est.nombre}
+                            </h4>
+
+                            {activo && (
+                              <span className="shrink-0 rounded-full bg-[#2563eb] px-3 py-1 text-[11px] font-semibold text-white">
+                                Seleccionado
+                              </span>
+                            )}
+                          </div>
+
+                          <div className="mt-1">
+                            <StarsPromedio
+                              evaluado_id={est.uuid}
+                              tipo="establecimiento"
+                            />
+                          </div>
+
+                          <p className={`text-xs md:text-sm mt-1.5 text-slate-600 ${expandido ? "" : "line-clamp-2"
+                            }`}>
+                            {est.direccion}
+                          </p>
+
+                          <button
+                            type="button"
+                            aria-expanded={expandido}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setEstablecimientoExpandido(expandido ? null : est.id);
+                            }}
+                            className="mt-2 min-h-[36px] text-xs md:text-sm font-semibold text-[#2563eb]"
+                          >
+                            {expandido ? "Ocultar detalles ↑" : "Ver detalles ↓"}
+                          </button>
+
+                          {expandido && (
+                            <div
+                              className="mt-2 border-t border-slate-200 pt-3 space-y-3"
+                              onClick={(e) => e.stopPropagation()}
+                            >
+                              {est.horarios_semanales?.length > 0 ? (
+                                <div className="text-sm text-slate-600">
+                                  <p className="font-semibold mb-1">
+                                    🕒 Horarios de atención
+                                  </p>
+
+                                  {formatearHorarios(est.horarios_semanales).map((grupo) => (
+                                    <p key={grupo.dias} className="text-xs leading-5">
+                                      <span className="font-medium">{grupo.dias}:</span>{" "}
+                                      {grupo.horario}
+                                    </p>
+                                  ))}
+                                </div>
+                              ) : est.horario ? (
+                                <p className="text-sm text-slate-600">
+                                  🕒 <span className="font-semibold">Horario:</span>{" "}
+                                  {est.horario}
+                                </p>
+                              ) : null}
+
+                              <div className="text-xs text-slate-600">
+                                <p className="font-semibold mb-1">
+                                  📦 Capacidad disponible
+                                </p>
+
+                                <div className="flex flex-wrap gap-x-4 gap-y-1 text-slate-500">
+                                  <span>Pequeño: {est.capacidad_small}</span>
+                                  <span>Mediano: {est.capacidad_medium}</span>
+                                </div>
+                              </div>
+                            </div>
+                          )}
+
+                          {defaultsAplicados && activo && (
+                            <span className="mt-3 inline-flex rounded-full bg-blue-100 px-3 py-1 text-[11px] font-semibold text-[#2563eb]">
+                              ★ Predeterminado
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {pestanaEstablecimientos === "explorar" &&
+                establecimientosVisibles.length > 0 && (
+                  <div className="space-y-2 text-center pt-2">
+                    <p className="text-xs text-slate-500">
+                      Mostrando {establecimientosPaginados.length} de{" "}
+                      {establecimientosVisibles.length} establecimientos
+                    </p>
+
+                    {establecimientosPaginados.length <
+                      establecimientosVisibles.length && (
+                        <Button
+                          type="button"
+                          variant="outline"
+                          onClick={() =>
+                            setLimiteEstablecimientos((prev) => prev + 10)
+                          }
+                          className="h-11 w-full md:w-auto rounded-xl border-blue-200 text-[#2563eb] hover:bg-blue-50"
+                        >
+                          Ver más establecimientos ↓
+                        </Button>
+                      )}
+                  </div>
+                )}
+
+              {seleccionados.length > 0 && (
+                <div className="rounded-2xl border border-blue-100 bg-blue-50 px-4 py-3 text-sm text-[#1e3a8a]">
+                  <strong>{seleccionados.length}</strong> establecimientos seleccionados.
+                  El cliente podrá elegir uno de estos establecimientos para recoger su
+                  pedido.
+                </div>
               )}
             </div>
-          </div>
-        </div>
-      );
-        })}
-  </div>
-
-  {pestanaEstablecimientos === "explorar" &&
-    establecimientosVisibles.length > 0 && (
-      <div className="space-y-2 text-center pt-2">
-        <p className="text-xs text-slate-500">
-          Mostrando {establecimientosPaginados.length} de{" "}
-          {establecimientosVisibles.length} establecimientos
-        </p>
-
-        {establecimientosPaginados.length <
-          establecimientosVisibles.length && (
-          <Button
-            type="button"
-            variant="outline"
-            onClick={() =>
-              setLimiteEstablecimientos((prev) => prev + 10)
-            }
-            className="h-11 w-full md:w-auto rounded-xl border-blue-200 text-[#2563eb] hover:bg-blue-50"
-          >
-            Ver más establecimientos ↓
-          </Button>
-        )}
-      </div>
-    )}
-
-  {seleccionados.length > 0 && (
-    <div className="rounded-2xl border border-blue-100 bg-blue-50 px-4 py-3 text-sm text-[#1e3a8a]">
-      <strong>{seleccionados.length}</strong> establecimientos seleccionados.
-      El cliente podrá elegir uno de estos establecimientos para recoger su
-      pedido.
-    </div>
-  )}
-</div>
           </section>
         )}
 
@@ -1261,9 +1255,8 @@ await guardarEstablecimientosDefault(vendedorId);
 
         {mensaje && (
           <p
-            className={`text-center font-medium ${
-              mensaje.startsWith("✅") ? "text-emerald-600" : "text-red-600"
-            }`}
+            className={`text-center font-medium ${mensaje.startsWith("✅") ? "text-emerald-600" : "text-red-600"
+              }`}
           >
             {mensaje}
           </p>

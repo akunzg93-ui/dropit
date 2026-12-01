@@ -534,39 +534,39 @@ setModalExitoOpen(true);
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 px-5 py-12">
-      <div className="max-w-7xl mx-auto space-y-8">
+    <div className="min-h-screen bg-slate-50 px-3 py-4 md:px-5 md:py-12">
+      <div className="max-w-7xl mx-auto space-y-4 md:space-y-8">
 
         {/* HEADER */}
 
-        <section className="bg-white border border-slate-200 rounded-3xl p-7 md:p-10 shadow-sm">
-          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
-            <div>
-              <p className="text-xs uppercase tracking-[0.22em] text-slate-400 font-semibold">
-                Logística fácil y sin dramas
-              </p>
+        <section className="min-w-0 bg-white border border-slate-200 rounded-2xl md:rounded-3xl p-4 md:p-10 shadow-sm">
+  <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 md:gap-8">
+    <div className="min-w-0">
+      <p className="text-[10px] md:text-xs uppercase tracking-[0.22em] text-slate-400 font-semibold">
+        Logística fácil y sin dramas
+      </p>
 
-              <h1 className="text-4xl md:text-5xl font-bold text-[#1e3a8a] mt-3">
-                Balance 💰
-              </h1>
+      <h1 className="text-2xl md:text-5xl font-bold text-[#1e3a8a] mt-2 md:mt-3">
+        Balance 💰
+      </h1>
 
-              <p className="text-slate-600 mt-4 max-w-2xl text-lg">
-                Consulta lo que tus establecimientos han generado y
-                selecciona los servicios que quieres retirar.
-              </p>
-            </div>
+      <p className="text-slate-600 mt-2 md:mt-4 max-w-2xl text-sm md:text-lg">
+        Consulta lo que tus establecimientos han generado y
+        selecciona los servicios que quieres retirar.
+      </p>
+    </div>
 
-            <div className="w-full lg:w-72">
-              <label className="block text-sm font-semibold text-slate-700 mb-2">
-                Filtrar establecimiento
-              </label>
+            <div className="w-full min-w-0 lg:w-72">
+         <label className="block text-xs md:text-sm font-semibold text-slate-700 mb-1.5 md:mb-2">
+          Filtrar establecimiento
+            </label>
 
               <select
                 value={filtroEstablecimiento}
                 onChange={(e) =>
                   setFiltroEstablecimiento(e.target.value)
                 }
-                className="w-full h-12 rounded-xl border border-slate-300 bg-white px-4 text-sm"
+                className="w-full min-w-0 h-11 md:h-12 rounded-xl border border-slate-300 bg-white px-3 md:px-4 text-base md:text-sm"
               >
                 <option value="all">
                   Todos los establecimientos
@@ -584,7 +584,7 @@ setModalExitoOpen(true);
 
         {/* MÉTRICAS */}
 
-        <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <section className="grid grid-cols-2 gap-3 md:gap-4 xl:grid-cols-4">
           <BalanceCard
             label="Generado"
             value={generado}
@@ -616,38 +616,38 @@ setModalExitoOpen(true);
 
         {/* PRÓXIMO CIERRE */}
 
-        <section className="rounded-3xl border border-blue-100 bg-blue-50 p-6 md:p-8">
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-5">
-            <div>
-              <p className="text-xs uppercase tracking-[0.2em] text-blue-500 font-semibold">
-                Próximo cierre semanal
-              </p>
+       <section className="min-w-0 rounded-2xl md:rounded-3xl border border-blue-100 bg-blue-50 p-4 md:p-8">
+  <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 md:gap-5">
+    <div className="min-w-0">
+      <p className="text-[10px] md:text-xs uppercase tracking-[0.2em] text-blue-500 font-semibold">
+        Próximo cierre semanal
+      </p>
 
-              <h2 className="text-2xl font-bold text-[#1e3a8a] mt-2">
-                {semanaActual.length} servicios generados esta semana
-              </h2>
+      <h2 className="text-lg md:text-2xl font-bold text-[#1e3a8a] mt-1 md:mt-2">
+        {semanaActual.length} servicios generados esta semana
+      </h2>
 
-              <p className="text-slate-600 mt-2">
-                Estos servicios podrán solicitarse para retiro a partir del
-                próximo lunes, siempre que estén financieramente liberados.
-              </p>
-            </div>
+      <p className="text-xs md:text-base text-slate-600 mt-2">
+        Estos servicios podrán solicitarse para retiro a partir del
+        próximo lunes, siempre que estén financieramente liberados.
+      </p>
+    </div>
 
-            <div className="md:text-right">
-              <p className="text-sm text-slate-500">
-                Generado esta semana
-              </p>
+    <div className="border-t border-blue-100 pt-3 md:border-0 md:pt-0 md:text-right">
+      <p className="text-xs md:text-sm text-slate-500">
+        Generado esta semana
+      </p>
 
-              <p className="text-3xl font-bold text-[#1e3a8a] mt-1">
-                {formatMoney(generadoSemanaActual)}
-              </p>
-            </div>
-          </div>
-        </section>
+      <p className="text-2xl md:text-3xl font-bold text-[#1e3a8a] mt-1 tabular-nums">
+        {formatMoney(generadoSemanaActual)}
+      </p>
+    </div>
+  </div>
+</section>
 
         {tieneDatosBancarios === false && (
-  <section className="rounded-3xl border border-amber-200 bg-amber-50 p-6 md:p-8">
-    <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+  <section className="min-w-0 rounded-2xl md:rounded-3xl border border-amber-200 bg-amber-50 p-4 md:p-8">
+    <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3 md:gap-5">
       <div>
         <p className="font-bold text-slate-800">
           Registra tu cuenta bancaria
@@ -664,7 +664,7 @@ setModalExitoOpen(true);
         onClick={() =>
           router.push("/establecimiento/datos-bancarios")
         }
-        className="h-11 rounded-xl bg-[#1e3a8a] px-5 font-semibold text-white hover:bg-[#172554]"
+        className="w-full md:w-auto h-11 rounded-xl bg-[#1e3a8a] px-3 md:px-5 text-sm font-semibold text-white hover:bg-[#172554]"
       >
         Registrar cuenta bancaria
       </Button>
@@ -674,35 +674,35 @@ setModalExitoOpen(true);
 
         {/* DISPONIBLES */}
 
-        <section className="bg-white border border-slate-200 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-            <div>
-              <p className="text-xs uppercase tracking-[0.2em] text-slate-400 font-semibold">
-                Servicios disponibles
-              </p>
+        <section className="min-w-0 bg-white border border-slate-200 rounded-2xl md:rounded-3xl p-4 md:p-8 shadow-sm space-y-4 md:space-y-6">
+  <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3 md:gap-4">
+    <div className="min-w-0">
+      <p className="text-[10px] md:text-xs uppercase tracking-[0.2em] text-slate-400 font-semibold">
+        Servicios disponibles
+      </p>
 
-              <h2 className="text-2xl md:text-3xl font-bold text-[#1e3a8a] mt-2">
-                Selecciona qué quieres retirar
-              </h2>
+      <h2 className="text-xl md:text-3xl font-bold text-[#1e3a8a] mt-1 md:mt-2">
+        Selecciona qué quieres retirar
+      </h2>
 
-              <p className="text-slate-500 mt-2">
-                Puedes combinar pedidos de distintos establecimientos
-                en una misma solicitud.
-              </p>
-            </div>
+      <p className="text-sm md:text-base text-slate-500 mt-2">
+        Puedes combinar pedidos de distintos establecimientos
+        en una misma solicitud.
+      </p>
+    </div>
 
             {elegiblesFiltrados.length > 0 && (
               <button
-                onClick={seleccionarTodosVisibles}
-                className="text-sm font-semibold text-blue-600 hover:text-blue-800"
-              >
-                Seleccionar todos
-              </button>
+  onClick={seleccionarTodosVisibles}
+  className="inline-flex min-h-[44px] w-full md:w-auto items-center justify-center rounded-xl border border-blue-100 bg-blue-50 px-3 md:px-4 text-xs md:text-sm font-semibold text-blue-600 transition hover:bg-blue-100"
+>
+  Seleccionar todos
+</button>
             )}
           </div>
 
           {elegiblesFiltrados.length === 0 ? (
-            <div className="py-12 text-center text-slate-500">
+            <div className="rounded-xl md:rounded-2xl bg-slate-50 px-4 py-6 md:py-12 text-center text-sm md:text-base text-slate-500">
               No tienes servicios disponibles para retiro.
             </div>
           ) : (
@@ -724,75 +724,75 @@ setModalExitoOpen(true);
 
                 return (
                   <div
-                    key={est.uuid}
-                    className="border border-slate-200 rounded-2xl overflow-hidden"
-                  >
-                    <div className="bg-slate-50 px-5 py-4 flex items-center justify-between gap-4">
-                      <div className="flex items-center gap-3">
+  key={est.uuid}
+  className="min-w-0 border border-slate-200 rounded-xl md:rounded-2xl overflow-hidden"
+>
+  <div className="bg-slate-50 px-3 py-3 md:px-5 md:py-4 flex items-center justify-between gap-2 md:gap-4">
+    <div className="flex min-w-0 items-center gap-2 md:gap-3">
                         <input
                           type="checkbox"
                           checked={todosSeleccionados}
                           onChange={() =>
                             seleccionarEstablecimiento(est.uuid)
                           }
-                          className="h-4 w-4"
+                          className="h-5 w-5 md:h-4 md:w-4 shrink-0 accent-blue-600"
                         />
 
                         <Building2
-                          size={18}
-                          className="text-blue-600"
-                        />
+  size={18}
+  className="hidden md:block shrink-0 text-blue-600"
+/>
 
-                        <div>
-                          <p className="font-semibold text-slate-800">
-                            {est.nombre}
-                          </p>
+<div className="min-w-0">
+  <p className="break-words text-sm md:text-base font-semibold text-slate-800">
+    {est.nombre}
+  </p>
 
-                          <p className="text-xs text-slate-500">
-                            {movimientosEst.length} servicios disponibles
-                          </p>
-                        </div>
+  <p className="text-[11px] md:text-xs text-slate-500">
+    {movimientosEst.length} servicios disponibles
+  </p>
+</div>
                       </div>
 
-                      <p className="font-bold text-[#1e3a8a]">
-                        {formatMoney(subtotal)}
-                      </p>
+                      <p className="shrink-0 text-sm md:text-base font-bold text-[#1e3a8a] tabular-nums">
+  {formatMoney(subtotal)}
+</p>
                     </div>
 
                     <div className="divide-y divide-slate-100">
                       {movimientosEst.map((mov) => (
                         <label
-                          key={mov.id}
-                          className="px-5 py-4 flex items-center gap-4 hover:bg-slate-50 cursor-pointer"
-                        >
-                          <input
-                            type="checkbox"
-                            checked={seleccionados.includes(mov.id)}
-                            onChange={() =>
-                              toggleMovimiento(mov.id)
-                            }
-                            className="h-4 w-4"
-                          />
+  key={mov.id}
+  className="min-h-[56px] px-3 py-3 md:px-5 md:py-4 flex items-center gap-3 md:gap-4 hover:bg-slate-50 cursor-pointer"
+>
+  <input
+    type="checkbox"
+    checked={seleccionados.includes(mov.id)}
+    onChange={() =>
+      toggleMovimiento(mov.id)
+    }
+    className="h-5 w-5 md:h-4 md:w-4 shrink-0 accent-blue-600"
+  />
 
-                          <div className="flex-1 grid md:grid-cols-3 gap-2 md:items-center">
-                            <div>
-                              <p className="font-semibold text-slate-800">
-                                {mov.pedidos?.folio ||
-                                  `Pedido #${mov.pedido_id}`}
-                              </p>
-                            </div>
+  <div className="min-w-0 flex-1 grid grid-cols-[minmax(0,1fr)_auto] md:grid-cols-3 gap-x-2 gap-y-1 md:gap-2 items-center">
+    <div className="min-w-0">
+      <p className="break-words text-sm md:text-base font-semibold text-slate-800">
+        {mov.pedidos?.folio ||
+          `Pedido #${mov.pedido_id}`}
+      </p>
+    </div>
 
-                            <p className="text-sm text-slate-500">
-                              {formatDate(mov.created_at)}
-                            </p>
+    <p className="row-start-2 md:row-auto text-xs md:text-sm text-slate-500">
+      {formatDate(mov.created_at)}
+    </p>
 
-                            <p className="font-bold text-emerald-600 md:text-right">
-                              {formatMoney(
-                                mov.neto_establecimiento
-                              )}
-                            </p>
-                          </div>
-                        </label>
+    <p className="col-start-2 row-start-1 row-span-2 md:col-auto md:row-auto text-right text-sm md:text-base font-bold text-emerald-600 tabular-nums">
+      {formatMoney(
+        mov.neto_establecimiento
+      )}
+    </p>
+  </div>
+</label>
                       ))}
                     </div>
                   </div>
@@ -804,8 +804,8 @@ setModalExitoOpen(true);
 
         {/* RESUMEN SOLICITUD */}
 
-        <section className="sticky bottom-4 z-20">
-          <div className="bg-[#172554] text-white rounded-3xl px-6 py-5 shadow-xl flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+        <section className="relative md:sticky md:bottom-4 md:z-20">
+          <div className="bg-[#172554] text-white rounded-2xl md:rounded-3xl px-4 py-4 md:px-6 md:py-5 shadow-sm md:shadow-xl flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 md:gap-5">
             <div>
               <p className="text-blue-200 text-sm">
                 Solicitud de retiro
@@ -817,13 +817,13 @@ setModalExitoOpen(true);
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row sm:items-center gap-5">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-3 md:gap-5">
               <div className="sm:text-right">
                 <p className="text-xs text-blue-200">
                   Total a depositar
                 </p>
 
-                <p className="text-3xl font-bold">
+                <p className="text-2xl md:text-3xl font-bold tabular-nums">
                   {formatMoney(totalSeleccionado)}
                 </p>
               </div>
@@ -846,7 +846,7 @@ setModalExitoOpen(true);
         {mensaje && (
   <div
     ref={mensajeRef}
-    className="rounded-2xl border border-red-200 bg-red-50 p-4"
+    className="min-w-0 rounded-xl md:rounded-2xl border border-red-200 bg-red-50 p-3 md:p-4"
   >
     <p className="text-sm font-medium text-red-700">
       {mensaje}
@@ -858,7 +858,7 @@ setModalExitoOpen(true);
         onClick={() =>
           router.push("/establecimiento/datos-bancarios")
         }
-        className="mt-4 h-11 rounded-xl bg-[#1e3a8a] px-5 font-semibold text-white hover:bg-[#172554]"
+        className="mt-3 md:mt-4 w-full md:w-auto h-11 rounded-xl bg-[#1e3a8a] px-3 md:px-5 text-sm font-semibold text-white hover:bg-[#172554]"
       >
         Registrar cuenta bancaria
       </Button>
@@ -867,36 +867,36 @@ setModalExitoOpen(true);
 )}
 
 {modalExitoOpen && (
-  <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 px-4 backdrop-blur-[2px]">
-    <div className="relative w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl sm:p-8">
+  <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/40 px-4 backdrop-blur-[2px]">
+    <div className="relative w-full max-w-md max-h-[85dvh] overflow-y-auto rounded-2xl md:rounded-3xl bg-white p-5 md:p-8 shadow-2xl">
       <button
         type="button"
         onClick={() => setModalExitoOpen(false)}
-        className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+        className="absolute right-3 top-3 md:right-4 md:top-4 flex h-11 w-11 items-center justify-center rounded-full text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
         aria-label="Cerrar"
       >
         <X size={19} />
       </button>
 
-      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
-        <CheckCircle2 size={30} />
+      <div className="flex h-12 w-12 md:h-14 md:w-14 items-center justify-center rounded-xl md:rounded-2xl bg-emerald-50 text-emerald-600">
+        <CheckCircle2 size={28} />
       </div>
 
-      <h2 className="mt-6 text-2xl font-bold text-[#1e3a8a]">
+      <h2 className="mt-4 md:mt-6 text-xl md:text-2xl font-bold text-[#1e3a8a]">
         Retiro solicitado
       </h2>
 
-      <p className="mt-3 text-sm leading-6 text-slate-600">
+      <p className="mt-2 md:mt-3 text-sm leading-relaxed text-slate-600">
         Tu solicitud fue enviada a revisión. Una vez aprobada,
         realizaremos el pago en los próximos días.
       </p>
 
-      <div className="mt-6 rounded-2xl bg-slate-50 p-5">
-        <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+      <div className="mt-4 md:mt-6 rounded-xl md:rounded-2xl bg-slate-50 p-4 md:p-5">
+        <p className="text-[10px] md:text-xs font-semibold uppercase tracking-wide text-slate-400">
           Total solicitado
         </p>
 
-        <p className="mt-1 text-3xl font-bold text-[#1e3a8a]">
+        <p className="mt-1 text-2xl md:text-3xl font-bold text-[#1e3a8a] tabular-nums">
           {formatMoney(montoRetiroSolicitado)}
         </p>
       </div>
@@ -904,7 +904,7 @@ setModalExitoOpen(true);
       <Button
         type="button"
         onClick={() => setModalExitoOpen(false)}
-        className="mt-6 h-12 w-full rounded-xl bg-[#1e3a8a] font-bold text-white hover:bg-[#172554]"
+        className="mt-4 md:mt-6 h-12 w-full rounded-xl bg-[#1e3a8a] font-bold text-white hover:bg-[#172554]"
       >
         Entendido
       </Button>
@@ -928,23 +928,23 @@ function BalanceCard({
   icon: React.ReactNode;
 }) {
   return (
-    <div className="bg-white border border-slate-200 rounded-3xl p-5 md:p-6 shadow-sm">
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
+    <div className="min-w-0 bg-white border border-slate-200 rounded-xl md:rounded-3xl p-3 md:p-6 shadow-sm">
+      <div className="flex flex-col-reverse md:flex-row md:items-start md:justify-between gap-2 md:gap-4">
+        <div className="min-w-0">
+          <p className="text-[10px] md:text-xs font-semibold uppercase tracking-wide text-slate-400">
             {label}
           </p>
 
-          <p className="text-3xl font-bold text-[#1e3a8a] mt-2">
+          <p className="break-words text-xl md:text-3xl font-bold text-[#1e3a8a] mt-1 md:mt-2 tabular-nums">
             {formatMoney(value)}
           </p>
 
-          <p className="text-sm text-slate-500 mt-1">
+          <p className="text-[11px] md:text-sm text-slate-500 mt-1">
             {description}
           </p>
         </div>
 
-        <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-50 text-blue-700">
+        <div className="flex shrink-0 h-8 w-8 md:h-11 md:w-11 items-center justify-center rounded-lg md:rounded-2xl bg-blue-50 text-blue-700">
           {icon}
         </div>
       </div>

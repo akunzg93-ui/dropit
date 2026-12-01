@@ -8,6 +8,19 @@ El formato utilizado sigue el estándar **Keep a Changelog** adaptado a Dropit.
 
 # [1.0.0] - En desarrollo
 
+## 2026-12-01
+
+### Mobile V2 — Establecimiento y Mobile V3 — Cliente/autenticación (local)
+
+- Adaptación responsive de operación, balance, datos bancarios, facturación, registro y configuración fiscal de establecimiento; menú móvil ampliado sin cambiar barra inferior operativa.
+- Cliente: búsqueda local por nombre/dirección/CP, detalles expandibles, paginación visual, agrupación de marcadores y selección única persistente al filtrar. Confirmación del punto redirige tras seis segundos.
+- Tracking, CountdownTimer, evaluaciones, FlowGuideModal, perfiles fiscales compartidos, registro, login, recuperación, verificación y páginas legales homologados. LoginCard híbrido aprobado; Post-login revisado sin cambios.
+- Update password: eliminado registro de sesión en consola y éxito artificial por timeout; se espera resultado de Supabase y se bloquea reenvío tras éxito.
+- Eliminada ruta `/comprador/register`; búsqueda de referencias en app/components/lib sin resultados. Se conservan rutas técnicas del cliente y rol buyer existente.
+- Crear pedido del vendedor presenta cambios de formato únicamente según diff revisado. Sin cambios reportados en APIs, BD, dependencias, administración ni motor financiero.
+- 31 archivos de código afectados (incluida una eliminación); `git diff --check` correcto; build Next.js 16.1.6, TypeScript y 92/92 páginas correctos. Advertencias no bloqueantes de lockfiles y Browserslist.
+- QA funcional móvil/escritorio pendiente; ver Roadmap. No se declara despliegue ni publicación Android. Siguiente bloque: Mobile V4 — Administración; escalabilidad y auditoría de formato después de Google Play.
+
 ## 2026-11-29
 
 ### Mobile V1 — Vendedor (local)
