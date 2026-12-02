@@ -187,23 +187,23 @@ export default function AdminHome() {
   const { kpis, finanzas, control, atencion, zonas } = dashboard;
 
   return (
-    <div className="mx-auto max-w-7xl space-y-8">
+    <div className="mx-auto max-w-7xl min-w-0 space-y-5 md:space-y-8">
 
       {/* HEADER */}
-      <section className="rounded-3xl border border-slate-200 bg-white p-7 shadow-sm md:p-8">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <section className="rounded-2xl md:rounded-3xl border border-slate-200 bg-white p-4 shadow-sm md:p-8">
+        <div className="flex flex-col gap-4 md:gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight text-[#1e3a8a] md:text-4xl">
+            <h1 className="text-2xl font-bold tracking-tight text-[#1e3a8a] md:text-4xl">
               Dashboard
             </h1>
 
-            <p className="mt-2 text-slate-600">
+            <p className="mt-1 md:mt-2 text-sm md:text-base text-slate-600">
               Resumen de la operación de Dropit
             </p>
           </div>
 
           {/* FILTROS */}
-          <div className="flex flex-col gap-3 sm:flex-row">
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:gap-3">
             <div>
               <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-slate-400">
                 Periodo
@@ -214,7 +214,7 @@ export default function AdminHome() {
                 onChange={(e) =>
                   setPeriodo(e.target.value as Periodo)
                 }
-                className="min-w-36 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-700 outline-none transition focus:border-blue-400"
+                className="h-11 w-full min-w-0 sm:min-w-36 rounded-xl border border-slate-200 bg-white px-3 md:px-4 text-base md:text-sm text-slate-700 outline-none transition focus:border-blue-400"
               >
                 <option value="7d">7 días</option>
                 <option value="30d">30 días</option>
@@ -231,7 +231,7 @@ export default function AdminHome() {
               <select
                 value={zona}
                 onChange={(e) => setZona(e.target.value)}
-                className="min-w-40 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-700 outline-none transition focus:border-blue-400"
+                className="h-11 w-full min-w-0 sm:min-w-40 rounded-xl border border-slate-200 bg-white px-3 md:px-4 text-base md:text-sm text-slate-700 outline-none transition focus:border-blue-400"
               >
                 <option value="all">Todas</option>
 
@@ -256,9 +256,9 @@ export default function AdminHome() {
       )}
 
      {/* TUBERÍA OPERATIVA */}
-<section className="space-y-4">
+<section className="space-y-3 md:space-y-4">
   <div>
-    <h2 className="text-xl font-bold text-[#1e3a8a]">
+    <h2 className="text-lg md:text-xl font-bold text-[#1e3a8a]">
       Tubería de pedidos
     </h2>
 
@@ -268,7 +268,7 @@ export default function AdminHome() {
   </div>
 
   {/* FLUJO PRINCIPAL */}
-  <div className="grid grid-cols-1 gap-3 md:grid-cols-5">
+  <div className="grid grid-cols-2 gap-2 md:gap-3 md:grid-cols-5">
     <PipelineCard
       title="Creados"
       value={kpis.pedidos}
@@ -328,11 +328,11 @@ export default function AdminHome() {
 </section>
 
       {/* GRÁFICAS */}
-      <section className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+      <section className="grid grid-cols-1 gap-3 md:gap-5 lg:grid-cols-2">
 
         {/* EVOLUCIÓN */}
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:p-7">
-          <div className="mb-5">
+        <div className="min-w-0 rounded-2xl md:rounded-3xl border border-slate-200 bg-white p-4 shadow-sm md:p-7">
+          <div className="mb-3 md:mb-5">
             <h2 className="text-lg font-bold text-[#1e3a8a]">
               Evolución de pedidos
             </h2>
@@ -342,7 +342,7 @@ export default function AdminHome() {
             </p>
           </div>
 
-          <div className="mt-5 h-[260px] w-full">
+          <div className="mt-3 md:mt-5 h-[185px] md:h-[260px] w-full min-w-0">
   {dashboard.graficas.pedidosTiempo.length > 0 ? (
     <ResponsiveContainer width="100%" height="100%">
       <LineChart
@@ -357,6 +357,11 @@ export default function AdminHome() {
 
         <XAxis
           dataKey="fecha"
+          tickFormatter={(fecha) =>
+            /^\d{4}-\d{2}-\d{2}$/.test(fecha)
+              ? `${fecha.slice(8, 10)}/${fecha.slice(5, 7)}`
+              : fecha
+          }
           tick={{ fontSize: 11, fill: "#64748b" }}
           tickLine={false}
           axisLine={false}
@@ -396,8 +401,8 @@ export default function AdminHome() {
 </div>
 
         {/* ESTADOS */}
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:p-7">
-          <div className="mb-5">
+        <div className="min-w-0 rounded-2xl md:rounded-3xl border border-slate-200 bg-white p-4 shadow-sm md:p-7">
+          <div className="mb-3 md:mb-5">
             <h2 className="text-lg font-bold text-[#1e3a8a]">
               Distribución por estado
             </h2>
@@ -407,7 +412,7 @@ export default function AdminHome() {
             </p>
           </div>
 
-          <div className="mt-5 h-[260px] w-full">
+          <div className="mt-3 md:mt-5 h-[185px] md:h-[260px] w-full min-w-0">
   {dashboard.graficas.pedidosEstado.length > 0 ? (
     <ResponsiveContainer width="100%" height="100%">
       <BarChart
@@ -464,9 +469,9 @@ export default function AdminHome() {
       </section>
 
       {/* FINANZAS */}
-<section className="space-y-4">
+<section className="space-y-3 md:space-y-4">
   <div>
-    <h2 className="text-xl font-bold text-[#1e3a8a]">
+    <h2 className="text-lg md:text-xl font-bold text-[#1e3a8a]">
       Finanzas
     </h2>
 
@@ -478,8 +483,8 @@ export default function AdminHome() {
   {/* RESULTADO ECONÓMICO */}
   
   {/* RESULTADO ECONÓMICO */}
-<div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:p-7">
-  <div className="grid grid-cols-1 items-stretch gap-3 lg:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr]">
+<div className="min-w-0 rounded-2xl md:rounded-3xl border border-slate-200 bg-white p-4 shadow-sm md:p-7">
+  <div className="grid grid-cols-1 items-stretch gap-1.5 lg:gap-3 lg:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr]">
     <FinancialStep
       title="Bruto generado"
       value={formatearMoneda(finanzas.brutoGenerado)}
@@ -516,7 +521,7 @@ export default function AdminHome() {
     />
   </div>
 
-  <div className="mt-4 flex items-center justify-between rounded-2xl border border-blue-100 bg-blue-50/50 px-5 py-4">
+  <div className="mt-3 md:mt-4 flex flex-col md:flex-row md:items-center justify-between gap-2 rounded-xl md:rounded-2xl border border-blue-100 bg-blue-50/50 p-3 md:px-5 md:py-4">
     <div>
       <p className="text-sm font-bold text-[#1e3a8a]">
         Neto establecimientos
@@ -527,7 +532,7 @@ export default function AdminHome() {
       </p>
     </div>
 
-    <p className="text-2xl font-bold text-[#1e3a8a]">
+    <p className="text-xl md:text-2xl font-bold tabular-nums text-[#1e3a8a]">
       {formatearMoneda(finanzas.netoEstablecimientos)}
     </p>
   </div>
@@ -536,8 +541,8 @@ export default function AdminHome() {
 {/* DESTINO DEL NETO */}
 
   {/* DESTINO DEL NETO */}
-  <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:p-7">
-    <div className="mb-5">
+  <div className="min-w-0 rounded-2xl md:rounded-3xl border border-slate-200 bg-white p-4 shadow-sm md:p-7">
+    <div className="mb-3 md:mb-5">
       <h3 className="font-bold text-[#1e3a8a]">
         Destino del neto
       </h3>
@@ -547,7 +552,7 @@ export default function AdminHome() {
       </p>
     </div>
 
-    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+    <div className="grid grid-cols-1 gap-2 md:gap-4 md:grid-cols-2">
       <MoneyStatus
         title="Pagado"
         value={formatearMoneda(finanzas.pagado)}
@@ -555,7 +560,7 @@ export default function AdminHome() {
         tone="emerald"
       />
 
-      <div className="rounded-2xl border border-blue-100 bg-blue-50/40 p-5">
+      <div className="min-w-0 rounded-xl md:rounded-2xl border border-blue-100 bg-blue-50/40 p-3 md:p-5">
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="text-sm font-semibold text-slate-600">
@@ -567,13 +572,13 @@ export default function AdminHome() {
             </p>
           </div>
 
-          <p className="text-2xl font-bold text-[#1e3a8a]">
+          <p className="text-xl md:text-2xl font-bold tabular-nums text-[#1e3a8a]">
             {formatearMoneda(finanzas.pendientePorPagar)}
           </p>
         </div>
 
-        <div className="mt-5 grid grid-cols-2 gap-3">
-          <div className="rounded-xl border border-slate-200 bg-white p-4">
+        <div className="mt-3 md:mt-5 grid grid-cols-2 gap-2 md:gap-3">
+          <div className="min-w-0 rounded-xl border border-slate-200 bg-white p-2.5 md:p-4">
             <p className="text-xs font-medium text-slate-400">
               Disponible
             </p>
@@ -583,7 +588,7 @@ export default function AdminHome() {
             </p>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-4">
+          <div className="min-w-0 rounded-xl border border-slate-200 bg-white p-2.5 md:p-4">
             <p className="text-xs font-medium text-slate-400">
               Retiro en proceso
             </p>
@@ -598,8 +603,8 @@ export default function AdminHome() {
   </div>
 
  {/* CONTROL FINANCIERO */}
-<div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm md:p-7">
-  <div className="mb-5">
+<div className="min-w-0 rounded-2xl md:rounded-3xl border border-slate-200 bg-white p-4 shadow-sm md:p-7">
+  <div className="mb-3 md:mb-5">
     <h3 className="font-bold text-[#1e3a8a]">
       Control financiero
     </h3>
@@ -609,10 +614,10 @@ export default function AdminHome() {
     </p>
   </div>
 
-  <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+  <div className="grid grid-cols-1 gap-2 md:gap-4 md:grid-cols-3">
     {/* FACTURACIÓN */}
     <div
-      className={`rounded-2xl border p-5 ${
+      className={`min-w-0 rounded-xl md:rounded-2xl border p-3 md:p-5 ${
         control.facturasConError > 0
           ? "border-red-200 bg-red-50/50"
           : control.pendienteFacturaOperaciones > 0
@@ -631,12 +636,12 @@ export default function AdminHome() {
           </p>
         </div>
 
-        <span className="text-xl font-bold text-[#1e3a8a]">
+        <span className="text-lg md:text-xl font-bold text-[#1e3a8a]">
           {formatearMoneda(control.pendienteFacturaMonto)}
         </span>
       </div>
 
-      <div className="mt-5 grid grid-cols-3 gap-2">
+      <div className="mt-3 md:mt-5 grid grid-cols-3 gap-1.5 md:gap-2">
         <ControlMiniMetric
           label="Pendientes"
           value={control.pendienteFacturaOperaciones}
@@ -657,7 +662,7 @@ export default function AdminHome() {
 
     {/* CANCELACIONES */}
     <div
-      className={`rounded-2xl border p-5 ${
+      className={`min-w-0 rounded-xl md:rounded-2xl border p-3 md:p-5 ${
         control.cancelacionesSinReintegro > 0
           ? "border-amber-200 bg-amber-50/50"
           : "border-slate-200 bg-slate-50"
@@ -671,7 +676,7 @@ export default function AdminHome() {
         Control de devolución de Coins
       </p>
 
-      <div className="mt-5 grid grid-cols-3 gap-2">
+      <div className="mt-3 md:mt-5 grid grid-cols-3 gap-1.5 md:gap-2">
         <ControlMiniMetric
           label="Cancelados"
           value={control.pedidosCancelados}
@@ -692,7 +697,7 @@ export default function AdminHome() {
 
     {/* REVERSIONES */}
     <div
-      className={`rounded-2xl border p-5 ${
+      className={`min-w-0 rounded-xl md:rounded-2xl border p-3 md:p-5 ${
         control.movimientosRevertidosOperaciones > 0
           ? "border-amber-200 bg-amber-50/50"
           : "border-slate-200 bg-slate-50"
@@ -709,7 +714,7 @@ export default function AdminHome() {
           </p>
         </div>
 
-        <span className="text-xl font-bold text-[#1e3a8a]">
+        <span className="text-lg md:text-xl font-bold text-[#1e3a8a]">
           {formatearMoneda(control.movimientosRevertidosMonto)}
         </span>
       </div>
@@ -727,8 +732,8 @@ export default function AdminHome() {
 
       {/* REQUIEREN ATENCIÓN */}
       <section>
-        <div className="mb-4">
-          <h2 className="text-xl font-bold text-[#1e3a8a]">
+        <div className="mb-3 md:mb-4">
+          <h2 className="text-lg md:text-xl font-bold text-[#1e3a8a]">
             Requieren atención
           </h2>
 
@@ -737,7 +742,7 @@ export default function AdminHome() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-2 md:gap-4 md:grid-cols-3">
 
           <AttentionCard
             title="Retiros"
@@ -765,8 +770,8 @@ export default function AdminHome() {
 
       {/* GESTIÓN */}
       <section>
-        <div className="mb-4">
-          <h2 className="text-xl font-bold text-[#1e3a8a]">
+        <div className="mb-3 md:mb-4">
+          <h2 className="text-lg md:text-xl font-bold text-[#1e3a8a]">
             Gestión
           </h2>
 
@@ -822,7 +827,7 @@ export default function AdminHome() {
 
       {/* LOADING DE ACTUALIZACIÓN */}
       {loading && (
-        <div className="fixed bottom-6 right-6 flex items-center gap-2 rounded-full border border-blue-100 bg-white px-4 py-2 text-sm font-medium text-[#1e40af] shadow-lg">
+        <div className="fixed bottom-24 right-3 md:bottom-6 md:right-6 z-30 flex items-center gap-2 rounded-full border border-blue-100 bg-white px-4 py-2 text-sm font-medium text-[#1e40af] shadow-lg">
           <Loader2 className="h-4 w-4 animate-spin" />
           Actualizando
         </div>
@@ -846,7 +851,7 @@ function PipelineCard({
   last?: boolean;
 }) {
   return (
-    <div className="relative rounded-2xl border border-blue-100 bg-white p-5 shadow-sm">
+    <div className="relative min-w-0 rounded-xl md:rounded-2xl border border-blue-100 bg-white p-3 md:p-5 shadow-sm">
       {!last && (
         <div className="absolute -right-3 top-1/2 z-10 hidden -translate-y-1/2 items-center justify-center rounded-full border border-blue-100 bg-blue-50 px-1.5 text-sm font-bold text-[#2563eb] md:flex">
           →
@@ -855,7 +860,7 @@ function PipelineCard({
 
       <div className="flex items-start justify-between gap-3">
         <div
-          className={`flex h-10 w-10 items-center justify-center rounded-xl border ${
+          className={`flex h-9 w-9 md:h-10 md:w-10 shrink-0 items-center justify-center rounded-xl border ${
             last
               ? "border-emerald-100 bg-emerald-50 text-emerald-600"
               : first
@@ -866,12 +871,12 @@ function PipelineCard({
           {icon}
         </div>
 
-        <span className="text-3xl font-bold text-[#1e3a8a]">
+        <span className="text-2xl md:text-3xl font-bold tabular-nums text-[#1e3a8a]">
           {value}
         </span>
       </div>
 
-      <p className="mt-4 text-sm font-semibold text-slate-600">
+      <p className="mt-2 md:mt-4 text-xs md:text-sm font-semibold text-slate-600">
         {title}
       </p>
     </div>
@@ -897,10 +902,10 @@ function RateCard({
         : "border-red-100 bg-red-50 text-red-600";
 
   return (
-    <div className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+    <div className="flex min-w-0 items-center justify-between gap-3 rounded-xl md:rounded-2xl border border-slate-200 bg-white p-3 md:p-5 shadow-sm">
       <div className="flex items-center gap-3">
         <div
-          className={`flex h-10 w-10 items-center justify-center rounded-xl border ${toneClass}`}
+          className={`flex h-9 w-9 md:h-10 md:w-10 shrink-0 items-center justify-center rounded-xl border ${toneClass}`}
         >
           {icon}
         </div>
@@ -910,7 +915,7 @@ function RateCard({
         </p>
       </div>
 
-      <p className="text-2xl font-bold text-[#1e3a8a]">
+      <p className="text-xl md:text-2xl font-bold tabular-nums text-[#1e3a8a]">
         {value}
       </p>
     </div>
@@ -931,22 +936,22 @@ function AttentionCard({
   icon: React.ReactNode;
 }) {
   const content = (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 hover:border-blue-200 hover:shadow-md">
-      <div className="flex items-center justify-between">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-amber-100 bg-amber-50 text-amber-600">
+    <div className="min-w-0 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 md:block rounded-xl md:rounded-2xl border border-slate-200 bg-white p-3 md:p-5 shadow-sm transition-all duration-300 hover:border-blue-200 hover:shadow-md">
+      <div className="col-span-2 flex items-center justify-between">
+        <div className="flex h-9 w-9 md:h-10 md:w-10 shrink-0 items-center justify-center rounded-xl border border-amber-100 bg-amber-50 text-amber-600">
           {icon}
         </div>
 
-        <span className="text-3xl font-bold text-[#1e3a8a]">
+        <span className="text-2xl md:text-3xl font-bold tabular-nums text-[#1e3a8a]">
           {value}
         </span>
       </div>
 
-      <h3 className="mt-4 font-bold text-[#1e3a8a]">
+      <h3 className="md:mt-4 font-bold text-[#1e3a8a]">
         {title}
       </h3>
 
-      <p className="mt-1 text-sm text-slate-500">
+      <p className="col-span-2 md:mt-1 text-xs md:text-sm text-slate-500">
         {description}
       </p>
     </div>
@@ -967,9 +972,9 @@ function ComingSoonCard({
   icon: React.ReactNode;
 }) {
   return (
-    <div className="rounded-2xl border border-dashed border-blue-100 bg-blue-50/40 p-5">
+    <div className="min-w-0 rounded-xl md:rounded-2xl border border-dashed border-blue-100 bg-blue-50/40 p-3 md:p-5">
       <div className="flex items-center justify-between">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-blue-100 bg-white text-[#2563eb]">
+        <div className="flex h-9 w-9 md:h-10 md:w-10 shrink-0 items-center justify-center rounded-xl border border-blue-100 bg-white text-[#2563eb]">
           {icon}
         </div>
 
@@ -978,7 +983,7 @@ function ComingSoonCard({
         </span>
       </div>
 
-      <h3 className="mt-4 font-bold text-[#1e3a8a]">
+      <h3 className="mt-2 md:mt-4 font-bold text-[#1e3a8a]">
         {title}
       </h3>
 
@@ -1001,7 +1006,7 @@ function ManagementCard({
   return (
     <Link
       href={href}
-      className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-4 text-sm font-semibold text-slate-700 shadow-sm transition-all duration-300 hover:border-blue-200 hover:text-[#1e40af] hover:shadow-md"
+      className="flex min-w-0 min-h-12 items-center gap-2 md:gap-3 rounded-xl border border-slate-200 bg-white px-3 py-3 md:px-4 md:py-4 text-xs md:text-sm font-semibold text-slate-700 shadow-sm transition-all duration-300 hover:border-blue-200 hover:text-[#1e40af] hover:shadow-md"
     >
       <span className="text-[#2563eb]">
         {icon}
@@ -1020,8 +1025,8 @@ function ComingSoonManagementCard({
   icon: React.ReactNode;
 }) {
   return (
-    <div className="flex items-center justify-between gap-3 rounded-xl border border-dashed border-blue-100 bg-blue-50/40 px-4 py-4">
-      <div className="flex items-center gap-3 text-sm font-semibold text-slate-500">
+    <div className="flex min-w-0 flex-col md:flex-row items-start md:items-center justify-between gap-1 md:gap-3 rounded-xl border border-dashed border-blue-100 bg-blue-50/40 px-3 py-3 md:px-4 md:py-4">
+      <div className="flex min-w-0 items-center gap-2 md:gap-3 text-xs md:text-sm font-semibold text-slate-500">
         <span className="text-[#2563eb]">
           {icon}
         </span>
@@ -1029,7 +1034,7 @@ function ComingSoonManagementCard({
         {title}
       </div>
 
-      <span className="text-[10px] font-semibold uppercase tracking-wide text-blue-400">
+      <span className="text-[9px] md:text-[10px] font-semibold uppercase tracking-wide text-blue-400">
         Próximamente
       </span>
     </div>
@@ -1051,27 +1056,27 @@ function FinancialStep({
 }) {
   return (
     <div
-      className={`rounded-2xl border p-4 ${
+      className={`relative min-w-0 rounded-xl md:rounded-2xl border p-3 md:p-4 ${
         highlighted
           ? "border-blue-200 bg-blue-50"
           : "border-slate-200 bg-slate-50/60"
       }`}
     >
-      <div className="flex items-center justify-between gap-3">
-        <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-blue-100 bg-white text-[#2563eb]">
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex h-8 w-8 md:h-9 md:w-9 shrink-0 items-center justify-center rounded-xl border border-blue-100 bg-white text-[#2563eb]">
           {icon}
         </div>
 
-        <p className="text-xl font-bold text-[#1e3a8a]">
+        <p className="text-base md:text-xl font-bold tabular-nums text-[#1e3a8a]">
           {value}
         </p>
       </div>
 
-      <p className="mt-4 text-sm font-bold text-[#1e3a8a]">
+      <p className="mt-1 md:mt-4 text-sm font-bold text-[#1e3a8a]">
         {title}
       </p>
 
-      <p className="mt-1 text-xs text-slate-500">
+      <p className="mt-0.5 md:mt-1 text-[11px] md:text-xs text-slate-500">
         {description}
       </p>
     </div>
@@ -1084,7 +1089,7 @@ function FinancialOperator({
   symbol: string;
 }) {
   return (
-    <div className="flex items-center justify-center text-xl font-bold text-[#2563eb]">
+    <div className="flex h-5 lg:h-auto items-center justify-center text-sm md:text-xl font-bold text-[#2563eb]">
       {symbol}
     </div>
   );
@@ -1105,7 +1110,7 @@ function FinancialMetric({
 }) {
   return (
     <div
-      className={`rounded-2xl border p-5 shadow-sm ${
+      className={`min-w-0 rounded-xl md:rounded-2xl border p-3 md:p-5 shadow-sm ${
         highlighted
           ? "border-blue-200 bg-blue-50/60"
           : "border-slate-200 bg-white"
@@ -1113,7 +1118,7 @@ function FinancialMetric({
     >
       <div className="flex items-start justify-between gap-4">
         <div
-          className={`flex h-10 w-10 items-center justify-center rounded-xl border ${
+          className={`flex h-9 w-9 md:h-10 md:w-10 shrink-0 items-center justify-center rounded-xl border ${
             highlighted
               ? "border-blue-200 bg-white text-[#2563eb]"
               : "border-blue-100 bg-blue-50 text-[#2563eb]"
@@ -1122,12 +1127,12 @@ function FinancialMetric({
           {icon}
         </div>
 
-        <p className="text-2xl font-bold text-[#1e3a8a]">
+        <p className="text-xl md:text-2xl font-bold tabular-nums text-[#1e3a8a]">
           {value}
         </p>
       </div>
 
-      <h3 className="mt-4 font-bold text-[#1e3a8a]">
+      <h3 className="mt-2 md:mt-4 font-bold text-[#1e3a8a]">
         {title}
       </h3>
 
@@ -1155,16 +1160,16 @@ function MoneyStatus({
       : "border-blue-100 bg-blue-50";
 
   return (
-    <div className={`rounded-2xl border p-5 ${toneClass}`}>
+    <div className={`min-w-0 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 md:block rounded-xl md:rounded-2xl border p-3 md:p-5 ${toneClass}`}>
       <p className="text-sm font-semibold text-slate-600">
         {title}
       </p>
 
-      <p className="mt-3 text-3xl font-bold text-[#1e3a8a]">
+      <p className="md:mt-3 text-xl md:text-3xl font-bold tabular-nums text-[#1e3a8a]">
         {value}
       </p>
 
-      <p className="mt-2 text-xs text-slate-500">
+      <p className="col-span-2 md:mt-2 text-xs text-slate-500">
         {description}
       </p>
     </div>
@@ -1182,11 +1187,11 @@ function ControlMiniMetric({
 }) {
   return (
     <div
-      className={`rounded-xl border bg-white p-3 ${
+      className={`min-w-0 rounded-xl border bg-white p-2 md:p-3 ${
         alert ? "border-red-200" : "border-slate-200"
       }`}
     >
-      <p className="text-[11px] text-slate-500">
+      <p className="break-words text-[10px] md:text-[11px] text-slate-500">
         {label}
       </p>
 
@@ -1218,7 +1223,7 @@ function ControlMetric({
         {title}
       </p>
 
-      <p className="mt-3 text-2xl font-bold text-[#1e3a8a]">
+      <p className="mt-3 text-xl md:text-2xl font-bold tabular-nums text-[#1e3a8a]">
         {value}
       </p>
 

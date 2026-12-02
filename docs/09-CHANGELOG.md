@@ -10,6 +10,14 @@ El formato utilizado sigue el estándar **Keep a Changelog** adaptado a Dropit.
 
 ## 2026-12-01
 
+### Mobile V4 — Dashboard administrativo (local, cierre parcial)
+
+- Compactación responsive de `app/admin/layout.tsx` y `app/admin/page.tsx`: header, filtros, indicadores, gráficas, finanzas, atención y gestión. Corrección de codificación UTF-8 durante la iteración.
+- Dashboard aprobado visualmente en iPhone. Sin cambios en APIs, BD, dependencias, permisos ni cálculos financieros.
+- Dos archivos de código modificados; diff reportado: 98 inserciones y 93 eliminaciones. `git diff --check` sin errores reportados; build Next.js 16.1.6, TypeScript y 92/92 páginas correctos. Advertencias no bloqueantes de LF/CRLF, lockfiles y Browserslist.
+- Por decisión de producto se pospone el resto de Administración para rediseño funcional y visual. Hallazgos de navegación y conciliación financiera registrados en Roadmap; no corregidos.
+- Siguiente fase: auditoría de arquitectura Capacitor antes de implementar. Commit/push y despliegue de V4 pendientes al cierre documental.
+
 ### Mobile V2 — Establecimiento y Mobile V3 — Cliente/autenticación (local)
 
 - Adaptación responsive de operación, balance, datos bancarios, facturación, registro y configuración fiscal de establecimiento; menú móvil ampliado sin cambiar barra inferior operativa.
@@ -19,7 +27,7 @@ El formato utilizado sigue el estándar **Keep a Changelog** adaptado a Dropit.
 - Eliminada ruta `/comprador/register`; búsqueda de referencias en app/components/lib sin resultados. Se conservan rutas técnicas del cliente y rol buyer existente.
 - Crear pedido del vendedor presenta cambios de formato únicamente según diff revisado. Sin cambios reportados en APIs, BD, dependencias, administración ni motor financiero.
 - 31 archivos de código afectados (incluida una eliminación); `git diff --check` correcto; build Next.js 16.1.6, TypeScript y 92/92 páginas correctos. Advertencias no bloqueantes de lockfiles y Browserslist.
-- QA funcional móvil/escritorio pendiente; ver Roadmap. No se declara despliegue ni publicación Android. Siguiente bloque: Mobile V4 — Administración; escalabilidad y auditoría de formato después de Google Play.
+- QA funcional móvil/escritorio pendiente; ver Roadmap. Commit/push confirmados por el usuario; despliegue Vercel iniciado, resultado final no confirmado. Sin publicación Android. Siguiente bloque de esa sesión: Mobile V4 — Administración; escalabilidad y auditoría de formato después de Google Play.
 
 ## 2026-11-29
 

@@ -60,9 +60,10 @@
 ## Mobile — actualización 01/12/2026
 
 - **Mobile V1 — Vendedor:** adaptación visual aprobada, commit `da533f9` enviado a GitHub.
-- **Mobile V2 — Establecimiento y Mobile V3 — Cliente/autenticación:** homologación visual local aprobada; build Next.js 16.1.6, TypeScript y 92/92 páginas correctos. Cierre documental previo al commit/push; no se declara despliegue.
-- **Siguiente bloque: Mobile V4 — Administración.** Revisar layout y admin.css antes de adaptar dashboard, usuarios, establecimientos (listado, alta y detalle), Coins, retiros, devoluciones y protección. Sin cambios administrativos en V2/V3.
-- **Después: Capacitor / Android.** Definir arquitectura compatible con App Router, APIs dinámicas, sesión, OAuth, Stripe y navegación antes de instalar Capacitor. Compilar, probar en dispositivo y preparar publicación en Google Play. No implementado.
+- **Mobile V2 — Establecimiento y Mobile V3 — Cliente/autenticación:** homologación visual local aprobada; build Next.js 16.1.6, TypeScript y 92/92 páginas correctos. Commit/push completados según confirmación del usuario; despliegue Vercel iniciado, sin confirmación de resultado final.
+- **Mobile V4 — Administración (cierre parcial):** layout y dashboard homologados y aprobados visualmente; build Next.js 16.1.6, TypeScript y 92/92 páginas correctos. Commit/push de este bloque pendientes al actualizar este documento. Usuarios, establecimientos (listado, alta y detalle), Coins, retiros, devoluciones y protección se posponen para rediseño funcional y visual integral.
+- **Siguiente bloque: auditoría de arquitectura Capacitor / Android.** Evaluar alternativas compatibles con App Router, APIs dinámicas, sesión, OAuth/deep links, Stripe y políticas de tiendas, QR, mapas, archivos, navegación y coexistencia web/PWA antes de instalar dependencias o elegir arquitectura. Después implementar, compilar, probar en dispositivo y preparar Google Play; iOS posteriormente. No implementado.
+- **Administración — fase posterior:** rediseño integral de módulos pendientes; revisar enlace `/logout` y cierre de sesión, header redundante en móvil, acceso inexistente `/admin/mapa`, tarjeta Devoluciones sin enlace y ausencia de acceso a Protección desde Gestión. Conciliar diferencia observada de $6.30 MXN entre bruto menos cargo Dropit y neto de establecimientos; origen no confirmado, revisar retenciones y demás conceptos V2 antes de cambiar cálculos o textos.
 
 ### QA funcional y Go Live Audit pendientes
 

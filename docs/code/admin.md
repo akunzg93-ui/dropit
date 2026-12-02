@@ -6,7 +6,7 @@
 >
 > Estado: En construcción
 >
-> Última actualización: 06/09/2026
+> Última actualización: 01/12/2026
 
 ---
 
@@ -38,10 +38,13 @@ Su responsabilidad es administrar la red Dropit.
 | /admin | Dashboard administrativo |
 | /admin/usuarios | Administración de usuarios |
 | /admin/establecimientos | Administración de establecimientos |
-| /admin/mapa | Mapa general |
+| /admin/mapa | Acceso previsto; ruta no presente en build actual |
 | /admin/coins | Administración de Coins |
 | /admin/proteccion | Configuración de protección |
 | /admin/retiros | Administración de retiros |
+| /admin/devoluciones | Administración de devoluciones |
+| /admin/establecimientos/nuevo | Alta de establecimiento |
+| /admin/establecimientos/[id] | Detalle de establecimiento |
 
 ---
 
@@ -63,28 +66,23 @@ Su función es supervisar y configurar la plataforma.
 
 Muestra una vista general de la operación de Dropit y ofrece accesos rápidos a los módulos administrativos.
 
-## Métricas
+## Implementación actual
 
-- Establecimientos registrados.
-- Pedidos.
-- Incidencias.
-- Saldo pendiente para establecimientos.
-- Retiros pendientes.
+- `app/admin/layout.tsx`: consulta usuario y `profiles.role`; redirige a `/login` sin usuario y a `/` si no es admin. Esta comprobación de interfaz no sustituye autorización server-side. Header sticky y contenido responsive. `admin.css` sin cambios.
+- `app/admin/page.tsx`: consulta `GET /api/orders/admin/dashboard` con parámetros `period` (7d, 30d, 90d, all) y `zona`, y token Bearer de la sesión Supabase. Periodo inicial 30d, zona all. La consulta se repite al cambiar filtros. No se inspeccionó el endpoint en esta fase, por lo que no se certifican sus tablas ni fórmulas internas.
 
-## Tablas consultadas
+## Información mostrada
 
-- establecimientos
-- pedidos
-- incidencias
-- balance_movimientos
-- retiros
+- Tubería: creados, pendientes de aceptación, en tránsito, pendientes de recolección y entregados; tasas de entrega, devolución y cancelación.
+- Gráficas Recharts: evolución temporal y distribución por estado.
+- Finanzas: bruto, comisión, IVA de comisión, cargo Dropit, neto, pagado, pendiente por pagar, disponible y retiro en proceso. Control de facturación, reintegros y reversiones.
+- Atención: retiros, devoluciones y soporte previsto. Gestión: establecimientos, retiros, usuarios, Coins, mapa previsto, soporte y P&L previstos.
 
-## Accesos rápidos
+## Mobile V4 — cierre parcial
 
-- Retiros.
-- Establecimientos.
-- Pedidos.
-- Coins.
+Header compacto, filtros en una fila móvil, tarjetas responsive, gráficas de 185 px en móvil y 260 px desde md, fechas ISO abreviadas en el eje temporal, finanzas y atención compactas. Dashboard aprobado visualmente en iPhone; build 92/92 correcto. Sin cambios en lógica de negocio ni API.
+
+Pendientes: verificar cierre de sesión (`/logout` no figura en build), header redundante móvil, enlace a mapa inexistente, enlace de devoluciones ausente en tarjeta de atención y acceso a protección ausente en Gestión. Revisar diferencia financiera observada de $6.30 MXN; no se confirmó su origen. Los restantes módulos se posponen para rediseño integral, no se consideran homologados.
 
 ---
 
