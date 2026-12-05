@@ -1,0 +1,14 @@
+[
+    {
+        "relation": [
+            "delegate_permission/common.handle_all_urls"
+        ],
+        "target": {
+            "namespace": "android_app",
+            "package_name": "net.dropitt.app",
+            "sha256_cert_fingerprints": [
+                "7A:4E:33:EC:28:82:BC:0D:0E:FE:6C:4C:86:6F:E9:82:72:A7:4C:98:42:48:91:40:A2:17:7E:22:88:7C:5B:C5"
+            ]
+        }
+    }
+]
