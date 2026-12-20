@@ -2,11 +2,11 @@
 
 > Documento Oficial
 >
-> Versión: 1.2
+> Versión: 1.3
 >
 > Estado: En construcción
 >
-> Última actualización: 01/12/2026
+> Última actualización: 20/12/2026
 
 ---
 
@@ -25,6 +25,10 @@ Los registros específicos de vendedor y establecimiento envían metadata explí
 `handle_new_user_dynamic()` crea `profiles` y sólo copia roles públicos permitidos (`vendor`, `establishment`, `buyer`). `admin` nunca puede asignarse desde metadata del cliente. Si `acepta_terminos = true`, el trigger registra en `aceptaciones_legales` las versiones de Términos y Privacidad.
 
 Versión vigente en QA: `2026-09`.
+
+Desde el 20/12/2026, `app/vendedor/register/page.jsx` y `app/establecimiento/register/page.jsx` utilizan exclusivamente `supabase.auth.signUp` con correo, contraseña y metadata legal. Se eliminan las llamadas al endpoint propio de verificación y los cierres de sesión dentro del registro. QA tiene **Confirm email** habilitado; antes de confirmar no se permite iniciar sesión con contraseña. El registro dirige a `/verificar`, que informa al usuario y permite volver al login; no verifica el token por sí mismo ni implementa reenvío.
+
+Supabase envía la plantilla Confirm sign up mediante SMTP de Resend. El enlace usa `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&amp;type=email`. Se elimina `app/api/orders/auth/send-verification/route.ts`, que generaba un magic link administrativo. No se usa magic link como sustituto de confirmación de alta.
 
 ---
 
@@ -96,7 +100,11 @@ La antigua ruta `/seleccionar-rol` fue eliminada: ningún usuario autenticado pu
 
 # Ruta: /auth/confirm
 
-Procesa enlaces de recuperación y verificación mediante `verifyOtp()`. `recovery` redirige a `/update-password`; otros casos continúan hacia `/post-login`.
+Procesa `token_hash` y `type` mediante `verifyOtp()` y persiste las cookies de sesión. `recovery` redirige a `/update-password`; otros casos continúan hacia `/post-login`. Actualmente no hay lista explícita de tipos admitidos; token ausente o inválido redirige a `/reset-password` con parámetro `error`. Ver pendientes de seguridad.
+
+# Recuperación de contraseña
+
+`/reset-password` llama a `resetPasswordForEmail(email, { redirectTo: origin + "/auth/confirm" })`. La plantilla Reset password usa `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&amp;type=recovery`. Tras verificar el token, `/update-password` exige contraseña de al menos seis caracteres y confirmación coincidente, espera `updateUser({ password })`, informa éxito sólo sin error, cierra sesión y dirige a `/login` tras 1200 ms. No se usa la tabla `password_resets` en este flujo; no se elimina sin auditar dependencias.
 
 ---
 
@@ -126,3 +134,17 @@ Se validaron altas por correo y Google OAuth para vendedor y establecimiento. En
 - `/post-login` revisado sin cambios: sigue siendo router por rol, no selector de perfil. Comprueba usuario y correo confirmado, espera hidratación y reintenta consulta de perfil. No se elimina.
 - `/update-password`: se elimina getSession usado sólo para imprimir sesión y el `Promise.race` que declaraba éxito tras ocho segundos. Se espera `supabase.auth.updateUser({ password })` y se confirma únicamente si no devuelve error. Guard de envío `loading || mensaje` y botón deshabilitado tras éxito; se conserva cierre de sesión y redirección a login tras 1200 ms.
 - Riesgos pendientes: espera prolongada sin timeout propio, fallo de signOut durante redirección diferida y QA real de recuperación, correo, OAuth y registro. El build correcto no verifica esos flujos.
+
+---
+
+# QA — 20/12/2026
+
+- Alta por correo de vendedor y establecimiento, confirmación nativa y navegación posterior probadas. En vendedor se comprobó bloqueo antes de confirmar y acceso posterior con contraseña. En establecimiento se observó confirmación y sesión; no consta prueba separada de login con contraseña tras cerrar sesión.
+- Cuenta de vendedor creada con correo y luego vinculada mediante Google: una fila de `auth.users`, dos identidades (`email`, `google`) con el mismo UUID, rol `vendor`, contraseña almacenada y una aceptación legal. Acceso alternando ambos métodos confirmado por el usuario.
+- Recuperación completa y pruebas posteriores (contraseña anterior rechazada, nueva aceptada y acceso Google) confirmadas por el usuario. Falta repetir consulta de integridad posterior al cambio de contraseña.
+- Build local correcto tras eliminar `.next` por referencias generadas a la ruta eliminada. No consta commit/push de este bloque ni despliegue a Producción.
+- Reenvío reportado funcional; mecanismo no inspeccionado. Secure password change activado en QA y recuperación posterior probada. Se conserva mínimo de seis caracteres.
+- `/auth/confirm` sólo admite `email` y `recovery`. Tipo no permitido: `/login?error=invalid_type`; token ausente o inválido: `/verificar` o `/reset-password` con `error=missing_token` o `error=invalid_token`. Pruebas acordadas de token ausente, inválido, reutilizado, tipo no permitido y cambio sin sesión reportadas correctas.
+- Logs temporales retirados; callback, confirm y post-login registran únicamente códigos de error. Diff de post-login sin espacios confirma que no cambia la redirección por rol. Build final Next.js 16.1.6 y TypeScript correcto, 91/91 páginas.
+- Siguiente commit: protección de acceso directo a `/update-password` y mensajes visuales para enlaces inválidos/vencidos. Supabase permite cambio de contraseña propia con sesión normal reciente; no confundir protección visual con autorización.
+- Otros pendientes: Google-first → contraseña, alta OAuth nueva tras cambios, prueba específica de expiración y sesión >24 h, integridad posterior a reset, sesión obsoleta, móvil/PWA y Producción. Ver `../11-SEGURIDAD.md` y ADR-023.

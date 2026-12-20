@@ -40,7 +40,7 @@ const response = NextResponse.redirect(postLoginUrl);
     const { error } = await supabase.auth.exchangeCodeForSession(code);
 
     if (error) {
-      console.error("Error exchangeCodeForSession:", error);
+      console.error("[Auth Callback] Error:", error.code ?? "unknown");
       return NextResponse.redirect(`${url.origin}/login?error=auth_callback`);
     }
   }

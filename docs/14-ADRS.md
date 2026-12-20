@@ -786,3 +786,34 @@ La generación de estado acepta movimientos V2 en MXN con importes consistentes.
 - Mantener APIs autenticadas, archivos privados y `tipo_emisor = dropit` asociado a `retiro_id`.
 - La tasa/base de retenciones conserva la advertencia de validación profesional; el PDF no prueba su aplicabilidad.
 - Verificar filtros del panel, signos negativos, entorno PDF/PAC y descarga en Vercel antes de cerrar despliegue.
+
+---
+
+# ADR-023
+
+## Confirmación de correo y recuperación mediante Supabase Auth nativo
+
+**Estado:** Aceptada e implementada en QA/local; pruebas funcionales y negativas acordadas realizadas. Producción y mejoras adicionales pendientes.
+**Fecha:** 20/12/2026
+
+### Contexto
+
+El registro combinaba `signUp` con una ruta propia que generaba magic links administrativos y enviaba correo mediante Resend. En QA se detectó confirmación automática por configuración y una cuenta sin contraseña almacenada; no se demostró la causa de esta última. Se requiere separar confirmación de alta de inicio de sesión y conservar identidad, rol y aceptación legal al alternar proveedores.
+
+### Alternativas
+
+- Mantener envío y generación administrativa propios.
+- Delegar confirmación, recuperación y tokens a Supabase Auth, con SMTP Resend y plantillas institucionales.
+
+### Decisión
+
+Adoptar la segunda alternativa. Habilitar Confirm email; usar `signUp` y `resetPasswordForEmail`, verificar TokenHash en `/auth/confirm` con tipos `email` y `recovery` según plantilla y usar `updateUser` para cambiar contraseña. Retirar el endpoint propio de verificación. Mantener OAuth, reglas de rol, aceptación legal y correos operativos/fiscales existentes. La vinculación de identidades verificadas por correo se deja a Supabase; no crear cuentas paralelas ni reasignar roles por proveedor.
+
+### Consecuencias
+
+- Plantillas y SMTP son configuración externa por entorno; homologar visualmente sin asumir sincronización automática con TypeScript.
+- QA comprobó una cuenta email → Google con dos identidades y una aceptación legal; recuperación y acceso posterior reportados exitosos. No generalizar a Google-first sin pruebas.
+- Reenvío reportado funcional (mecanismo no inspeccionado). Tipos de token restringidos, pruebas negativas acordadas correctas y logs sanitizados. Helper administrativo sin uso eliminado del cliente público.
+- Secure password change habilitado en QA; recuperación posterior validada. Mantener mínimo de seis caracteres sin requisitos adicionales por ahora. Prueba de sesión antigua y expiración específica pendientes.
+- Protección de acceso directo y mensajes visuales de error se difieren al siguiente commit. Producción pendiente. No eliminar tablas históricas sin comprobar dependencias.
+- No se cambia el modelo financiero ni el flujo operativo.

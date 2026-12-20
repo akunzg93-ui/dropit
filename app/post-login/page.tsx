@@ -49,65 +49,65 @@ function PostLoginContent() {
         await new Promise((resolve) => setTimeout(resolve, 400));
       }
 
-    // Usuario nuevo proveniente de un flujo OAuth conocido.
-if (!profile?.role) {
-  if (
-    requestedRole === "vendor" ||
-    requestedRole === "establishment"
-  ) {
-    router.replace(
-      `/completar-registro?role=${requestedRole}`
-    );
-    return;
-  }
+      // Usuario nuevo proveniente de un flujo OAuth conocido.
+      if (!profile?.role) {
+        if (
+          requestedRole === "vendor" ||
+          requestedRole === "establishment"
+        ) {
+          router.replace(
+            `/completar-registro?role=${requestedRole}`
+          );
+          return;
+        }
 
-  // Perfil sin rol y sin un origen de registro válido.
-  // No permitimos seleccionar el rol libremente.
-  await supabase.auth.signOut();
-  router.replace("/login");
-  return;
-}
+        // Perfil sin rol y sin un origen de registro válido.
+        // No permitimos seleccionar el rol libremente.
+        await supabase.auth.signOut();
+        router.replace("/login");
+        return;
+      }
 
       if (profile.role === "vendor") {
         router.replace("/vendedor/dashboard");
         return;
       }
 
-   if (profile.role === "establishment") {
-  const {
-    data: establecimientos,
-    error: establecimientoError,
-  } = await supabase
-    .from("establecimientos")
-    .select("id")
-    .eq("usuario_id", user.id)
-    .limit(1);
+      if (profile.role === "establishment") {
+        const {
+          data: establecimientos,
+          error: establecimientoError,
+        } = await supabase
+          .from("establecimientos")
+          .select("id")
+          .eq("usuario_id", user.id)
+          .limit(1);
 
-  if (establecimientoError) {
-    console.error(
-      "Error revisando establecimientos:",
-      establecimientoError
-    );
+        if (establecimientoError) {
+          console.error(
+            "[Post Login] Error revisando establecimientos:",
+            establecimientoError.code ?? "unknown"
+          );
 
-    router.replace("/establecimiento/estado");
-    return;
-  }
+          router.replace("/establecimiento/estado");
+          return;
+        }
 
-  // Nunca ha registrado una ubicación.
-  if (
-    !establecimientos ||
-    establecimientos.length === 0
-  ) {
-    router.replace("/establecimiento");
-    return;
-  }
+        // Nunca ha registrado una ubicación.
+        if (
+          !establecimientos ||
+          establecimientos.length === 0
+        ) {
+          router.replace("/establecimiento");
+          return;
+        }
 
-  // Ya tiene al menos un establecimiento registrado.
-  // La configuración fiscal se administra por separado
-  // y no bloquea el acceso al panel.
-  router.replace("/establecimiento/estado");
-  return;
-}
+        // Ya tiene al menos un establecimiento registrado.
+        // La configuración fiscal se administra por separado
+        // y no bloquea el acceso al panel.
+        router.replace("/establecimiento/estado");
+        return;
+      }
 
       if (profile.role === "buyer") {
         router.replace("/comprador");
@@ -120,13 +120,13 @@ if (!profile?.role) {
       }
 
       // Rol desconocido o no soportado.
-await supabase.auth.signOut();
-router.replace("/login");
+      await supabase.auth.signOut();
+      router.replace("/login");
     }
 
     checkRole();
 
- }, [router, requestedRole]);
+  }, [router, requestedRole]);
 
   return (
     <div className="flex items-center justify-center h-screen">

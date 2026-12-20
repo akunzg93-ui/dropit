@@ -61,7 +61,7 @@ export default function RegisterEstablecimiento() {
 
     setLoading(true);
 
-    const { data, error } = await supabase.auth.signUp({
+    const { error } = await supabase.auth.signUp({
       email,
       password,
       options: {
@@ -75,26 +75,10 @@ export default function RegisterEstablecimiento() {
       },
     });
 
-    console.log("SIGNUP DATA:", data);
-    console.log("SIGNUP ERROR:", error);
-
     if (error) {
-      console.error(error);
       setMensaje("Hubo un error al registrarte: " + error.message);
       setLoading(false);
       return;
-    }
-
-    await supabase.auth.signOut();
-
-    try {
-      await fetch("/api/orders/auth/send-verification", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
-      });
-    } catch (err) {
-      console.error("Error enviando correo:", err);
     }
 
     setLoading(false);
@@ -155,7 +139,7 @@ export default function RegisterEstablecimiento() {
               />
 
               <div className="mt-2 md:mt-3 flex flex-wrap gap-1.5 md:gap-2">
-                {["@Gmail.com", "@hotmail.com", "@outlook.com"].map(
+                {["@gmail.com", "@hotmail.com", "@outlook.com"].map(
                   (dominio) => (
                     <button
                       key={dominio}

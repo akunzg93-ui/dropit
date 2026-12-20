@@ -3,7 +3,7 @@
 > Documento Oficial  
 > Versión: 1.1  
 > Estado: En construcción  
-> Última actualización: 31/08/2026
+> Última actualización: 20/12/2026
 
 # Responsabilidad
 
@@ -74,3 +74,13 @@ La RPC `public.liberar_movimiento_financiero_v2(p_movimiento_id bigint) RETURNS 
 ### Reglas fiscales parametrizadas
 
 `fiscal_reglas_v2` conserva tasas, versión y vigencia; la determinación almacena snapshot para evitar recalcular periodos históricos cuando cambien porcentajes en 2027. Configuración QA 2026 utilizada en pruebas: ISR 2.5% sobre subtotal sin IVA e IVA retenido equivalente al 50% del IVA del servicio, para las reglas actualmente registradas. Los porcentajes de 2027 están pendientes de indicación del contador; crear nuevas reglas por vigencia, no sobrescribir históricas.
+
+---
+
+# Configuración Auth — 20/12/2026
+
+QA (`entregas-web`): Confirm email habilitado; Site URL `http://localhost:3000`; redirecciones locales incluyen `/auth/confirm` y `/auth/callback`. SMTP personalizado Resend y plantillas Confirm sign up / Reset password homologadas. Producción (`dropit prod`) no modificada; verificar Site URL pública, allowlist y plantillas antes de liberar. No copiar URLs localhost a Producción.
+
+`auth.users` representa la cuenta; `auth.identities` permite identidades email y Google vinculadas al mismo usuario. `profiles.role` y `aceptaciones_legales` no se duplicaron en la prueba de vinculación. `password_resets` permanece en BD; el flujo revisado usa Auth nativo. Ver `auth.md`.
+
+Secure password change habilitado en QA: reautenticación para cambios de contraseña con sesión de más de 24 horas; recuperación posterior validada, prueba específica de sesión antigua pendiente. Secure email change permanece habilitado; mínimo seis caracteres, sin composición adicional ni contraseña actual obligatoria. OTP de 3600 segundos. `lib/supabaseClient.ts` exporta únicamente el cliente público de navegador; eliminado helper administrativo sin uso. No se modificó Producción.

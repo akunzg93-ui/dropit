@@ -8,9 +8,21 @@ export async function GET(request: Request) {
   const tokenHash = url.searchParams.get("token_hash");
   const type = url.searchParams.get("type");
 
-  if (!tokenHash || !type) {
+  // Validar tipos de token permitidos
+  if (type !== "email" && type !== "recovery") {
     return NextResponse.redirect(
-      `${url.origin}/reset-password?error=missing_token`
+      `${url.origin}/login?error=invalid_type`
+    );
+  }
+
+  // Determinar pantalla de error según el flujo
+  const errorPath =
+    type === "recovery" ? "/reset-password" : "/verificar";
+
+  // Validar existencia del token
+  if (!tokenHash) {
+    return NextResponse.redirect(
+      `${url.origin}${errorPath}?error=missing_token`
     );
   }
 
@@ -43,13 +55,14 @@ export async function GET(request: Request) {
 
   const { error } = await supabase.auth.verifyOtp({
     token_hash: tokenHash,
-    type: type as any,
+    type,
   });
 
   if (error) {
-    console.error("Error verificando token:", error);
+    console.error("[Auth Confirm] Error:", error.code ?? "unknown");
+
     return NextResponse.redirect(
-      `${url.origin}/reset-password?error=invalid_token`
+      `${url.origin}${errorPath}?error=invalid_token`
     );
   }
 

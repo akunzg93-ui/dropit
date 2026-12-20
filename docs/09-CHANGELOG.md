@@ -8,6 +8,16 @@ El formato utilizado sigue el estándar **Keep a Changelog** adaptado a Dropit.
 
 # [1.0.0] - En desarrollo
 
+## 2026-12-20
+
+### Autenticación — confirmación y recuperación nativas (QA/local)
+
+- Habilitada confirmación obligatoria de correo en Supabase QA. Se observó una cuenta de prueba anterior sin contraseña almacenada; no se estableció causa raíz.
+- Registros vendedor/establecimiento dejan de llamar al endpoint propio y eliminan signOut dentro del alta; se conserva metadata de rol y aceptación legal. Eliminada ruta `app/api/orders/auth/send-verification/route.ts`.
+- Plantillas Confirm sign up y Reset password homologadas con diseño Dropit y enlaces TokenHash hacia `/auth/confirm`. SMTP Resend existente conservado. Se corrigió un error de renderizado HTML de plantilla durante QA.
+- Validación de alta, bloqueo previo a confirmación (vendedor), confirmación, vinculación Google con mismo UUID y aceptación única, y recuperación funcional con contraseña nueva y Google reportada por usuario. Falta consulta de integridad posterior al reset.
+- Build local correcto tras limpiar `.next`; advertencias de lockfiles/Browserslist no corregidas. Pendientes de seguridad y reenvío registrados en Roadmap y ADR-023. No consta commit/push ni cambios en Producción.
+
 ## 2026-12-01
 
 ### Mobile V4 — Dashboard administrativo (local, cierre parcial)
@@ -405,3 +415,11 @@ El formato utilizado sigue el estándar **Keep a Changelog** adaptado a Dropit.
 - Se agregó a la pantalla de facturación del establecimiento el historial desplegable de **Facturas entregadas**, contadores de pendientes/entregadas/total y acceso a **Ver factura**; verificado en QA.
 - `invoice_requests.estado` permaneció `solicitada` en la verificación; no se modificó el contrato de estados.
 - Sin cambios de backend, base de datos ni lógica financiera para el historial. Prueba exitosa del camino positivo; escenarios negativos y conciliación fuera de este cierre.
+
+## 2026-12-20 — Cierre local de autenticación y seguridad
+
+- Secure password change habilitado en QA; recuperación y accesos posteriores reportados correctos. Reenvío reportado funcional.
+- Restricción de tipos de token a `email` y `recovery`; pruebas negativas acordadas reportadas correctas (ausente, inválido, reutilizado, tipo no permitido y cambio sin sesión).
+- Limpieza de logs temporales y sanitización de errores; eliminación de helper administrativo sin uso del cliente público. Sin cambio de lógica de post-login.
+- Build Next.js 16.1.6, TypeScript y 91/91 páginas correctos; advertencias de lockfiles y Browserslist no bloqueantes.
+- Siguiente commit: protección de acceso directo a recuperación y mensajes visuales de error. Producción, commit/push y auditoría integral pendientes al cierre de esta revisión.

@@ -215,3 +215,22 @@ Los webhooks verifican `stripe-signature` con `STRIPE_WEBHOOK_SECRET`. La acredi
 # Recuperación de contraseña — corrección 01/12/2026
 
 En `app/update-password/page.tsx` se elimina la impresión de la sesión (incluidos posibles tokens) y la consulta utilizada exclusivamente para ese registro. Se elimina la confirmación artificial por timeout de ocho segundos: sólo se informa éxito tras respuesta sin error de `supabase.auth.updateUser`. Se impide reenvío durante carga o tras confirmación. No se modifican políticas, RPC, cookies ni configuración de Supabase. Pendiente probar recuperación real, cierre de sesión, errores y espera prolongada; no se declara auditoría integral de seguridad.
+
+---
+
+# Autenticación nativa — revisión 20/12/2026
+
+Se habilita confirmación obligatoria en QA y se retira la ruta pública de generación administrativa de magic links, que aceptaba correo del cliente y registraba datos del enlace en consola. La confirmación y recuperación usan tokens nativos verificados por Supabase; no se envía contraseña ni correo como parámetro adicional del enlace. La recuperación funcional fue confirmada por el usuario, incluyendo acceso con nueva contraseña y Google. No se declara auditoría integral ni despliegue.
+
+Controles implementados en QA/local:
+
+- `/auth/confirm` admite exclusivamente `email` y `recovery`; tokens ausentes o inválidos redirigen a `/verificar` o `/reset-password` según tipo; tipo no permitido redirige a `/login`. Pruebas negativas acordadas (incluida reutilización) reportadas correctas por el usuario; prueba específica de expiración pendiente.
+- Secure password change habilitado en QA: sesiones de más de 24 horas requieren reautenticación para cambiar contraseña. Recuperación y acceso posterior probados; falta probar específicamente una sesión antigua. Se conserva mínimo de seis caracteres, sin requisitos adicionales de composición ni exigencia de contraseña actual.
+- Eliminados logs temporales y registros completos de errores de autenticación; se conservan códigos de error en callback, confirm y post-login. Eliminado helper administrativo sin uso de `lib/supabaseClient.ts`; no se afirma exposición previa de secretos ni auditoría completa de bundle.
+- Reenvío reportado funcional; mecanismo no inspeccionado. Build local correcto (91/91).
+
+Pendientes:
+
+- Siguiente commit: protección de acceso directo a `/update-password` y mensajes visuales para enlaces inválidos/vencidos. Sin sesión, el cambio fue rechazado según prueba del usuario; una sesión normal reciente puede cambiar su propia contraseña mediante Auth nativo. Ocultar el formulario no es una frontera de autorización.
+- Revisar límites de envío, mensajes que no revelen existencia de cuentas, sesiones obsoletas, errores de signOut/espera prolongada, integridad posterior a reset, Google-first, alta OAuth nueva, móvil/PWA y configuración de Producción.
+- Auditoría de autorización de APIs operativas y financieras pendiente. No se modificó Producción.

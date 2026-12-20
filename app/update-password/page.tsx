@@ -46,7 +46,6 @@ export default function UpdatePasswordPage() {
       const result = await supabase.auth.updateUser({ password });
 
       if (result.error) {
-        console.error("Error actualizando contraseña:", result.error);
 
         const msg = result.error.message?.toLowerCase() || "";
 
@@ -70,7 +69,6 @@ export default function UpdatePasswordPage() {
         router.push("/login");
       }, 1200);
     } catch (err: any) {
-      console.error("Error inesperado:", err);
 
       setError("Ocurrió un error al actualizar la contraseña.");
     } finally {

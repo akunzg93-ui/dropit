@@ -64,8 +64,6 @@ export default function RegisterVendedor() {
 
     setLoading(true);
 
-    await supabase.auth.signOut();
-
     const { error } = await supabase.auth.signUp({
       email: email.trim(),
       password,
@@ -85,20 +83,6 @@ export default function RegisterVendedor() {
       setMensaje("Hubo un error al registrarte: " + error.message);
       setLoading(false);
       return;
-    }
-
-    await supabase.auth.signOut();
-
-    try {
-      await fetch("/api/orders/auth/send-verification", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ email: email.trim() }),
-      });
-    } catch (err) {
-      console.error("Error enviando correo:", err);
     }
 
     setLoading(false);
@@ -165,7 +149,7 @@ export default function RegisterVendedor() {
               />
 
               <div className="mt-2 md:mt-3 flex flex-wrap gap-1.5 md:gap-2">
-                {["@Gmail.com", "@hotmail.com", "@outlook.com"].map(
+                {["@gmail.com", "@hotmail.com", "@outlook.com"].map(
                   (dominio) => (
                     <button
                       key={dominio}

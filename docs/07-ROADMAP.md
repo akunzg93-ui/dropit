@@ -82,3 +82,13 @@ Diagnóstico inicial realizado; sin cambios en Supabase. Seleccionar columnas ne
 ### Auditoría de formato de código — después de Google Play y escalabilidad
 
 Revisar herramientas/configuración existentes antes de homologar formato. Separar cambios mecánicos de cambios funcionales; no refactorizar código estable ni imponer una configuración nueva sin revisión.
+
+---
+
+## Autenticación — actualización 20/12/2026
+
+- QA funcional: registro por correo, confirmación obligatoria, plantillas institucionales, vinculación email → Google y recuperación con ambos accesos probados según usuario.
+- QA: reenvío reportado funcional; Secure password change habilitado y recuperación posterior validada; rechazo de tokens ausentes, inválidos y reutilizados, tipos no permitidos y cambio sin sesión reportados correctos. Limpieza de logs y helper administrativo completada. Build 91/91 correcto.
+- Siguiente commit: protección del acceso directo a `/update-password` y mensajes visuales para enlaces inválidos o vencidos.
+- Otros pendientes: prueba específica de token vencido, sesión antigua (>24 h), Google-first, alta OAuth nueva tras cambios, integridad posterior a reset, sesiones obsoletas, móvil/PWA y configuración/despliegue de Producción. No eliminar `password_resets` sin auditoría. Auditoría de autorización de APIs operativas y financieras pendiente.
+- Mantener mínimo de seis caracteres y sin nuevos requisitos de composición en esta etapa. No constituye auditoría integral de seguridad.

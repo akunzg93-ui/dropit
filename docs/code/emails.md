@@ -2,11 +2,11 @@
 
 > Documento Oficial
 >
-> Versión: 1.0
+> Versión: 1.1
 >
 > Estado: Activo
 >
-> Última actualización: 11/07/2026
+> Última actualización: 20/12/2026
 
 ---
 
@@ -14,7 +14,7 @@
 
 Centralizar el envío de correos electrónicos automáticos de Dropit.
 
-Todas las notificaciones enviadas a vendedores, clientes y establecimientos utilizan un único servicio de correo.
+Las notificaciones operativas utilizan `lib/email.ts`; los correos de autenticación utilizan Supabase Auth con SMTP de Resend. Ambos comparten proveedor e identidad visual.
 
 ---
 
@@ -73,7 +73,7 @@ Actualmente existen las siguientes plantillas:
 Todo correo deberá:
 
 - utilizar una plantilla;
-- enviarse desde `lib/email.ts`;
+- enviarse desde `lib/email.ts` si es operativo, o desde Supabase Auth si es de autenticación;
 - contener únicamente información necesaria;
 - mantener la identidad visual de Dropit.
 
@@ -106,3 +106,18 @@ Destinatario
 # Evolución
 
 Las nuevas notificaciones deberán implementarse creando primero una plantilla y posteriormente integrándola al servicio de envío.
+
+---
+
+# Correos de autenticación — QA
+
+Configuración externa al repositorio: Authentication → Emails en Supabase QA; Custom SMTP habilitado, host `smtp.resend.com`, puerto 587, usuario `resend`, remitente Dropit indicado arriba. No almacenar credenciales en documentación.
+
+| Plantilla | Asunto | Enlace |
+|---|---|---|
+| Confirm sign up | Confirma tu cuenta de Dropit | `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&amp;type=email` |
+| Reset password | Restablece tu contraseña de Dropit | `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&amp;type=recovery` |
+
+HTML independiente homologado con `lib/emailTemplates/baseEmailTemplate.ts`: tarjeta blanca de 560 px, fondo #f4f6f8, encabezado degradado #2563eb a #1e40af, logo `https://app.dropitt.net/brand/logo-dropit2.png?v=2`, botón azul, aviso de seguridad y pie institucional. No existe sincronización automática con la plantilla TypeScript. Confirmación visual en Gmail desktop y recuperación reportada funcional; falta revisión móvil y replicación controlada en Producción. No se cambia el envío operativo ni fiscal.
+
+Reenvío de confirmación reportado funcional en QA; no se inspeccionó su implementación. Notificaciones de seguridad (cambio de contraseña/correo o identidad) permanecen pendientes de evaluación.

@@ -114,3 +114,11 @@ La creación y las transiciones críticas ya no usan secuencias de inserts/updat
 - `POST /api/orders/proteccion/create-intent`: requiere sesión y vincula el pago al vendedor autenticado.
 - `POST /api/orders/proteccion/refund`: requiere sesión, valida propiedad del PaymentIntent y usa idempotency key determinística.
 - La compensación de protección cancela el pedido mediante `/api/orders/cancelar` antes de reembolsar cuando falla el registro de `pedido_protecciones`, recuperando la Coin por el flujo oficial.
+
+---
+
+# Autenticación — 20/12/2026
+
+Eliminada localmente `POST /api/orders/auth/send-verification` (magic link administrativo). Los registros llaman a Supabase Auth directamente; los correos se envían mediante SMTP configurado en Supabase. `/auth/confirm` permanece como ruta GET de aplicación para verificar OTP y establecer sesión. No se introduce una API propia de recuperación. Ver `auth.md` y ADR-023.
+
+`/auth/confirm` valida tipo antes de verificar OTP: sólo `email` y `recovery`. Redirige errores según flujo; no registra tokens ni objetos completos de error. Build final confirma ausencia del endpoint eliminado.
