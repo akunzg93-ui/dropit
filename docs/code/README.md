@@ -47,6 +47,7 @@ No debe copiar archivos completos ni repetir la implementación línea por líne
 | ESTABLECIMIENTO | Módulo del establecimiento |
 | ADMIN | Módulo administrativo |
 | AUTH | Autenticación, sesiones y roles |
+| CHATBOT | Chat guiado, captura de leads y onboarding de establecimientos |
 | PAYMENTS | Stripe, compra y consumo de coins |
 | EMAILS | Correos y notificaciones |
 | MAPS | Mapas, geocodificación y distancias |
