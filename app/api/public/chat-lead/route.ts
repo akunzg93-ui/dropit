@@ -85,10 +85,19 @@ export async function POST(request: Request) {
       "Content-Type": "application/json",
     };
     const { first, last } = splitName(name);
-    const labelKeys = [
-      profile === "establishment" ? process.env.WIX_CHAT_ESTABLISHMENT_LABEL_KEY : "",
-      source === "app" ? process.env.WIX_CHAT_APP_LABEL_KEY : process.env.WIX_CHAT_LANDING_LABEL_KEY,
-    ].filter((value): value is string => Boolean(value));
+    const profileLabelKey =
+      profile === "establishment"
+        ? process.env.WIX_CHAT_ESTABLISHMENT_LABEL_KEY
+        : profile === "vendor"
+          ? process.env.WIX_CHAT_VENDOR_LABEL_KEY
+          : process.env.WIX_CHAT_GENERAL_LABEL_KEY;
+    const sourceLabelKey =
+      source === "app"
+        ? process.env.WIX_CHAT_APP_LABEL_KEY
+        : process.env.WIX_CHAT_LANDING_LABEL_KEY;
+    const labelKeys = [profileLabelKey, sourceLabelKey].filter(
+      (value): value is string => Boolean(value)
+    );
 
     const contactInfo: Record<string, unknown> = {
       name: { first, last },
