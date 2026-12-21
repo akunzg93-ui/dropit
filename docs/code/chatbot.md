@@ -46,7 +46,7 @@ Variables del servidor en Vercel:
 
 | Variable | Uso |
 |---|---|
-| `WIX_API_KEY` | API key privada de Wix con permiso Manage Contacts |
+| `WIX_API_KEY` | API key privada de Wix con permisos Read Contacts y Manage Contacts |
 | `WIX_SITE_ID` | ID del sitio Wix asociado a la API key |
 | `WIX_BOOKINGS_URL` | URL pública del servicio de onboarding en Wix Bookings |
 | `WIX_CHAT_ESTABLISHMENT_LABEL_KEY` | Clave de etiqueta para leads de establecimientos |
