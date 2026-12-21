@@ -1,6 +1,7 @@
 import "./globals.css";
 import { Geist, Geist_Mono } from "next/font/google";
 import ClientLayout from "./components/ClientLayout";
+import Script from "next/script";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -44,6 +45,11 @@ export default function RootLayout({ children }) {
         `}
       >
         <ClientLayout>{children}</ClientLayout>
+        <Script
+          src="/dropit-chat-widget.js"
+          strategy="afterInteractive"
+          data-source="app"
+        />
       </body>
     </html>
   );
