@@ -115,6 +115,38 @@ export async function POST(request: Request) {
     });
 
     if (wixResponse.status === 409) {
+      let existingContactId = "";
+      for (const filter of [
+        { "primaryInfo.email": email },
+        { "primaryInfo.phone": phone },
+      ]) {
+        const lookupResponse = await fetch("https://www.wixapis.com/contacts/v4/contacts/query", {
+          method: "POST",
+          headers: wixHeaders,
+          body: JSON.stringify({ query: { filter, fieldsets: ["BASIC"] } }),
+          cache: "no-store",
+        });
+        if (!lookupResponse.ok) continue;
+        const lookupResult = await lookupResponse.json();
+        existingContactId = lookupResult.contacts?.[0]?.id || "";
+        if (existingContactId) break;
+      }
+
+      if (existingContactId && labelKeys.length) {
+        const labelResponse = await fetch(
+          `https://www.wixapis.com/contacts/v4/contacts/${existingContactId}/labels`,
+          {
+            method: "POST",
+            headers: wixHeaders,
+            body: JSON.stringify({ labelKeys }),
+            cache: "no-store",
+          }
+        );
+        if (!labelResponse.ok) {
+          console.error("Wix CRM lead label failed", { status: labelResponse.status });
+        }
+      }
+
       return json({
         ok: true,
         alreadyExists: true,
