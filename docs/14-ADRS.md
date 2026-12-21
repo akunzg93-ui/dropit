@@ -817,3 +817,31 @@ Adoptar la segunda alternativa. Habilitar Confirm email; usar `signUp` y `resetP
 - Secure password change habilitado en QA; recuperación posterior validada. Mantener mínimo de seis caracteres sin requisitos adicionales por ahora. Prueba de sesión antigua y expiración específica pendientes.
 - Protección de acceso directo y mensajes visuales de error se difieren al siguiente commit. Producción pendiente. No eliminar tablas históricas sin comprobar dependencias.
 - No se cambia el modelo financiero ni el flujo operativo.
+
+# ADR-024
+
+## Nombre
+
+Chat guiado compartido para información y onboarding
+
+## Estado
+
+Aceptada.
+
+## Contexto
+
+Dropit necesita responder preguntas frecuentes en la landing y en la app, capturar solicitudes de contacto y facilitar el onboarding de establecimientos. El contenido de referencia ya está redactado y no requiere respuestas generativas.
+
+## Decisión
+
+Usar un widget JavaScript compartido y alojado con la app de Next.js. El widget presenta menús y respuestas precargadas, no acepta texto libre y no usa un modelo de IA. El servidor crea o etiqueta contactos en Wix CRM mediante Wix Contacts API. Para establecimientos, el widget ofrece después la página de Wix Bookings; Bookings administra reservas y sincroniza disponibilidad con los calendarios de Google del equipo.
+
+La llamada de onboarding de 30 minutos corresponde a establecimientos. El alta de emprendedores continúa en la app. Los datos de contacto sólo se envían después de que la persona complete el formulario y acepte el Aviso de Privacidad y el contacto sobre su solicitud. No se guarda la transcripción del chat.
+
+## Consecuencias
+
+- Wix API key y site ID se guardan como variables privadas en Vercel; nunca se exponen al widget.
+- Wix requiere configurar etiquetas, Bookings, miembros del equipo y sincronización de calendarios.
+- Los textos comerciales y operativos del widget deben mantenerse alineados con Términos, precios y reglas vigentes de Dropit.
+- La agenda depende de un plan de Wix compatible con sincronización de calendarios y videoconferencia.
+- Si se agregan texto libre, historial o más canales, revisar privacidad, controles de abuso y esta decisión arquitectónica.
