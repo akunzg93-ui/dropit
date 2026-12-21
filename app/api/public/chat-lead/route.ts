@@ -66,7 +66,7 @@ export async function POST(request: Request) {
     const honeypot = typeof body.website === "string" ? body.website.trim() : "";
 
     if (honeypot) return NextResponse.json({ ok: true });
-    if (!name || !/^[^\s@]+@[^\s@]+\\.[^\s@]+$/.test(email) || phone.length < 8 || !consent) {
+    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || phone.length < 8 || !consent) {
       return json({ ok: false, error: "Revisa tu nombre, correo, WhatsApp y autorización de contacto." }, 400, origin);
     }
     if (profile === "establishment" && !businessName) {
