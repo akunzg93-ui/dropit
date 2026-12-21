@@ -160,6 +160,8 @@ Actualmente existen las siguientes integraciones.
 - Servicio de correo.
 - Mapbox.
 - Supabase Auth.
+- Wix Contacts API para capturar contactos de solicitudes del chat.
+- Wix Bookings para gestionar citas de onboarding y sincronizar disponibilidad con los calendarios de Google del equipo.
 
 ---
 
