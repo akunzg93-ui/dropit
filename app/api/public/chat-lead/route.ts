@@ -31,7 +31,7 @@ function json(data: unknown, status: number, origin: string) {
 }
 
 function splitName(name: string) {
-  const parts = name.trim().split(/\\s+/).filter(Boolean);
+  const parts = name.trim().split(/\s+/).filter(Boolean);
   return {
     first: parts.shift() || "",
     last: parts.join(" "),
@@ -39,7 +39,7 @@ function splitName(name: string) {
 }
 
 function normalizePhone(phone: string) {
-  return phone.replace(/[^\\d+]/g, "").slice(0, 30);
+  return phone.replace(/[^\d+]/g, "").slice(0, 30);
 }
 
 export async function OPTIONS(request: Request) {
@@ -66,7 +66,7 @@ export async function POST(request: Request) {
     const honeypot = typeof body.website === "string" ? body.website.trim() : "";
 
     if (honeypot) return NextResponse.json({ ok: true });
-    if (!name || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || phone.length < 8 || !consent) {
+    if (!name || !/^[^\s@]+@[^\s@]+\\.[^\s@]+$/.test(email) || phone.length < 8 || !consent) {
       return json({ ok: false, error: "Revisa tu nombre, correo, WhatsApp y autorización de contacto." }, 400, origin);
     }
     if (profile === "establishment" && !businessName) {
@@ -124,6 +124,6 @@ export async function POST(request: Request) {
       bookingUrl: profile === "establishment" ? process.env.WIX_BOOKINGS_URL || "" : "",
     }, 200, origin);
   } catch {
-    return NextResponse.json({ ok: false, error: "No pudimos procesar tu solicitud." }, { status: 500 });
+    return json({ ok: false, error: "No pudimos procesar tu solicitud." }, 500, origin);
   }
 }
